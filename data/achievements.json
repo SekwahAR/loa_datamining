@@ -1,7 +1,7 @@
 {
-  "game_version": "3.20.0.1,1541",
-  "data_built_at": "2026-06-14 15:19",
-  "achievement_count": 2230,
+  "game_version": "3.23.0.1,1611",
+  "data_built_at": "2026-09-16 16:53",
+  "achievement_count": 2250,
   "achievements": [
     {
       "id": 6043005,
@@ -5481,6 +5481,204 @@
         }
       ],
       "is_new": false
+    },
+    {
+      "id": 1050027,
+      "category1": "Adventure",
+      "category2": "Normal",
+      "category_key": {
+        "main": 2,
+        "sub": 1
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Maharaka Water Park",
+      "description": "Have a blast at the water park",
+      "icon_prefix": "achieve_17",
+      "icon_index": 92,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Participate in the Exciting Dance Party! quest 5 times",
+          "count": 5,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 8031902
+        },
+        {
+          "order": 1,
+          "text": "Ride a wave 10 times in a row",
+          "count": 1,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 1050028,
+      "category1": "Adventure",
+      "category2": "Normal",
+      "category_key": {
+        "main": 2,
+        "sub": 1
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Pow! Hammer Smash!",
+      "description": "Score 999,000,000 points consecutively with perfect hammering",
+      "icon_prefix": "achieve_17",
+      "icon_index": 92,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Land 3 consecutive perfect hammer strikes within a short time",
+          "count": 1,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 1050029,
+      "category1": "Adventure",
+      "category2": "Normal",
+      "category_key": {
+        "main": 2,
+        "sub": 1
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Sparkle in the Sand",
+      "description": "Find the treasure hidden on the beach",
+      "icon_prefix": "achieve_17",
+      "icon_index": 92,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Dig sand at the right time to find hidden treasure",
+          "count": 1,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 1050030,
+      "category1": "Adventure",
+      "category2": "Normal",
+      "category_key": {
+        "main": 2,
+        "sub": 1
+      },
+      "enabled": true,
+      "hidden": true,
+      "rarity": "common",
+      "name": "My Beloved Alumni!",
+      "description": "Enjoy the Maharaka Summer Camp with your fellow trainees",
+      "icon_prefix": "achieve_17",
+      "icon_index": 92,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Enjoy the Maharaka Summer Camp with your fellow trainees",
+          "count": 1,
+          "threshold": 2,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 1050031,
+      "category1": "Adventure",
+      "category2": "Normal",
+      "category_key": {
+        "main": 2,
+        "sub": 1
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Victorious Cahni",
+      "description": "Win as a team in the [Event] Running Cahni! quest",
+      "icon_prefix": "achieve_17",
+      "icon_index": 89,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Achieve victory in the [Event] Running Cahni! quest",
+          "count": 1,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 8031903
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 1050032,
+      "category1": "Adventure",
+      "category2": "Normal",
+      "category_key": {
+        "main": 2,
+        "sub": 1
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Getting There is Half the Fun",
+      "description": "Participate in the [Event] Running Cahni! quest",
+      "icon_prefix": "achieve_17",
+      "icon_index": 90,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Participate in the [Event] Running Cahni! quest 3 times",
+          "count": 3,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 8031903
+        }
+      ],
+      "is_new": true
     },
     {
       "id": 1060000,
@@ -23854,7 +24052,7 @@
           "obj_quest_id": 2000401
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070192,
@@ -23885,7 +24083,7 @@
           "obj_quest_id": 2000009
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070193,
@@ -23916,7 +24114,7 @@
           "obj_quest_id": 2000012
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070194,
@@ -23947,7 +24145,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070195,
@@ -23978,7 +24176,7 @@
           "obj_quest_id": 2001005
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070196,
@@ -24009,7 +24207,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070197,
@@ -24040,7 +24238,7 @@
           "obj_quest_id": 2001006
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6070198,
@@ -24071,7 +24269,7 @@
           "obj_quest_id": 2001010
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 7060000,
@@ -32264,6 +32462,85 @@
       "is_new": false
     },
     {
+      "id": 2020030,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "uncommon",
+      "name": "A Touch of the Forbidden",
+      "description": "Level up a Dimensionalist to Combat Lv. 50",
+      "icon_prefix": "achieve_17",
+      "icon_index": 74,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Level up a Dimensionalist to Combat Lv. 15",
+          "count": 15,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        },
+        {
+          "order": 2,
+          "text": "Level up a Dimensionalist to Combat Lv. 20",
+          "count": 20,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        },
+        {
+          "order": 3,
+          "text": "Level up a Dimensionalist to Combat Lv. 30",
+          "count": 30,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        },
+        {
+          "order": 4,
+          "text": "Level up a Dimensionalist to Combat Lv. 40",
+          "count": 40,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        },
+        {
+          "order": 5,
+          "text": "Level up a Dimensionalist to Combat Lv. 50",
+          "count": 50,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
       "id": 1040000,
       "category1": "Legacy",
       "category2": "All",
@@ -34246,7 +34523,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Who Dares Face My Wrath?",
-      "description": "Use Berserker's Chain of Vengeance",
+      "description": "Use Berserker's Chain of Vengeance Awakening Skill",
       "icon_prefix": "achieve_06",
       "icon_index": 5,
       "objectives": [
@@ -34277,7 +34554,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Taste a Blade Full of Fury",
-      "description": "Use Berserker's Berserk Fury",
+      "description": "Use Berserker's Berserk Fury Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 47,
       "objectives": [
@@ -34542,7 +34819,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "True Guardian",
-      "description": "Use Gunlancer's Guardian's Protection",
+      "description": "Use Gunlancer's Guardian's Protection Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 3,
       "objectives": [
@@ -34573,7 +34850,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Delivering Justice",
-      "description": "Use Gunlancer's Lance of Judgment",
+      "description": "Use Gunlancer's Lance of Judgment Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 8,
       "objectives": [
@@ -34807,7 +35084,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Lord of Gravity",
-      "description": "Use Destroyer's Terra Break",
+      "description": "Use Destroyer's Terra Break Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 5,
       "objectives": [
@@ -34955,7 +35232,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "World Destroyer",
-      "description": "Use Destroyer's Big Bang",
+      "description": "Use Destroyer's Big Bang Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 59,
       "objectives": [
@@ -35203,7 +35480,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "I Punish You by the Will of the Gods",
-      "description": "Use Paladin's Awakening skill, Alithanes's Judgment",
+      "description": "Use Paladin's Alithanes's Judgment Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 47,
       "objectives": [
@@ -35234,7 +35511,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Punish Foes with Light",
-      "description": "Use Paladin's Awakening skill, Alithanes's Light",
+      "description": "Use Paladin's Alithanes's Light Awakening Skill",
       "icon_prefix": "achieve_05",
       "icon_index": 47,
       "objectives": [
@@ -35716,7 +35993,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Can you hold out?",
-      "description": "Use Slayer's Execute",
+      "description": "Use Slayer's Execute Awakening Skill",
       "icon_prefix": "achieve_15",
       "icon_index": 56,
       "objectives": [
@@ -35747,7 +36024,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Shape of Fury",
-      "description": "Use Slayer's Ragna Break",
+      "description": "Use Slayer's Ragna Break Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 6,
       "objectives": [
@@ -36329,7 +36606,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Fairest of Them All",
-      "description": "Use Arcanist's Prismatic Mirror",
+      "description": "Use Arcanist's Prismatic Mirror Awakening Skill",
       "icon_prefix": "achieve_12",
       "icon_index": 34,
       "objectives": [
@@ -36360,7 +36637,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "What Death Is Like",
-      "description": "Use Arcanist's Deathbound",
+      "description": "Use Arcanist's Deathbound Awakening Skill",
       "icon_prefix": "achieve_04",
       "icon_index": 16,
       "objectives": [
@@ -36763,7 +37040,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Run, Bagron! Find Cover!",
-      "description": "Use Summoner's Bagron's Wrath",
+      "description": "Use Summoner's Bagron's Wrath Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 6,
       "objectives": [
@@ -37073,7 +37350,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Song of Angels",
-      "description": "Use Bard's Symphonia",
+      "description": "Use Bard's Symphonia Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 30,
       "objectives": [
@@ -37104,7 +37381,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Oratorio All the Way",
-      "description": "Use Bard's Oratorio",
+      "description": "Use Bard's Oratorio Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 45,
       "objectives": [
@@ -37467,7 +37744,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "No One Can Avoid a Disaster",
-      "description": "Use Sorceress's Enviska's Might",
+      "description": "Use Sorceress's Enviska's Might Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 122,
       "objectives": [
@@ -37498,7 +37775,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Your Time is Over",
-      "description": "Use Sorceress's Apocalypse Call",
+      "description": "Use Sorceress's Apocalypse Call Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 131,
       "objectives": [
@@ -37808,7 +38085,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Immeasurable Power",
-      "description": "Use Wardancer's Ultimate Skill: Fist of Dominance",
+      "description": "Use Wardancer's Ultimate Skill: Fist of Dominance Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 26,
       "objectives": [
@@ -38118,7 +38395,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Dragon Call",
-      "description": "Use Scrapper's Undefeated Dragon King",
+      "description": "Use Scrapper's Undefeated Dragon King Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 46,
       "objectives": [
@@ -38149,7 +38426,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "On One Hand",
-      "description": "Use Scrapper's Mysterious Art: Blast of Ruination",
+      "description": "Use Scrapper's Mysterious Art: Blast of Ruination Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 11,
       "objectives": [
@@ -38293,37 +38570,6 @@
       "is_new": false
     },
     {
-      "id": 4020062,
-      "category1": "Character",
-      "category2": "Class: Martial Artist",
-      "category_key": {
-        "main": 3,
-        "sub": 4
-      },
-      "enabled": true,
-      "hidden": false,
-      "rarity": "common",
-      "name": "Circle of Distortion",
-      "description": "Use Soulfist's Crippling Barrier",
-      "icon_prefix": "achieve_10",
-      "icon_index": 39,
-      "objectives": [
-        {
-          "order": 1,
-          "text": "Use Crippling Barrier 1,000 times",
-          "count": 1000,
-          "threshold": 0,
-          "time": 0,
-          "level": 0,
-          "item_level": 0,
-          "obj_npc_id": 0,
-          "obj_skill_id": 24140,
-          "obj_quest_id": 0
-        }
-      ],
-      "is_new": false
-    },
-    {
       "id": 4020063,
       "category1": "Character",
       "category2": "Class: Martial Artist",
@@ -38448,6 +38694,37 @@
       "is_new": false
     },
     {
+      "id": 4020323,
+      "category1": "Character",
+      "category2": "Class: Martial Artist",
+      "category_key": {
+        "main": 3,
+        "sub": 4
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Slash and Learn",
+      "description": "Use Soulfist's Skysplitting Fist skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 70,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Skysplitting Fist 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 24350,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
       "id": 4020061,
       "category1": "Character",
       "category2": "Class: Martial Artist",
@@ -38459,7 +38736,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Lend Me Your Energy!",
-      "description": "Use Soulfist's World Decimation",
+      "description": "Use Soulfist's World Decimation Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 24,
       "objectives": [
@@ -38490,7 +38767,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Unleash the Force",
-      "description": "Use Soulfist's Decimation Ray",
+      "description": "Use Soulfist's Decimation Ray Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 22,
       "objectives": [
@@ -38521,7 +38798,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "To Walk in the Skies",
-      "description": "Use Soulfist's Hyper Awakening Technique: Rule the World",
+      "description": "Use Soulfist's Rule the World Hyper Awakening Technique",
       "icon_prefix": "achieve_16",
       "icon_index": 96,
       "objectives": [
@@ -38552,7 +38829,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Death from the Sky",
-      "description": "Use Soulfist's Hyper Awakening Technique: Sky Slash",
+      "description": "Use Soulfist's Sky Slash Hyper Awakening Technique",
       "icon_prefix": "achieve_16",
       "icon_index": 97,
       "objectives": [
@@ -38583,7 +38860,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "The Annihilator",
-      "description": "Use Soulfist's Hyper Awakening Skill: Falling Sun",
+      "description": "Use Soulfist's Falling Sun Hyper Awakening Skill",
       "icon_prefix": "achieve_16",
       "icon_index": 98,
       "objectives": [
@@ -38614,7 +38891,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Power Overwhelming",
-      "description": "Use Soulfist's Hyper Awakening Skill: Supernova Purgation Ray",
+      "description": "Use Soulfist's Supernova Purgation Ray Hyper Awakening Skill",
       "icon_prefix": "achieve_16",
       "icon_index": 99,
       "objectives": [
@@ -38800,7 +39077,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Split the Ground",
-      "description": "Use Glaivier's Yeon-style Spear Technique: Spear Meteor",
+      "description": "Use Glaivier's Yeon-style Spear Technique: Spear Meteor Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 20,
       "objectives": [
@@ -38831,7 +39108,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Like a Raging Storm",
-      "description": "Use Glaivier's Yeon-style Spear Technique: Storming Red Dragon",
+      "description": "Use Glaivier's Yeon-style Spear Technique: Storming Red Dragon Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 47,
       "objectives": [
@@ -39175,7 +39452,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "My legs? They're a million dollar leg!",
-      "description": "Use Striker's Awakening skill, Ultimate Skill: Potent Heavenly Kick",
+      "description": "Use Striker's Ultimate Skill: Potent Heavenly Kick Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 34,
       "objectives": [
@@ -39583,7 +39860,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Golden Shadow",
-      "description": "Use the Breaker Awakening Skill 'Butterfly Sting'",
+      "description": "Use Breaker's Butterfly Sting Awakening Skill",
       "icon_prefix": "achieve_15",
       "icon_index": 182,
       "objectives": [
@@ -39614,7 +39891,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "The One Who Opens the Sky",
-      "description": "Use the Breaker Awakening Skill 'Celestial Door'",
+      "description": "Use Breaker's Celestial Door Awakening Skill",
       "icon_prefix": "achieve_15",
       "icon_index": 183,
       "objectives": [
@@ -39924,7 +40201,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "You're Just Seeing My Afterimages",
-      "description": "Use Deathblade's Awakening skill, Flash Blink",
+      "description": "Use Deathblade's Flash Blink Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 49,
       "objectives": [
@@ -39955,7 +40232,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Sweeping Tornado of Swords",
-      "description": "Use Deathblade's Awakening Technique: Blade Assault",
+      "description": "Use Deathblade's Blade Assault Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 45,
       "objectives": [
@@ -40265,7 +40542,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Open Hell's Gate",
-      "description": "Use Shadowhunter's Awakening skill, Gate of Eruption",
+      "description": "Use Shadowhunter's Gate of Eruption Awakening Skill",
       "icon_prefix": "achieve_04",
       "icon_index": 5,
       "objectives": [
@@ -40296,7 +40573,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Beautiful, Yet Fatal Ray of Light",
-      "description": "Use Shadowhunter's Awakening skill, Fallen Ruin",
+      "description": "Use Shadowhunter's Fallen Ruin Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 32,
       "objectives": [
@@ -40683,7 +40960,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Sun Eater",
-      "description": "Use Reaper's Awakening skill, Solar Eclipse: Requiem",
+      "description": "Use Reaper's Solar Eclipse: Requiem Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 1,
       "objectives": [
@@ -40714,7 +40991,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Moon Eater",
-      "description": "Use Reaper's Awakening skill, Lunar Eclipse: Cadenza",
+      "description": "Use Reaper's Lunar Eclipse: Cadenza Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 2,
       "objectives": [
@@ -41060,7 +41337,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Avesta's Breath",
-      "description": "Use the Souleater Awakening skill \"Deathbringer\"",
+      "description": "Use Souleater's Deathbringer Awakening Skill",
       "icon_prefix": "achieve_15",
       "icon_index": 114,
       "objectives": [
@@ -41091,7 +41368,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Deathlord's Appearance",
-      "description": "Use the Souleater Awakening skill \"The End\"",
+      "description": "Use Souleater's The End Awakening Skill",
       "icon_prefix": "achieve_15",
       "icon_index": 115,
       "objectives": [
@@ -41418,7 +41695,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Dance of Explosions",
-      "description": "Use Deadeye's Clay Bombardment",
+      "description": "Use Deadeye's Clay Bombardment Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 59,
       "objectives": [
@@ -41449,7 +41726,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Bam! Bam! Bam!",
-      "description": "Use Deadeye's Bursting Flare",
+      "description": "Use Deadeye's Bursting Flare Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 55,
       "objectives": [
@@ -41728,7 +42005,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Rain of Missiles",
-      "description": "Use Artillerist's Missile Barrage",
+      "description": "Use Artillerist's Missile Barrage Awakening Skill",
       "icon_prefix": "achieve_10",
       "icon_index": 4,
       "objectives": [
@@ -41876,7 +42153,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Turret attack! Boom!",
-      "description": "Use Artillerist's Heavy Turret",
+      "description": "Use Artillerist's Heavy Turret Awakening Skill",
       "icon_prefix": "achieve_06",
       "icon_index": 25,
       "objectives": [
@@ -42179,7 +42456,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Go, Fenrir!",
-      "description": "Use Sharpshooter's Fenrir's Messenger",
+      "description": "Use Sharpshooter's Fenrir's Messenger Awakening Skill",
       "icon_prefix": "achieve_12",
       "icon_index": 30,
       "objectives": [
@@ -42210,7 +42487,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Fly Free, Golden Hawk",
-      "description": "Use Sharpshooter's Golden Eye",
+      "description": "Use Sharpshooter's Golden Eye Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 51,
       "objectives": [
@@ -42623,7 +42900,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Wipe Them Out!",
-      "description": "Use Machinist's Awakening skill, Air Strike",
+      "description": "Use Machinist's Air Strike Awakening Skill",
       "icon_prefix": "achieve_08",
       "icon_index": 63,
       "objectives": [
@@ -43413,7 +43690,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Painting Splendor",
-      "description": "Use Artist's Masterwork: Spectacle",
+      "description": "Use Artist's Masterwork: Spectacle Awakening Skill",
       "icon_prefix": "achieve_07",
       "icon_index": 30,
       "objectives": [
@@ -43444,7 +43721,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Flowers Can Kill",
-      "description": "Use Artist's Masterwork: Efflorescence",
+      "description": "Use Artist's Masterwork: Efflorescence Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 137,
       "objectives": [
@@ -43847,7 +44124,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Cleaving Dimensions",
-      "description": "Use Aeromancer's Awakening skill, Narr's Blade",
+      "description": "Use Aeromancer's Narr's Blade Awakening Skill",
       "icon_prefix": "achieve_14",
       "icon_index": 197,
       "objectives": [
@@ -43878,7 +44155,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Surviving the Storm",
-      "description": "Use Aeromancer's Awakening skill, Storm's Approach",
+      "description": "Use Aeromancer's Storm's Approach Awakening Skill",
       "icon_prefix": "achieve_09",
       "icon_index": 11,
       "objectives": [
@@ -44329,7 +44606,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "The Bear That's Too Light for Me",
-      "description": "Use Wildsoul's Awakening Technique: Earthquake Pound",
+      "description": "Use Wildsoul's Earthquake Pound Awakening Skill",
       "icon_prefix": "achieve_16",
       "icon_index": 206,
       "objectives": [
@@ -44360,7 +44637,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Buzz Boom",
-      "description": "Use Wildsoul's Awakening Technique: Chaos Brawl",
+      "description": "Use Wildsoul's Chaos Brawl Awakening Skill",
       "icon_prefix": "achieve_16",
       "icon_index": 207,
       "objectives": [
@@ -44502,6 +44779,409 @@
         }
       ],
       "is_new": false
+    },
+    {
+      "id": 4020310,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Breaking Spaces",
+      "description": "Use Dimensionalist's Spatial Slash skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 75,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Spatial Slash 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050200,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020311,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "A Cut Above",
+      "description": "Use Dimensionalist's Override skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 76,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Override 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050210,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020312,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "The Unseen Strike is the Deadliest",
+      "description": "Use Dimensionalist's Cross Thrust skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 77,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Cross Thrust 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050160,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020313,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Beyond the Event Horizon",
+      "description": "Use Dimensionalist's Dimensional Break skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 78,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Dimensional Break 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050250,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020314,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Dimensional Lockdown",
+      "description": "Use Dimensionalist's Spatial Manipulation skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 79,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Spatial Manipulation 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050130,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020315,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Every Step Forges a Path",
+      "description": "Use Dimensionalist's Spatial Leap Movement Skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 80,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Spatial Leap 5000 time(s)",
+          "count": 5000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050020,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020316,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "24 Hours Isn't Enough!",
+      "description": "Have the Dimensionalist's Phase Dial complete a full rotation and reach 12 o'clock",
+      "icon_prefix": "achieve_17",
+      "icon_index": 81,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Reach 12 o'clock on the Phase Dial 5000 time(s)",
+          "count": 5000,
+          "threshold": 6000,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 0,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020317,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Apples From the Sky",
+      "description": "Use Dimensionalist's Shackles of Time Awakening Skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 84,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Shackles of Time 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050520,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020318,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "The Past... Shattered!",
+      "description": "Use Dimensionalist's Rift Cutter Awakening Skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 85,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Rift Cutter 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050530,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020319,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Dimensional Biscuits",
+      "description": "Use Dimensionalist's Karmic Verdict Hyper Awakening Technique",
+      "icon_prefix": "achieve_17",
+      "icon_index": 82,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Karmic Verdict 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050500,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020320,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Dimensional Screams",
+      "description": "Use Dimensionalist's Absolute Devotion Hyper Awakening Technique",
+      "icon_prefix": "achieve_17",
+      "icon_index": 83,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Absolute Devotion 1000 time(s)",
+          "count": 1000,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050510,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020321,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Snap! Into My Heart!",
+      "description": "Use Dimensionalist's Eternal Imprisonment Hyper Awakening Skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 86,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Eternal Imprisonment 300 time(s)",
+          "count": 300,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050540,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
+    },
+    {
+      "id": 4020322,
+      "category1": "Character",
+      "category2": "Class: Specialist",
+      "category_key": {
+        "main": 3,
+        "sub": 7
+      },
+      "enabled": true,
+      "hidden": false,
+      "rarity": "common",
+      "name": "Time in a Bottle",
+      "description": "Use Dimensionalist's Fleeting Moment Hyper Awakening Skill",
+      "icon_prefix": "achieve_17",
+      "icon_index": 87,
+      "objectives": [
+        {
+          "order": 1,
+          "text": "Use Fleeting Moment 300 time(s)",
+          "count": 300,
+          "threshold": 0,
+          "time": 0,
+          "level": 0,
+          "item_level": 0,
+          "obj_npc_id": 0,
+          "obj_skill_id": 2050550,
+          "obj_quest_id": 0
+        }
+      ],
+      "is_new": true
     },
     {
       "id": 4020503,
@@ -44756,7 +45436,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Back Then When There was Nothing to Fear",
-      "description": "Use Guardianknight's Awakening Technique: Guardian Backlash",
+      "description": "Use Guardianknight's Guardian Backlash Awakening Skill",
       "icon_prefix": "achieve_17",
       "icon_index": 31,
       "objectives": [
@@ -44787,7 +45467,7 @@
       "hidden": false,
       "rarity": "common",
       "name": "Hunt of the Absolute Predator",
-      "description": "Use Guardianknight's Awakening Technique: Guardian Clash",
+      "description": "Use Guardianknight's Guardian Clash Awakening Skill",
       "icon_prefix": "achieve_17",
       "icon_index": 32,
       "objectives": [
@@ -50195,7 +50875,7 @@
       "enabled": true,
       "hidden": true,
       "rarity": "common",
-      "name": "Victory is earned!",
+      "name": "Victory Achieved!",
       "description": "Participate in PVP Guild content",
       "icon_prefix": "achieve_08",
       "icon_index": 62,
@@ -53328,7 +54008,7 @@
       "enabled": true,
       "hidden": false,
       "rarity": "uncommon",
-      "name": "Eternal Prisoner of Love",
+      "name": "Guilty of Love, Sentenced for Life",
       "description": "Gain the trust of the people of Punika",
       "icon_prefix": "achieve_06",
       "icon_index": 34,
@@ -59607,13 +60287,13 @@
       "hidden": false,
       "rarity": "uncommon",
       "name": "Renowned Critic",
-      "description": "Deal Crit Damage",
+      "description": "Inflict Crit Damage",
       "icon_prefix": "achieve_07",
       "icon_index": 25,
       "objectives": [
         {
           "order": 1,
-          "text": "Deal Crit Damage 25 times",
+          "text": "Inflict Crit Damage 25 times",
           "count": 25,
           "threshold": 0,
           "time": 0,
@@ -59625,7 +60305,7 @@
         },
         {
           "order": 2,
-          "text": "Deal Crit Damage 500 times",
+          "text": "Inflict Crit Damage 500 times",
           "count": 500,
           "threshold": 0,
           "time": 0,
@@ -59637,7 +60317,7 @@
         },
         {
           "order": 3,
-          "text": "Deal Crit Damage 2,500 times",
+          "text": "Inflict Crit Damage 2,500 times",
           "count": 2500,
           "threshold": 0,
           "time": 0,
@@ -59649,7 +60329,7 @@
         },
         {
           "order": 4,
-          "text": "Deal Crit Damage 5,000 times",
+          "text": "Inflict Crit Damage 5,000 times",
           "count": 5000,
           "threshold": 0,
           "time": 0,
@@ -59661,7 +60341,7 @@
         },
         {
           "order": 5,
-          "text": "Deal Crit Damage 10,000 times",
+          "text": "Inflict Crit Damage 10,000 times",
           "count": 10000,
           "threshold": 0,
           "time": 0,
@@ -62780,13 +63460,13 @@
       "hidden": true,
       "rarity": "common",
       "name": "Just Passing By",
-      "description": "Deal less than 1,000 Damage while clearing the Cube",
+      "description": "Inflict less than 1,000 Damage while clearing the Cube",
       "icon_prefix": "achieve_03",
       "icon_index": 51,
       "objectives": [
         {
           "order": 1,
-          "text": "Deal less than 1,000 Damage while clearing the Cube",
+          "text": "Inflict less than 1,000 Damage while clearing the Cube",
           "count": 1,
           "threshold": 1000,
           "time": 0,
@@ -66839,18 +67519,6 @@
       "objectives": [
         {
           "order": 1,
-          "text": "Crush Achates's wings within 7 minutes",
-          "count": 1,
-          "threshold": 0,
-          "time": 420,
-          "level": 0,
-          "item_level": 0,
-          "obj_npc_id": 620140,
-          "obj_skill_id": 0,
-          "obj_quest_id": 0
-        },
-        {
-          "order": 1,
           "text": "Receive Achates's Divine Explosion attacks",
           "count": 1,
           "threshold": 0,
@@ -66866,14 +67534,14 @@
     },
     {
       "id": 6041110,
-      "category1": "Wartorn",
-      "category2": "Guardian Raid",
+      "category1": "Legacy",
+      "category2": "All",
       "category_key": {
-        "main": 5,
-        "sub": 5
+        "main": 10,
+        "sub": 1
       },
       "enabled": true,
-      "hidden": false,
+      "hidden": true,
       "rarity": "common",
       "name": "All about Achates: Advanced II",
       "description": "Break Achates apart",
@@ -68419,14 +69087,14 @@
     },
     {
       "id": 6041015,
-      "category1": "Wartorn",
-      "category2": "Guardian Raid",
+      "category1": "Legacy",
+      "category2": "All",
       "category_key": {
-        "main": 5,
-        "sub": 5
+        "main": 10,
+        "sub": 1
       },
       "enabled": true,
-      "hidden": false,
+      "hidden": true,
       "rarity": "common",
       "name": "All about Velganos: Advanced I",
       "description": "Become the target of Velganos's Dark Absorption skill",
@@ -68507,7 +69175,7 @@
       "enabled": true,
       "hidden": false,
       "rarity": "common",
-      "name": "All about Velganos: Advanced II",
+      "name": "All about Velganos: Advanced",
       "description": "Stop Velganos from gathering energy",
       "icon_prefix": "achieve_14",
       "icon_index": 8,
@@ -68869,14 +69537,14 @@
     },
     {
       "id": 6042110,
-      "category1": "Wartorn",
-      "category2": "Guardian Raid",
+      "category1": "Legacy",
+      "category2": "All",
       "category_key": {
-        "main": 5,
-        "sub": 5
+        "main": 10,
+        "sub": 1
       },
       "enabled": true,
-      "hidden": false,
+      "hidden": true,
       "rarity": "common",
       "name": "All about Kungelanium: Advanced I",
       "description": "Break Kungelanium apart",
@@ -68948,14 +69616,14 @@
     },
     {
       "id": 6042111,
-      "category1": "Wartorn",
-      "category2": "Guardian Raid",
+      "category1": "Legacy",
+      "category2": "All",
       "category_key": {
-        "main": 5,
-        "sub": 5
+        "main": 10,
+        "sub": 1
       },
       "enabled": true,
-      "hidden": false,
+      "hidden": true,
       "rarity": "common",
       "name": "All about Kungelanium: Advanced II",
       "description": "Satisfy certain conditions during the Kungelanium raid",
@@ -69390,14 +70058,14 @@
       "enabled": true,
       "hidden": false,
       "rarity": "common",
-      "name": "All about Hanumatan: Advanced I",
+      "name": "All about Hanumatan: Advanced",
       "description": "Break Hanumatan apart",
       "icon_prefix": "achieve_13",
       "icon_index": 85,
       "objectives": [
         {
           "order": 1,
-          "text": "Break Hanumatan's power fist once",
+          "text": "Break Hanumatan's greaves once",
           "count": 1,
           "threshold": 0,
           "time": 0,
@@ -69409,7 +70077,7 @@
         },
         {
           "order": 2,
-          "text": "Break Hanumatan's power fist 5 times",
+          "text": "Break Hanumatan's greaves 5 times",
           "count": 5,
           "threshold": 0,
           "time": 0,
@@ -69421,7 +70089,7 @@
         },
         {
           "order": 3,
-          "text": "Break Hanumatan's power fist 10 times",
+          "text": "Break Hanumatan's greaves 10 times",
           "count": 10,
           "threshold": 0,
           "time": 0,
@@ -69433,7 +70101,7 @@
         },
         {
           "order": 4,
-          "text": "Break Hanumatan's power fist 15 times",
+          "text": "Break Hanumatan's greaves 15 times",
           "count": 15,
           "threshold": 0,
           "time": 0,
@@ -69445,7 +70113,7 @@
         },
         {
           "order": 5,
-          "text": "Break Hanumatan's power fist 20 times",
+          "text": "Break Hanumatan's greaves 20 times",
           "count": 20,
           "threshold": 0,
           "time": 0,
@@ -69460,14 +70128,14 @@
     },
     {
       "id": 6042114,
-      "category1": "Wartorn",
-      "category2": "Guardian Raid",
+      "category1": "Legacy",
+      "category2": "All",
       "category_key": {
-        "main": 5,
-        "sub": 5
+        "main": 10,
+        "sub": 1
       },
       "enabled": true,
-      "hidden": false,
+      "hidden": true,
       "rarity": "common",
       "name": "All about Hanumatan: Advanced II",
       "description": "Satisfy certain conditions during the Hanumatan raid",
@@ -71140,10 +71808,10 @@
     },
     {
       "id": 6042137,
-      "category1": "Hidden",
+      "category1": "Legacy",
       "category2": "All",
       "category_key": {
-        "main": 9,
+        "main": 10,
         "sub": 1
       },
       "enabled": true,
@@ -71253,7 +71921,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6030000,
@@ -77724,7 +78392,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6010101,
@@ -77927,7 +78595,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 1040074,
@@ -82917,7 +83585,7 @@
           "obj_quest_id": 9542401
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120602,
@@ -82948,7 +83616,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120603,
@@ -82979,7 +83647,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120604,
@@ -83010,7 +83678,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120605,
@@ -83065,7 +83733,7 @@
           "obj_quest_id": 9542402
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120606,
@@ -83096,7 +83764,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120607,
@@ -83127,7 +83795,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120608,
@@ -83158,7 +83826,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6120610,
@@ -83213,7 +83881,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 6130003,
@@ -91380,8 +92048,8 @@
       "objectives": [
         {
           "order": 1,
-          "text": "Block a specific attack from 'Abyss Lord Kazeros' 10 times",
-          "count": 10,
+          "text": "Block a specific attack from 'Abyss Lord Kazeros' 1 times",
+          "count": 1,
           "threshold": 0,
           "time": 0,
           "level": 0,
@@ -91392,8 +92060,8 @@
         },
         {
           "order": 2,
-          "text": "Block a specific attack from 'Abyss Lord Kazeros' 20 times",
-          "count": 20,
+          "text": "Block a specific attack from 'Abyss Lord Kazeros' 2 times",
+          "count": 2,
           "threshold": 0,
           "time": 0,
           "level": 0,
@@ -91404,8 +92072,8 @@
         },
         {
           "order": 3,
-          "text": "Block a specific attack from 'Abyss Lord Kazeros' 30 times",
-          "count": 30,
+          "text": "Block a specific attack from 'Abyss Lord Kazeros' 3 times",
+          "count": 3,
           "threshold": 0,
           "time": 0,
           "level": 0,
@@ -92868,7 +93536,7 @@
           "time": 0,
           "level": 0,
           "item_level": 0,
-          "obj_npc_id": 460050,
+          "obj_npc_id": 0,
           "obj_skill_id": 0,
           "obj_quest_id": 0
         },
@@ -92880,7 +93548,7 @@
           "time": 0,
           "level": 0,
           "item_level": 0,
-          "obj_npc_id": 460050,
+          "obj_npc_id": 0,
           "obj_skill_id": 0,
           "obj_quest_id": 0
         }
@@ -96138,7 +96806,7 @@
           "obj_quest_id": 0
         }
       ],
-      "is_new": true
+      "is_new": false
     },
     {
       "id": 9010001,
