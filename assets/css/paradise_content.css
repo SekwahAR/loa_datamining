@@ -1,0 +1,48 @@
+/* Paradise content (Elysian + Crucible). Extends base.css. */
+
+.season-panel {
+    max-width: 900px;
+}
+
+.mode h2 {
+    margin: 18px 0 8px;
+    font-size: 1.2rem;
+}
+
+.table-wrap table {
+    table-layout: auto;
+}
+
+td.boss {
+    white-space: nowrap;
+}
+
+.grade {
+    font-weight: 600;
+}
+
+/* Older seasons: same tabs, muted, after a small label */
+.older-label {
+    margin: 0 8px 0 10px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.tab-btn.older {
+    background: #333;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.tab-btn.older:hover,
+.tab-btn.older.active {
+    background: #555;
+    color: #fff;
+}
+
+.archive-note {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #aaa;
+    font-style: italic;
+}

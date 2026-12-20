@@ -1,0 +1,50 @@
+/* ---------- Shared site bits: back link + Ko-fi link ----------
+   Loaded by every page. Both links sit inline in the header's
+   ".last-updated" line, so they never cover or move page content. */
+
+.site-links {
+    white-space: nowrap;
+}
+
+.home-link,
+.kofi-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 10px;
+    padding: 1px 8px;
+    border: 1px solid #555;
+    border-radius: 10px;
+    background: #2a2a2a;
+    color: #ccc;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-decoration: none;
+    vertical-align: 1px;
+}
+
+.home-link:hover {
+    background: #444;
+    color: #fff;
+}
+
+.kofi-link::before {
+    content: "";
+    width: 14px;
+    height: 11px;
+    flex: none;
+    background: currentColor;
+    /* small coffee cup */
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1 1h9v5a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z M10 2h1.5a2 2 0 0 1 0 4H10V5h1.5a1 1 0 0 0 0-2H10z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1 1h9v5a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z M10 2h1.5a2 2 0 0 1 0 4H10V5h1.5a1 1 0 0 0 0-2H10z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.kofi-link:hover {
+    border-color: #f57373;
+    background: #3a2a2a;
+    color: #ffb3b3;
+}
+
+.kofi-link:hover::before {
+    background: #f57373;
+}

@@ -1,19 +1,106 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Sekwah's repo</title>
-  </head>
-  <body>
-  <p>Here are the available pages:</p>
-  <ul>
-    <li><a href="pages/achievements.html">Achievement List</a></li>
-	<li><a href="pages/hell_drops.html">Hell Rewards (NA/EU)</a> / <a href="pages/kr_hell_drops.html">(KR)</a></li> 
-	<li><a href="pages/hell_floors.html">Hell Floors Special Effects</a></li>
-	<li><a href="pages/key_transmutation.html">Hell Key Transmutation Chances</a></li>
-	<li><a href="pages/crucible.html">Crucible Data</a></li>
-	<li><a href="pages/elysian.html">Elysian Data</a></li>
-	<li><a href="pages/paradise_gear.html">Paradise Gear Effects</a></li>
-	<li><a href="pages/class_coefficients.html">Stat Coefficients</a></li>
-  </ul>  
-  </body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Ark Datamining</title>
+<meta name="description" content="Lost Ark data pulled from the game client: achievements, Hell rewards, Paradise, stat coefficients.">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/index.css">
+<script src="assets/js/index.js" defer></script>
+</head>
+<body>
+
+<div class="header-grid">
+    <div>
+        <h1>Lost Ark Datamining</h1>
+        <div class="last-updated">
+            Data read from the game client. Pick a page below.
+            <a class="kofi-link" href="https://ko-fi.com/F2F62CQXWW" target="_blank" rel="noopener">Support me on Ko-fi</a>
+        </div>
+    </div>
+</div>
+
+<main class="index">
+
+<section class="card-group">
+    <h2>General</h2>
+    <div class="card-grid">
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/AchievementGrade_5.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/achievements.html">Achievements</a>
+                <p>Every achievement with rewards, ranks and hidden entries. Track your own progress.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/Ark_Passive_Evolution_2.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/class_coefficients.html">Stat Coefficients</a>
+                <p>How much each combat stat gives, in general and per class.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card-group">
+    <h2>Hell</h2>
+    <div class="card-grid">
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/Use_13_84.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/hell_drops.html">Hell Rewards</a>
+                <p>Reward tables per key and item level.</p>
+                <div class="card-links">
+                    <a href="pages/hell_drops.html">NA/EU</a>
+                    <a href="pages/kr_hell_drops.html">KR</a>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/Minimap_Symbol_10.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/hell_floors.html">Hell Floors</a>
+                <p>Altars, gamble jumps and lucky effects on each floor.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/Use_13_59.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/key_transmutation.html">Key Transmutation</a>
+                <p>What each Hell key can turn into, and the chances.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card-group">
+    <h2>Paradise</h2>
+    <div class="card-grid">
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/Use_13_56.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/paradise_content.html">Elysian &amp; Crucible</a>
+                <p>Levels per season: open dates, Paradise Power, Elysian reward grades, Crucible bosses and HP.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-icon" src="assets/icons/index/Use_13_79.png" alt="">
+            <div class="card-body">
+                <a class="card-title" href="pages/paradise_gear.html">Paradise Gear</a>
+                <p>Gear stats and effects for every slot and grade.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    Fan-made, not affiliated with Smilegate or Amazon Games.
+    Source on <a href="https://github.com/SekwahAR/loa_datamining">GitHub</a>.
+</footer>
+
+</body>
 </html>

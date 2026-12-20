@@ -99,3 +99,185 @@ td:nth-child(3) {
 .tier-values {
     color: #00ccff;
 }
+
+/* ---------- Page width / sections ---------- */
+.page-width {
+    max-width: 1200px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin: 18px 0 8px;
+    color: #ddd;
+}
+
+/* ---------- Gear controls ---------- */
+.gear-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+    padding: 8px 10px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.gear-controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #bbb;
+}
+
+.gear-controls select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 2px 4px;
+}
+
+.gear-controls input[type=range] {
+    width: 110px;
+}
+
+.opt-val {
+    min-width: 3.2em;
+    color: #fff;
+}
+
+.seg {
+    display: inline-flex;
+}
+
+.seg-btn {
+    background: #3a3a3a;
+    color: #ccc;
+    border: 1px solid #555;
+    padding: 2px 8px;
+    cursor: pointer;
+    margin-left: -1px;
+}
+
+.seg-btn.active {
+    background: #666;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ---------- Gear cards ---------- */
+.gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 10px;
+}
+
+.gear-card {
+    background: #1a1a1a;
+    border: 1px solid #444;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.gc-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.gc-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #555;
+}
+
+.gc-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.gc-slot {
+    color: #999;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gc-emo {
+    width: 16px;
+    height: 16px;
+}
+
+.gc-sec {
+    border-top: 1px solid #333;
+    padding-top: 5px;
+    margin-top: 5px;
+}
+
+.gc-title {
+    color: #84AECB;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.gc-resto summary {
+    cursor: pointer;
+}
+
+.gc-sub {
+    color: #888;
+    font-weight: normal;
+    margin-left: 4px;
+}
+
+.gc-line {
+    line-height: 1.45;
+}
+
+.gc-star {
+    color: #ffd200;
+}
+
+.gc-power {
+    color: #999;
+    font-size: 12px;
+}
+
+.gc-res .orb-icon {
+    width: 14px;
+}
+
+.gc-line.off {
+    color: #5c5c5c;
+}
+
+.gc-lv {
+    display: inline-block;
+    min-width: 3.4em;
+    color: #888;
+}
+
+.gc-line.off .gc-lv {
+    color: #4a4a4a;
+}
+
+.gc-resto .gc-line {
+    display: grid;
+    grid-template-columns: 3.4em 1fr auto;
+    gap: 6px;
+}
+
+.gc-rate {
+    color: #666;
+    font-size: 11px;
+    align-self: center;
+}
+
+.gear-note {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}

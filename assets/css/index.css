@@ -1,0 +1,123 @@
+/* ---------- Index page (cards) ---------- */
+.index {
+    max-width: 1100px;
+}
+
+.card-group {
+    margin-top: 22px;
+}
+
+.card-group h2 {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #aaa;
+    border-bottom: 1px solid #444;
+    padding-bottom: 6px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+}
+
+/* The title link stretches over the whole card (::after), so the card is
+   one click target; .card-links sit above it so they stay clickable. */
+.card {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    padding: 12px 14px;
+    transition: background 0.12s, border-color 0.12s;
+}
+
+.card:hover {
+    background: #333;
+    border-color: #666;
+}
+
+/* Fixed 64px slot; the image keeps its own size (most icons are 64px) and is
+   only scaled DOWN if larger, never stretched up. */
+.card-icon {
+    box-sizing: content-box;
+    width: 64px;
+    height: 64px;
+    flex: none;
+    background: #1a1a1a;
+    border: 1px solid #555;
+    object-fit: scale-down;
+    object-position: center;
+}
+
+.card-body {
+    min-width: 0;
+}
+
+.card-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+}
+
+.card-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card-title:focus-visible {
+    outline: none;
+}
+
+.card:has(.card-title:focus-visible) {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+}
+
+.card p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #bbb;
+}
+
+.card-links {
+    position: relative;   /* above the stretched title link */
+    z-index: 1;
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.card-links a {
+    background: #444;
+    color: #fff;
+    padding: 3px 9px;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.card-links a:hover {
+    background: #666;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    max-width: 1100px;
+    margin-top: 28px;
+    padding-top: 10px;
+    border-top: 1px solid #444;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.site-footer a {
+    color: #aaa;
+}

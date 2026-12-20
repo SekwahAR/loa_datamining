@@ -86,11 +86,15 @@ function importProgress(file) {
 }
 
 
+// Progress: {id: true}. Older exports may hold a tier count (number) from the tier-select version: not completed.
+function isCompleted(id, completed) {
+    return completed[id] === true;
+}
+
 function applyCompletedState() {
     const completed = loadCompleted();
     document.querySelectorAll("tr[data-id]").forEach(row => {
-        const id = row.dataset.id;
-        const isDone = !!completed[id];
+        const isDone = isCompleted(row.dataset.id, completed);
         row.dataset.completed = isDone ? "yes" : "no";
         row.classList.toggle("completed", isDone);
         const cb = row.querySelector(".completed-checkbox");
@@ -100,7 +104,6 @@ function applyCompletedState() {
 
 function filterTable() {
     const text = document.getElementById("search-box").value.toLowerCase();
-    const fEnabled = document.getElementById("filter-enabled").value;
     const fHidden = document.getElementById("filter-hidden").value;
     const fCompleted = document.getElementById("filter-completed").value;
     const fCat = activeCategory;
@@ -111,7 +114,6 @@ function filterTable() {
 
         let visible = true;
 
-        if (fEnabled !== "any" && row.dataset.enabled !== fEnabled) visible = false;
         if (fHidden !== "any" && row.dataset.hidden !== fHidden) visible = false;
         if (fCompleted !== "any" && row.dataset.completed !== fCompleted) visible = false;
         if (!row.textContent.toLowerCase().includes(text)) visible = false;
@@ -126,7 +128,7 @@ document.addEventListener("change", e => {
 
     const id = e.target.dataset.id;
     const completed = loadCompleted();
-    completed[id] = e.target.checked;
+    if (e.target.checked) completed[id] = true; else delete completed[id];
     saveCompleted(completed);
     applyCompletedState();
     renderCategorySummary();
@@ -179,9 +181,10 @@ function computeCategoryStats() {
             };
         }
 
+        const isDone = row.dataset.completed === "yes";
         stats[main].total++;
 
-        if (completed[id]) {
+        if (isDone) {
             stats[main].completed++;
         }
 
@@ -190,7 +193,7 @@ function computeCategoryStats() {
         }
 
         stats[main].subs[sub].total++;
-        if (completed[id]) {
+        if (isDone) {
             stats[main].subs[sub].completed++;
         }
     });
@@ -210,7 +213,64 @@ function clearCategoryFilter() {
 }
 
 
+// ---------- Rank XP / rank ----------
+function computePoints() {
+    const completed = loadCompleted();
+    // legacy*: preview of the announced change (Legacy achievements giving Rank XP again); not counted in earned/max
+    let earned = 0, max = 0, legacyEarned = 0, legacyMax = 0;
+    document.querySelectorAll("#ach-table-all tbody tr[data-id]").forEach(row => {
+        const lp = parseInt(row.dataset.legacyPoints || "0", 10);
+        if (lp) {
+            legacyMax += lp;
+            if (isCompleted(row.dataset.id, completed)) legacyEarned += lp;
+        }
+        const pts = parseInt(row.dataset.points || "0", 10);
+        if (!pts) return;
+        const done = isCompleted(row.dataset.id, completed);
+        max += pts;
+        if (done) earned += pts;
+    });
+    return { earned, max, legacyEarned, legacyMax };
+}
+
+function renderRankPanel() {
+    const panel = document.getElementById("rank-panel");
+    const ranks = window.ACH_RANKS || [];
+    if (!panel || !ranks.length) return;
+
+    const { earned, max, legacyEarned, legacyMax } = computePoints();
+    let current = null, next = ranks[0];
+    ranks.forEach((r, i) => {
+        if (earned >= r.req_total) { current = r; next = ranks[i + 1] || null; }
+    });
+
+    const prevReq = current ? current.req_total : 0;
+    const pct = next ? Math.min(100, (earned - prevReq) / (next.req_total - prevReq) * 100) : 100;
+    const fmt = n => n.toLocaleString();
+    const rankName = current
+        ? `<span style="color:${current.color}">${current.name}</span>`
+        : `<span class="muted">No rank yet</span>`;
+    const nextTxt = next
+        ? `Next: <span style="color:${next.color}">${next.name}</span> at ${fmt(next.req_total)}` +
+          (next.req_total > max ? ` <span class="warn" title="More than the theoretical max with current data">(unreachable)</span>` : "")
+        : "Max rank reached";
+
+    panel.innerHTML = `
+        <div class="rank-line"><strong>Rank:</strong> ${rankName}
+            <span class="rank-xp">${fmt(earned)} XP</span></div>
+        <div class="rank-bar"><div style="width:${pct}%"></div></div>
+        <div class="rank-sub">${nextTxt}</div>
+        <div class="rank-sub">Theoretical max: ${fmt(max)} XP (${(max ? earned / max * 100 : 0).toFixed(1)}%)</div>
+        <div class="rank-sub legacy-preview" title="Legacy achievements are announced to give Rank XP again (not live yet). Same 20/30/50 per rarity assumed.">
+            Legacy (upcoming): +${fmt(legacyEarned)} / ${fmt(legacyMax)} XP
+            &rarr; ${fmt(earned + legacyEarned)} / ${fmt(max + legacyMax)}</div>`;
+    panel.title = ranks.map(r =>
+        `${r.name}: ${fmt(r.req_total)} XP` + (r.reward_title ? ` - title "${r.reward_title}"` : "") +
+        (r.reward_item ? ` + ${r.reward_item}` : "")).join("\n");
+}
+
 function renderCategorySummary() {
+    renderRankPanel();
     const stats = computeCategoryStats();
     const container = document.getElementById("category-summary");
     container.innerHTML = "";
