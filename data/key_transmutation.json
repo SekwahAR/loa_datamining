@@ -1,6 +1,352 @@
 {
   "title": "Hell Key Transmutation",
-  "generated_at": "2026-12-20 20:14",
+  "generated_at": "2026-12-20 22:19",
+  "matrix": {
+    "families": {
+      "Use_13_58.png": {
+        "name": "Hell Key of Destiny",
+        "icon": "../assets/icons/use/Use_13_58.png"
+      },
+      "Use_13_59.png": {
+        "name": "Netherworld Flame Key",
+        "icon": "../assets/icons/use/Use_13_59.png"
+      },
+      "Use_13_60.png": {
+        "name": "Netherworld Frost Key",
+        "icon": "../assets/icons/use/Use_13_60.png"
+      }
+    },
+    "grades": {
+      "0": {
+        "id": 0,
+        "key": "common",
+        "name": "Normal",
+        "color": "#FFFFFF"
+      },
+      "1": {
+        "id": 1,
+        "key": "uncommon",
+        "name": "Uncommon",
+        "color": "#8DF901"
+      },
+      "2": {
+        "id": 2,
+        "key": "rare",
+        "name": "Rare",
+        "color": "#00B0FA"
+      },
+      "3": {
+        "id": 3,
+        "key": "epic",
+        "name": "Epic",
+        "color": "#BA00F9"
+      },
+      "4": {
+        "id": 4,
+        "key": "legend",
+        "name": "Legendary",
+        "color": "#F99200"
+      },
+      "5": {
+        "id": 5,
+        "key": "relic",
+        "name": "Relic",
+        "color": "#FF6000"
+      },
+      "6": {
+        "id": 6,
+        "key": "ancient",
+        "name": "Ancient",
+        "color": "#E3C7A1"
+      }
+    },
+    "columns": [
+      {
+        "family": "Use_13_58.png",
+        "grade": 0
+      },
+      {
+        "family": "Use_13_58.png",
+        "grade": 1
+      },
+      {
+        "family": "Use_13_58.png",
+        "grade": 2
+      },
+      {
+        "family": "Use_13_58.png",
+        "grade": 3
+      },
+      {
+        "family": "Use_13_58.png",
+        "grade": 4
+      },
+      {
+        "family": "Use_13_58.png",
+        "grade": 5
+      },
+      {
+        "family": "Use_13_58.png",
+        "grade": 6
+      },
+      {
+        "family": "Use_13_59.png",
+        "grade": null
+      },
+      {
+        "family": "Use_13_60.png",
+        "grade": null
+      }
+    ],
+    "rows": [
+      {
+        "grade": 2,
+        "input": {
+          "id": 659000153,
+          "name": "Hell Key of Destiny VI",
+          "icon_file": "Use_13_84.png",
+          "icon": "../assets/icons/use/Use_13_84.png",
+          "item_level": 1750,
+          "grade": {
+            "id": 2,
+            "key": "rare",
+            "name": "Rare",
+            "color": "#00B0FA"
+          },
+          "base_name": "Hell Key of Destiny"
+        },
+        "cells": [
+          {
+            "chance": 15,
+            "shift": -2,
+            "grade": 0,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": -1,
+            "grade": 1,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": 0,
+            "grade": 2,
+            "is_input": true
+          },
+          {
+            "chance": 15,
+            "shift": 1,
+            "grade": 3,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": 2,
+            "grade": 4,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": 3,
+            "grade": 5,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": 4,
+            "grade": 6,
+            "is_input": false
+          },
+          {
+            "chance": 20,
+            "shift": 0,
+            "grade": 2,
+            "is_input": false
+          },
+          {
+            "chance": 20,
+            "shift": 0,
+            "grade": 2,
+            "is_input": false
+          }
+        ]
+      },
+      {
+        "grade": 3,
+        "input": {
+          "id": 659000154,
+          "name": "Hell Key of Destiny VI",
+          "icon_file": "Use_13_84.png",
+          "icon": "../assets/icons/use/Use_13_84.png",
+          "item_level": 1750,
+          "grade": {
+            "id": 3,
+            "key": "epic",
+            "name": "Epic",
+            "color": "#BA00F9"
+          },
+          "base_name": "Hell Key of Destiny"
+        },
+        "cells": [
+          {
+            "chance": null,
+            "shift": -3,
+            "grade": 0,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": -2,
+            "grade": 1,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": -1,
+            "grade": 2,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": 0,
+            "grade": 3,
+            "is_input": true
+          },
+          {
+            "chance": 15,
+            "shift": 1,
+            "grade": 4,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": 2,
+            "grade": 5,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": 3,
+            "grade": 6,
+            "is_input": false
+          },
+          {
+            "chance": 20,
+            "shift": 0,
+            "grade": 3,
+            "is_input": false
+          },
+          {
+            "chance": 20,
+            "shift": 0,
+            "grade": 3,
+            "is_input": false
+          }
+        ]
+      },
+      {
+        "grade": 4,
+        "input": {
+          "id": 659000155,
+          "name": "Hell Key of Destiny VI",
+          "icon_file": "Use_13_84.png",
+          "icon": "../assets/icons/use/Use_13_84.png",
+          "item_level": 1750,
+          "grade": {
+            "id": 4,
+            "key": "legend",
+            "name": "Legendary",
+            "color": "#F99200"
+          },
+          "base_name": "Hell Key of Destiny"
+        },
+        "cells": [
+          {
+            "chance": null,
+            "shift": -4,
+            "grade": 0,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": -3,
+            "grade": 1,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": -2,
+            "grade": 2,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": -1,
+            "grade": 3,
+            "is_input": false
+          },
+          {
+            "chance": null,
+            "shift": 0,
+            "grade": 4,
+            "is_input": true
+          },
+          {
+            "chance": 15,
+            "shift": 1,
+            "grade": 5,
+            "is_input": false
+          },
+          {
+            "chance": 15,
+            "shift": 2,
+            "grade": 6,
+            "is_input": false
+          },
+          {
+            "chance": 20,
+            "shift": 0,
+            "grade": 4,
+            "is_input": false
+          },
+          {
+            "chance": 20,
+            "shift": 0,
+            "grade": 4,
+            "is_input": false
+          }
+        ]
+      }
+    ],
+    "levels": [
+      {
+        "level": "I",
+        "item_level": 1580
+      },
+      {
+        "level": "II",
+        "item_level": 1640
+      },
+      {
+        "level": "III",
+        "item_level": 1680
+      },
+      {
+        "level": "IV",
+        "item_level": 1700
+      },
+      {
+        "level": "V",
+        "item_level": 1730
+      },
+      {
+        "level": "VI",
+        "item_level": 1750
+      }
+    ],
+    "mismatches": {}
+  },
   "keys": [
     {
       "input": {
@@ -8,6 +354,7 @@
         "name": "Hell Key of Destiny I",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1580,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -21,6 +368,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 0,
             "key": "common",
@@ -34,6 +382,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -47,6 +396,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -60,6 +410,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -73,6 +424,7 @@
           "name": "Netherworld Flame Key I",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1580,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -86,6 +438,7 @@
           "name": "Netherworld Frost Key I",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1580,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -102,6 +455,7 @@
         "name": "Hell Key of Destiny I",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1580,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -115,6 +469,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -128,6 +483,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -141,6 +497,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -154,6 +511,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -167,6 +525,7 @@
           "name": "Netherworld Flame Key I",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1580,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -180,6 +539,7 @@
           "name": "Netherworld Frost Key I",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1580,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -196,6 +556,7 @@
         "name": "Hell Key of Destiny I",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1580,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -209,6 +570,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -222,6 +584,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -235,6 +598,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -248,6 +612,7 @@
           "name": "Hell Key of Destiny I",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1580,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -261,6 +626,7 @@
           "name": "Netherworld Flame Key I",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1580,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -274,6 +640,7 @@
           "name": "Netherworld Frost Key I",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1580,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -290,6 +657,7 @@
         "name": "Hell Key of Destiny II",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1640,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -303,6 +671,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 0,
             "key": "common",
@@ -316,6 +685,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -329,6 +699,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -342,6 +713,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -355,6 +727,7 @@
           "name": "Netherworld Flame Key II",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1640,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -368,6 +741,7 @@
           "name": "Netherworld Frost Key II",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1640,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -384,6 +758,7 @@
         "name": "Hell Key of Destiny II",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1640,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -397,6 +772,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -410,6 +786,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -423,6 +800,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -436,6 +814,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -449,6 +828,7 @@
           "name": "Netherworld Flame Key II",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1640,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -462,6 +842,7 @@
           "name": "Netherworld Frost Key II",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1640,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -478,6 +859,7 @@
         "name": "Hell Key of Destiny II",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1640,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -491,6 +873,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -504,6 +887,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -517,6 +901,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -530,6 +915,7 @@
           "name": "Hell Key of Destiny II",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1640,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -543,6 +929,7 @@
           "name": "Netherworld Flame Key II",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1640,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -556,6 +943,7 @@
           "name": "Netherworld Frost Key II",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1640,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -572,6 +960,7 @@
         "name": "Hell Key of Destiny III",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1680,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -585,6 +974,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 0,
             "key": "common",
@@ -598,6 +988,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -611,6 +1002,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -624,6 +1016,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -637,6 +1030,7 @@
           "name": "Netherworld Flame Key III",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1680,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -650,6 +1044,7 @@
           "name": "Netherworld Frost Key III",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1680,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -666,6 +1061,7 @@
         "name": "Hell Key of Destiny III",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1680,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -679,6 +1075,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -692,6 +1089,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -705,6 +1103,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -718,6 +1117,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -731,6 +1131,7 @@
           "name": "Netherworld Flame Key III",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1680,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -744,6 +1145,7 @@
           "name": "Netherworld Frost Key III",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1680,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -760,6 +1162,7 @@
         "name": "Hell Key of Destiny III",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1680,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -773,6 +1176,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -786,6 +1190,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -799,6 +1204,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -812,6 +1218,7 @@
           "name": "Hell Key of Destiny III",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1680,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -825,6 +1232,7 @@
           "name": "Netherworld Flame Key III",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1680,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -838,6 +1246,7 @@
           "name": "Netherworld Frost Key III",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1680,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -854,6 +1263,7 @@
         "name": "Hell Key of Destiny IV",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1700,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -867,6 +1277,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 0,
             "key": "common",
@@ -880,6 +1291,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -893,6 +1305,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -906,6 +1319,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -919,6 +1333,7 @@
           "name": "Netherworld Flame Key IV",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1700,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -932,6 +1347,7 @@
           "name": "Netherworld Frost Key IV",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1700,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -948,6 +1364,7 @@
         "name": "Hell Key of Destiny IV",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1700,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -961,6 +1378,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -974,6 +1392,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -987,6 +1406,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1000,6 +1420,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1013,6 +1434,7 @@
           "name": "Netherworld Flame Key IV",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1700,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1026,6 +1448,7 @@
           "name": "Netherworld Frost Key IV",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1700,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1042,6 +1465,7 @@
         "name": "Hell Key of Destiny IV",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1700,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -1055,6 +1479,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1068,6 +1493,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1081,6 +1507,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1094,6 +1521,7 @@
           "name": "Hell Key of Destiny IV",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1700,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -1107,6 +1535,7 @@
           "name": "Netherworld Flame Key IV",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1700,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1120,6 +1549,7 @@
           "name": "Netherworld Frost Key IV",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1700,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1136,6 +1566,7 @@
         "name": "Hell Key of Destiny V",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1730,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -1149,6 +1580,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 0,
             "key": "common",
@@ -1162,6 +1594,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -1175,6 +1608,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1188,6 +1622,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1201,6 +1636,7 @@
           "name": "Netherworld Flame Key V",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1214,6 +1650,7 @@
           "name": "Netherworld Frost Key V",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1230,6 +1667,7 @@
         "name": "Hell Key of Destiny V",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1730,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -1243,6 +1681,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -1256,6 +1695,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1269,6 +1709,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1282,6 +1723,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1295,6 +1737,7 @@
           "name": "Netherworld Flame Key V",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1308,6 +1751,7 @@
           "name": "Netherworld Frost Key V",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1324,6 +1768,7 @@
         "name": "Hell Key of Destiny V",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1730,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -1337,6 +1782,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1350,6 +1796,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1363,6 +1810,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1376,6 +1824,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -1389,6 +1838,7 @@
           "name": "Netherworld Flame Key V",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1402,6 +1852,7 @@
           "name": "Netherworld Frost Key V",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1418,6 +1869,7 @@
         "name": "Hell Key of Destiny V",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1730,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -1431,6 +1883,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 0,
             "key": "common",
@@ -1444,6 +1897,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -1457,6 +1911,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1470,6 +1925,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1483,6 +1939,7 @@
           "name": "Netherworld Flame Key V",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1496,6 +1953,7 @@
           "name": "Netherworld Frost Key V",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1512,6 +1970,7 @@
         "name": "Hell Key of Destiny V",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1730,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -1525,6 +1984,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -1538,6 +1998,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1551,6 +2012,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1564,6 +2026,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1577,6 +2040,7 @@
           "name": "Netherworld Flame Key V",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1590,6 +2054,7 @@
           "name": "Netherworld Frost Key V",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1606,6 +2071,7 @@
         "name": "Hell Key of Destiny V",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1730,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -1619,6 +2085,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1632,6 +2099,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1645,6 +2113,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1658,6 +2127,7 @@
           "name": "Hell Key of Destiny V",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1730,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -1671,6 +2141,7 @@
           "name": "Netherworld Flame Key V",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1684,6 +2155,7 @@
           "name": "Netherworld Frost Key V",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1730,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1700,6 +2172,7 @@
         "name": "Hell Key of Destiny VI",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1750,
         "grade": {
           "id": 2,
           "key": "rare",
@@ -1713,6 +2186,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 0,
             "key": "common",
@@ -1726,6 +2200,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -1739,6 +2214,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1752,6 +2228,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1765,6 +2242,7 @@
           "name": "Netherworld Flame Key VI",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1750,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1778,6 +2256,7 @@
           "name": "Netherworld Frost Key VI",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1750,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1794,6 +2273,7 @@
         "name": "Hell Key of Destiny VI",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1750,
         "grade": {
           "id": 3,
           "key": "epic",
@@ -1807,6 +2287,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 1,
             "key": "uncommon",
@@ -1820,6 +2301,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1833,6 +2315,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1846,6 +2329,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1859,6 +2343,7 @@
           "name": "Netherworld Flame Key VI",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1750,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1872,6 +2357,7 @@
           "name": "Netherworld Frost Key VI",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1750,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1888,6 +2374,7 @@
         "name": "Hell Key of Destiny VI",
         "icon_file": "Use_13_84.png",
         "icon": "../assets/icons/use/Use_13_84.png",
+        "item_level": 1750,
         "grade": {
           "id": 4,
           "key": "legend",
@@ -1901,6 +2388,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 2,
             "key": "rare",
@@ -1914,6 +2402,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 3,
             "key": "epic",
@@ -1927,6 +2416,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 5,
             "key": "relic",
@@ -1940,6 +2430,7 @@
           "name": "Hell Key of Destiny VI",
           "icon_file": "Use_13_58.png",
           "icon": "../assets/icons/use/Use_13_58.png",
+          "item_level": 1750,
           "grade": {
             "id": 6,
             "key": "ancient",
@@ -1953,6 +2444,7 @@
           "name": "Netherworld Flame Key VI",
           "icon_file": "Use_13_59.png",
           "icon": "../assets/icons/use/Use_13_59.png",
+          "item_level": 1750,
           "grade": {
             "id": 4,
             "key": "legend",
@@ -1966,6 +2458,7 @@
           "name": "Netherworld Frost Key VI",
           "icon_file": "Use_13_60.png",
           "icon": "../assets/icons/use/Use_13_60.png",
+          "item_level": 1750,
           "grade": {
             "id": 4,
             "key": "legend",
