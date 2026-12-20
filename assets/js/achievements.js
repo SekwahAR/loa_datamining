@@ -1,7 +1,18 @@
 const STORAGE_KEY = "loa_completed_achievements";
 const EXPORT_META_KEY = "loa_completed_export_meta";
 
-let activeCategory = null;
+// Category toggles: ids of hidden categories (Category1Type), remembered per browser
+const HIDDEN_CATS_KEY = "loa_hidden_categories";
+let hiddenCategories = loadHiddenCategories();
+
+function loadHiddenCategories() {
+    try { return new Set(JSON.parse(localStorage.getItem(HIDDEN_CATS_KEY) || "[]")); }
+    catch { return new Set(); }
+}
+
+function saveHiddenCategories() {
+    try { localStorage.setItem(HIDDEN_CATS_KEY, JSON.stringify([...hiddenCategories])); } catch {}
+}
 
 function loadCompleted() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -106,7 +117,6 @@ function filterTable() {
     const text = document.getElementById("search-box").value.toLowerCase();
     const fHidden = document.getElementById("filter-hidden").value;
     const fCompleted = document.getElementById("filter-completed").value;
-    const fCat = activeCategory;
 
     document
       .querySelectorAll(".ach-table:not(.hidden) tbody tr")
@@ -117,7 +127,7 @@ function filterTable() {
         if (fHidden !== "any" && row.dataset.hidden !== fHidden) visible = false;
         if (fCompleted !== "any" && row.dataset.completed !== fCompleted) visible = false;
         if (!row.textContent.toLowerCase().includes(text)) visible = false;
-        if (fCat && row.dataset.catMain !== fCat) visible = false;
+        if (hiddenCategories.has(row.dataset.catMain)) visible = false;
 
         row.style.display = visible ? "" : "none";
     });
@@ -201,15 +211,26 @@ function computeCategoryStats() {
     return stats;
 }
 
-function clearCategoryFilter() {
-    activeCategory = null;
-    document
-      .querySelectorAll(".ach-table:not(.hidden) tbody tr")
-      .forEach(row => {
-          row.style.display = "";
-      });
-	renderCategorySummary(); // re-render category to account for "default" state (all)
-    filterTable(); // reapply text / dropdown filters
+function showAllCategories() {
+    hiddenCategories.clear();
+    saveHiddenCategories();
+    renderCategorySummary();
+    filterTable();
+}
+
+// click = hide/show this category; shift/ctrl/cmd+click = show only this one
+function toggleCategory(catId, only) {
+    if (only) {
+        const all = Object.keys(computeCategoryStats());
+        hiddenCategories = new Set(all.filter(c => c !== catId));
+    } else if (hiddenCategories.has(catId)) {
+        hiddenCategories.delete(catId);
+    } else {
+        hiddenCategories.add(catId);
+    }
+    saveHiddenCategories();
+    renderCategorySummary();
+    filterTable();
 }
 
 
@@ -275,36 +296,32 @@ function renderCategorySummary() {
     const container = document.getElementById("category-summary");
     container.innerHTML = "";
 
-    // ALL COUNTER
+    container.title = "Click: hide / show a category\nShift+click: show only that category\nAll: show every category";
+
+    // ALL COUNTER (totals of the categories currently shown)
     let total = 0;
     let completed = 0;
-
-    Object.values(stats).forEach(cat => {
+    Object.entries(stats).forEach(([catId, cat]) => {
+        if (hiddenCategories.has(catId)) return;
         total += cat.total;
         completed += cat.completed;
     });
 
     const allDiv = document.createElement("div");
     allDiv.className = "category-item";
-    allDiv.innerHTML = `<strong>All</strong>: ${completed} / ${total}`;
-    allDiv.onclick = () => clearCategoryFilter();
-    if (!activeCategory) {
-        allDiv.classList.add("active");
-    }
+    allDiv.innerHTML = `<strong>${hiddenCategories.size ? "Shown" : "All"}</strong>: ${completed} / ${total}`;
+    allDiv.onclick = () => showAllCategories();
+    if (!hiddenCategories.size) allDiv.classList.add("active");
     container.appendChild(allDiv);
 
-
-    // CATEGORY COUNTERS
+    // CATEGORY TOGGLES
     Object.entries(stats).forEach(([catId, data]) => {
         const div = document.createElement("div");
         div.className = "category-item";
         div.dataset.catMain = catId;
-        
-        if (activeCategory === catId) {
-            div.classList.add("active");
-        }
+        div.classList.toggle("off", hiddenCategories.has(catId));
         div.innerHTML = `<strong>${getCategoryName(catId)}</strong>: ${data.completed} / ${data.total}`;
-        div.onclick = () => filterByCategory(catId);
+        div.onclick = e => toggleCategory(catId, e.shiftKey || e.ctrlKey || e.metaKey);
         container.appendChild(div);
     });
 }
@@ -315,17 +332,4 @@ function getCategoryName(catId) {
     if (!row) return catId;
     const cell = row.querySelector(".col-cat");
     return cell ? cell.textContent.split(" / ")[0] : catId;
-}
-
-function filterByCategory(catMain) {
-    activeCategory = catMain;
-
-    document.querySelectorAll(".category-item").forEach(el => {
-        el.classList.toggle(
-            "active",
-            el.dataset.catMain === catMain
-        );
-    });
-
-    filterTable();
 }
