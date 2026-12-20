@@ -144,12 +144,16 @@ document.addEventListener("change", e => {
     renderCategorySummary();
 });
 
-window.addEventListener("load", () => {
+// Init as soon as the HTML is parsed (this script is "defer"), NOT on window "load": that waits for all
+// ~2,500 icons to download, which took seconds on GitHub Pages.
+function initPage() {
     applyCompletedState();
     renderCategorySummary();
     filterTable();
     updateExportHint();
-});
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPage);
+else initPage();
 
 
 function showTab(btn, tab) {
