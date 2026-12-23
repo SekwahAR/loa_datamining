@@ -328,3 +328,14 @@ th { overflow-wrap: normal; }
 .category-item.off:hover { color: #999; }
 .backup-info { color: #888; cursor: help; font-size: 0.95rem; }
 .progress-tools { cursor: default; }
+
+/* ---------- KR variant (kr_achievements.py) ---------- */
+.kr-intro { margin: 0 0 12px 0; padding: 8px 12px; max-width: 1000px; border-left: 3px solid #fe9600; background: #2a2a2a; font-size: 0.85rem; color: #ccc; }
+.tags { margin-top: 4px; }
+.tag { display: inline-block; margin-right: 4px; padding: 0 5px; border: 1px solid #555; border-radius: 3px; font-size: 0.7rem; font-weight: normal; color: #aaa; }
+.tag-new { color: #7ddc81; border-color: #4caf50; }
+.tag-kr { color: #7cc4ff; border-color: #3a7fb5; }
+.tag-legacy { color: #d9b38c; border-color: #8a6a48; }
+.was-cat { margin-top: 4px; font-size: 0.75rem; color: #888; }
+.kr-note { margin-top: 4px; font-size: 0.8rem; color: #d9b38c; }
+.category-summary.themes { grid-template-columns: repeat(auto-fill, minmax(230px, max-content)); }

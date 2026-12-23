@@ -1,8 +1,12 @@
 const STORAGE_KEY = "loa_completed_achievements";
 const EXPORT_META_KEY = "loa_completed_export_meta";
 
-// Category toggles: ids of hidden categories (Category1Type), remembered per browser
-const HIDDEN_CATS_KEY = "loa_hidden_categories";
+// Page options written by the generator for the theme format (KR rework of 2026-12-23): hiddenCatsKey, legacyCounts,
+// categories {id: name}, themeRewards {id: {xp, title, item}}. Empty = old category format.
+const PAGE = window.ACH_PAGE || {};
+
+// Category toggles: ids of hidden categories, remembered per browser
+const HIDDEN_CATS_KEY = PAGE.hiddenCatsKey || "loa_hidden_categories";
 let hiddenCategories = loadHiddenCategories();
 
 function loadHiddenCategories() {
@@ -157,24 +161,13 @@ else initPage();
 
 
 function showTab(btn, tab) {
-    const tableAll = document.getElementById("ach-table-all");
-    const tableNew = document.getElementById("ach-table-new");
-
-    tableAll.classList.add("hidden");
-    tableNew.classList.add("hidden");
+    document.querySelectorAll(".ach-table").forEach(t => t.classList.toggle("hidden", t.id !== `ach-table-${tab}`));
 
     document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.remove("active");
     });
 
     btn.classList.add("active");
-
-    if (tab === "all") {
-        tableAll.classList.remove("hidden");
-    } else {
-        tableNew.classList.remove("hidden");
-    }
-
     filterTable();
 }
 
@@ -241,7 +234,8 @@ function toggleCategory(catId, only) {
 // ---------- Rank XP / rank ----------
 function computePoints() {
     const completed = loadCompleted();
-    // legacy*: preview of the announced change (Legacy achievements giving Rank XP again); not counted in earned/max
+    // legacy*: Rank XP of Legacy achievements. Old format: only a preview, not in earned/max. Theme format
+    // (PAGE.legacyCounts): already earned ones count, unearned ones can no longer be obtained.
     let earned = 0, max = 0, legacyEarned = 0, legacyMax = 0;
     document.querySelectorAll("#ach-table-all tbody tr[data-id]").forEach(row => {
         const lp = parseInt(row.dataset.legacyPoints || "0", 10);
@@ -255,6 +249,17 @@ function computePoints() {
         max += pts;
         if (done) earned += pts;
     });
+    // Completing 100% of some themes (Legacy excluded) gives Rank XP too
+    const rewards = Object.entries(PAGE.themeRewards || {});
+    if (rewards.length) {
+        const stats = computeCategoryStats();
+        rewards.forEach(([id, r]) => {
+            const s = stats[id];
+            max += r.xp;
+            if (s && s.completed === s.total) earned += r.xp;
+        });
+    }
+    if (PAGE.legacyCounts) { earned += legacyEarned; max += legacyEarned; }
     return { earned, max, legacyEarned, legacyMax };
 }
 
@@ -280,15 +285,20 @@ function renderRankPanel() {
           (next.req_total > max ? ` <span class="warn" title="More than the theoretical max with current data">(unreachable)</span>` : "")
         : "Max rank reached";
 
+    const legacyLine = PAGE.legacyCounts
+        ? `<div class="rank-sub legacy-preview" title="Legacy achievements you already completed keep their Rank XP; the others can no longer be earned. Same 20/30/50 per rarity assumed.">
+            From Legacy: ${fmt(legacyEarned)} / ${fmt(legacyMax)} XP (included above)</div>`
+        : `<div class="rank-sub legacy-preview" title="Legacy achievements are announced to give Rank XP again (not live yet). Same 20/30/50 per rarity assumed.">
+            Legacy (upcoming): +${fmt(legacyEarned)} / ${fmt(legacyMax)} XP
+            &rarr; ${fmt(earned + legacyEarned)} / ${fmt(max + legacyMax)}</div>`;
+
     panel.innerHTML = `
         <div class="rank-line"><strong>Rank:</strong> ${rankName}
             <span class="rank-xp">${fmt(earned)} XP</span></div>
         <div class="rank-bar"><div style="width:${pct}%"></div></div>
         <div class="rank-sub">${nextTxt}</div>
         <div class="rank-sub">Theoretical max: ${fmt(max)} XP (${(max ? earned / max * 100 : 0).toFixed(1)}%)</div>
-        <div class="rank-sub legacy-preview" title="Legacy achievements are announced to give Rank XP again (not live yet). Same 20/30/50 per rarity assumed.">
-            Legacy (upcoming): +${fmt(legacyEarned)} / ${fmt(legacyMax)} XP
-            &rarr; ${fmt(earned + legacyEarned)} / ${fmt(max + legacyMax)}</div>`;
+        ${legacyLine}`;
     panel.title = ranks.map(r =>
         `${r.name}: ${fmt(r.req_total)} XP` + (r.reward_title ? ` - title "${r.reward_title}"` : "") +
         (r.reward_item ? ` + ${r.reward_item}` : "")).join("\n");
@@ -299,6 +309,7 @@ function renderCategorySummary() {
     const stats = computeCategoryStats();
     const container = document.getElementById("category-summary");
     container.innerHTML = "";
+    container.classList.toggle("themes", !!PAGE.categories);     // longer names: wider columns
 
     container.title = "Click: hide / show a category\nShift+click: show only that category\nAll: show every category";
 
@@ -325,6 +336,11 @@ function renderCategorySummary() {
         div.dataset.catMain = catId;
         div.classList.toggle("off", hiddenCategories.has(catId));
         div.innerHTML = `<strong>${getCategoryName(catId)}</strong>: ${data.completed} / ${data.total}`;
+        const reward = (PAGE.themeRewards || {})[catId];
+        if (reward) {
+            div.title = "100% reward: " + [reward.xp && `${reward.xp} Rank XP`, reward.title && `title "${reward.title}"`,
+                reward.item && `item "${reward.item}"`].filter(Boolean).join(", ") + "\n\n" + container.title;
+        }
         div.onclick = e => toggleCategory(catId, e.shiftKey || e.ctrlKey || e.metaKey);
         container.appendChild(div);
     });
@@ -332,6 +348,7 @@ function renderCategorySummary() {
 
 
 function getCategoryName(catId) {
+    if (PAGE.categories) return PAGE.categories[catId] || catId;
     const row = document.querySelector(`tr[data-cat-main="${catId}"]`);
     if (!row) return catId;
     const cell = row.querySelector(".col-cat");
