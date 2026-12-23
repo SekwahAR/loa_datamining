@@ -1,0 +1,45 @@
+/* ---------- Slot honing ---------- */
+.notes {
+    max-width: 900px;
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    border-left: 3px solid #c9a227;
+    background: #2d2a1e;
+    color: #ddd;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.notes p { margin: 0; }
+.notes ul { margin: 6px 0 0; padding-left: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs .tab-btn { margin: 0; }
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 0.9rem;
+}
+
+.controls select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 5px 6px;
+    font: inherit;
+}
+
+.caption { margin: 10px 0; color: #bbb; font-size: 0.85rem; }
+
+.honing-wrap { max-width: 1200px; }
+.honing { table-layout: auto; font-variant-numeric: tabular-nums; }
+.honing th, .honing td { vertical-align: middle; overflow-wrap: normal; }
+.honing thead th { font-size: 0.85rem; }
+.honing thead img { display: block; width: 36px; height: 36px; margin: 0 auto 4px; object-fit: contain; }
+.honing tbody th, .honing tfoot th { height: auto; white-space: nowrap; }
+.honing .stats { white-space: nowrap; font-size: 0.85rem; }
+.honing .sub { color: #aaa; font-size: 0.75rem; }
+.honing tfoot td, .honing tfoot th { background: #3a3520; font-weight: 600; white-space: normal; }
+.honing tbody tr:hover { background: #383838; }
