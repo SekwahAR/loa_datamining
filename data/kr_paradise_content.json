@@ -1,0 +1,760 @@
+{
+  "title": "KR Paradise – Elysian & Crucible",
+  "generated_at": "2026-12-23 18:15",
+  "elysian": {
+    "2": [
+      {
+        "level": 1,
+        "open_date": null,
+        "paradise_power": 15000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "paradise_power": 29000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "paradise_power": 48000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 4,
+        "open_date": "2026-01-28",
+        "paradise_power": 77000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 5,
+        "open_date": "2026-02-04",
+        "paradise_power": 160000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 6,
+        "open_date": "2026-02-11",
+        "paradise_power": 330000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 7,
+        "open_date": "2026-02-18",
+        "paradise_power": 480000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 8,
+        "open_date": "2026-02-25",
+        "paradise_power": 920000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 9,
+        "open_date": "2026-03-04",
+        "paradise_power": 1300000,
+        "min_grade": 4,
+        "max_grade": 6
+      },
+      {
+        "level": 10,
+        "open_date": "2026-03-11",
+        "paradise_power": 2300000,
+        "min_grade": 4,
+        "max_grade": 6
+      }
+    ],
+    "3": [
+      {
+        "level": 1,
+        "open_date": null,
+        "paradise_power": 12000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "paradise_power": 24000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "paradise_power": 40000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 4,
+        "open_date": "2026-05-27",
+        "paradise_power": 70000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 5,
+        "open_date": "2026-06-03",
+        "paradise_power": 150000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 6,
+        "open_date": "2026-06-10",
+        "paradise_power": 360000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 7,
+        "open_date": "2026-06-17",
+        "paradise_power": 550000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 8,
+        "open_date": "2026-06-24",
+        "paradise_power": 1200000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 9,
+        "open_date": "2026-07-01",
+        "paradise_power": 2100000,
+        "min_grade": 4,
+        "max_grade": 6
+      },
+      {
+        "level": 10,
+        "open_date": "2026-07-08",
+        "paradise_power": 4500000,
+        "min_grade": 4,
+        "max_grade": 6
+      }
+    ],
+    "4": [
+      {
+        "level": 1,
+        "open_date": null,
+        "paradise_power": 12000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "paradise_power": 24000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "paradise_power": 40000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 4,
+        "open_date": "2026-09-16",
+        "paradise_power": 70000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 5,
+        "open_date": "2026-09-23",
+        "paradise_power": 150000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 6,
+        "open_date": "2026-09-30",
+        "paradise_power": 360000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 7,
+        "open_date": "2026-10-07",
+        "paradise_power": 550000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 8,
+        "open_date": "2026-10-14",
+        "paradise_power": 1200000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 9,
+        "open_date": "2026-10-21",
+        "paradise_power": 2100000,
+        "min_grade": 4,
+        "max_grade": 6
+      },
+      {
+        "level": 10,
+        "open_date": "2026-10-28",
+        "paradise_power": 4500000,
+        "min_grade": 4,
+        "max_grade": 6
+      }
+    ],
+    "5": [
+      {
+        "level": 1,
+        "open_date": null,
+        "paradise_power": 12000,
+        "min_grade": 0,
+        "max_grade": 3
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "paradise_power": 28000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "paradise_power": 69000,
+        "min_grade": 1,
+        "max_grade": 4
+      },
+      {
+        "level": 4,
+        "open_date": "2026-12-30",
+        "paradise_power": 140000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 5,
+        "open_date": "2027-01-06",
+        "paradise_power": 380000,
+        "min_grade": 2,
+        "max_grade": 5
+      },
+      {
+        "level": 6,
+        "open_date": "2027-01-13",
+        "paradise_power": 780000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 7,
+        "open_date": "2027-01-20",
+        "paradise_power": 1500000,
+        "min_grade": 3,
+        "max_grade": 6
+      },
+      {
+        "level": 8,
+        "open_date": "2027-01-27",
+        "paradise_power": 2700000,
+        "min_grade": 4,
+        "max_grade": 6
+      },
+      {
+        "level": 9,
+        "open_date": "2027-02-03",
+        "paradise_power": 4800000,
+        "min_grade": 4,
+        "max_grade": 6
+      },
+      {
+        "level": 10,
+        "open_date": "2027-02-10",
+        "paradise_power": 7000000,
+        "min_grade": 4,
+        "max_grade": 6
+      }
+    ]
+  },
+  "crucible": {
+    "2": [
+      {
+        "level": 1,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 29000,
+        "boss_name": "Black Mountain Demon's Shadow",
+        "hp": 887544
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 48000,
+        "boss_name": "Saldone's Shadow",
+        "hp": 2290870
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 77000,
+        "boss_name": "Maneth's Shadow",
+        "hp": 3774950
+      },
+      {
+        "level": 4,
+        "open_date": "2026-01-28",
+        "min_ilvl": 0,
+        "paradise_power": 160000,
+        "boss_name": "Scientist Mari's Shadow",
+        "hp": 6820491
+      },
+      {
+        "level": 5,
+        "open_date": "2026-02-04",
+        "min_ilvl": 0,
+        "paradise_power": 330000,
+        "boss_name": "Archbishop Wilhelm's Shadow",
+        "hp": 11830310
+      },
+      {
+        "level": 6,
+        "open_date": "2026-02-11",
+        "min_ilvl": 0,
+        "paradise_power": 480000,
+        "boss_name": "Ur'nil's Shadow",
+        "hp": 19950000
+      },
+      {
+        "level": 7,
+        "open_date": "2026-02-18",
+        "min_ilvl": 0,
+        "paradise_power": 920000,
+        "boss_name": "Chromanium's Shadow",
+        "hp": 32784143
+      },
+      {
+        "level": 8,
+        "open_date": "2026-02-25",
+        "min_ilvl": 0,
+        "paradise_power": 1300000,
+        "boss_name": "Nacrasena's Shadow",
+        "hp": 55575300
+      },
+      {
+        "level": 9,
+        "open_date": "2026-03-04",
+        "min_ilvl": 0,
+        "paradise_power": 2300000,
+        "boss_name": "Calventus's Shadow",
+        "hp": 78495526
+      },
+      {
+        "level": 10,
+        "open_date": "2026-03-11",
+        "min_ilvl": 0,
+        "paradise_power": 3500000,
+        "boss_name": "Lumerus's Shadow",
+        "hp": 189100920
+      },
+      {
+        "level": 11,
+        "open_date": "2026-03-18",
+        "min_ilvl": 0,
+        "paradise_power": 4800000,
+        "boss_name": "Ur'nil's Powerful Afterimage",
+        "hp": 249283562
+      },
+      {
+        "level": 12,
+        "open_date": "2026-03-25",
+        "min_ilvl": 0,
+        "paradise_power": 6300000,
+        "boss_name": "Chromanium's Powerful Afterimage",
+        "hp": 328619725
+      },
+      {
+        "level": 13,
+        "open_date": "2026-04-01",
+        "min_ilvl": 0,
+        "paradise_power": 7800000,
+        "boss_name": "Nacrasena's Powerful Afterimage",
+        "hp": 433205177
+      },
+      {
+        "level": 14,
+        "open_date": "2026-04-08",
+        "min_ilvl": 0,
+        "paradise_power": 9100000,
+        "boss_name": "Calventus's Powerful Afterimage",
+        "hp": 571075637
+      },
+      {
+        "level": 15,
+        "open_date": "2026-04-15",
+        "min_ilvl": 0,
+        "paradise_power": 33000000,
+        "boss_name": "Lumerus Eternal Afterimage",
+        "hp": 2273492975
+      }
+    ],
+    "3": [
+      {
+        "level": 1,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 24000,
+        "boss_name": "Black Mountain Demon's Shadow",
+        "hp": 887544
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 40000,
+        "boss_name": "Saldone's Shadow",
+        "hp": 2089300
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 70000,
+        "boss_name": "Maneth's Shadow",
+        "hp": 3139862
+      },
+      {
+        "level": 4,
+        "open_date": "2026-05-27",
+        "min_ilvl": 0,
+        "paradise_power": 150000,
+        "boss_name": "Scientist Mari's Shadow",
+        "hp": 9858591
+      },
+      {
+        "level": 5,
+        "open_date": "2026-06-03",
+        "min_ilvl": 0,
+        "paradise_power": 360000,
+        "boss_name": "Archbishop Wilhelm's Shadow",
+        "hp": 17100000
+      },
+      {
+        "level": 6,
+        "open_date": "2026-06-10",
+        "min_ilvl": 0,
+        "paradise_power": 550000,
+        "boss_name": "Ur'nil's Shadow",
+        "hp": 28836528
+      },
+      {
+        "level": 7,
+        "open_date": "2026-06-17",
+        "min_ilvl": 0,
+        "paradise_power": 1200000,
+        "boss_name": "Chromanium's Shadow",
+        "hp": 59657316
+      },
+      {
+        "level": 8,
+        "open_date": "2026-06-24",
+        "min_ilvl": 0,
+        "paradise_power": 2100000,
+        "boss_name": "Nacrasena's Shadow",
+        "hp": 116113229
+      },
+      {
+        "level": 9,
+        "open_date": "2026-07-01",
+        "min_ilvl": 0,
+        "paradise_power": 4500000,
+        "boss_name": "Calventus's Shadow",
+        "hp": 216194616
+      },
+      {
+        "level": 10,
+        "open_date": "2026-07-08",
+        "min_ilvl": 0,
+        "paradise_power": 6800000,
+        "boss_name": "Lumerus's Shadow",
+        "hp": 475000000
+      },
+      {
+        "level": 11,
+        "open_date": "2026-07-15",
+        "min_ilvl": 0,
+        "paradise_power": 9000000,
+        "boss_name": "Ur'nil's Powerful Afterimage",
+        "hp": 686583905
+      },
+      {
+        "level": 12,
+        "open_date": "2026-07-22",
+        "min_ilvl": 0,
+        "paradise_power": 11000000,
+        "boss_name": "Chromanium's Powerful Afterimage",
+        "hp": 1088162157
+      },
+      {
+        "level": 13,
+        "open_date": "2026-07-29",
+        "min_ilvl": 0,
+        "paradise_power": 14000000,
+        "boss_name": "Nacrasena's Powerful Afterimage",
+        "hp": 1434477105
+      },
+      {
+        "level": 14,
+        "open_date": "2026-08-05",
+        "min_ilvl": 0,
+        "paradise_power": 16000000,
+        "boss_name": "Calventus's Powerful Afterimage",
+        "hp": 2073450240
+      },
+      {
+        "level": 15,
+        "open_date": "2026-08-12",
+        "min_ilvl": 0,
+        "paradise_power": 32000000,
+        "boss_name": "Lumerus Eternal Afterimage",
+        "hp": 6261719515
+      }
+    ],
+    "4": [
+      {
+        "level": 1,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 24000,
+        "boss_name": "Black Mountain Demon's Shadow",
+        "hp": 887544
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 40000,
+        "boss_name": "Saldone's Shadow",
+        "hp": 2089300
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 70000,
+        "boss_name": "Maneth's Shadow",
+        "hp": 3139862
+      },
+      {
+        "level": 4,
+        "open_date": "2026-09-16",
+        "min_ilvl": 0,
+        "paradise_power": 150000,
+        "boss_name": "Scientist Mari's Shadow",
+        "hp": 9858591
+      },
+      {
+        "level": 5,
+        "open_date": "2026-09-23",
+        "min_ilvl": 0,
+        "paradise_power": 360000,
+        "boss_name": "Archbishop Wilhelm's Shadow",
+        "hp": 17100000
+      },
+      {
+        "level": 6,
+        "open_date": "2026-09-30",
+        "min_ilvl": 0,
+        "paradise_power": 550000,
+        "boss_name": "Ur'nil's Shadow",
+        "hp": 28836528
+      },
+      {
+        "level": 7,
+        "open_date": "2026-10-07",
+        "min_ilvl": 0,
+        "paradise_power": 1200000,
+        "boss_name": "Chromanium's Shadow",
+        "hp": 59657316
+      },
+      {
+        "level": 8,
+        "open_date": "2026-10-14",
+        "min_ilvl": 0,
+        "paradise_power": 2100000,
+        "boss_name": "Nacrasena's Shadow",
+        "hp": 116113229
+      },
+      {
+        "level": 9,
+        "open_date": "2026-10-21",
+        "min_ilvl": 0,
+        "paradise_power": 4500000,
+        "boss_name": "Calventus's Shadow",
+        "hp": 216194616
+      },
+      {
+        "level": 10,
+        "open_date": "2026-10-28",
+        "min_ilvl": 0,
+        "paradise_power": 6800000,
+        "boss_name": "Lumerus's Shadow",
+        "hp": 475000000
+      },
+      {
+        "level": 11,
+        "open_date": "2026-11-04",
+        "min_ilvl": 0,
+        "paradise_power": 9000000,
+        "boss_name": "Ur'nil's Powerful Afterimage",
+        "hp": 686583905
+      },
+      {
+        "level": 12,
+        "open_date": "2026-11-11",
+        "min_ilvl": 0,
+        "paradise_power": 11000000,
+        "boss_name": "Chromanium's Powerful Afterimage",
+        "hp": 1088162157
+      },
+      {
+        "level": 13,
+        "open_date": "2026-11-18",
+        "min_ilvl": 0,
+        "paradise_power": 14000000,
+        "boss_name": "Nacrasena's Powerful Afterimage",
+        "hp": 1434477105
+      },
+      {
+        "level": 14,
+        "open_date": "2026-11-25",
+        "min_ilvl": 0,
+        "paradise_power": 16000000,
+        "boss_name": "Calventus's Powerful Afterimage",
+        "hp": 2073450240
+      },
+      {
+        "level": 15,
+        "open_date": "2026-12-02",
+        "min_ilvl": 0,
+        "paradise_power": 32000000,
+        "boss_name": "Lumerus Eternal Afterimage",
+        "hp": 6261719515
+      }
+    ],
+    "5": [
+      {
+        "level": 1,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 28000,
+        "boss_name": "Black Mountain Demon's Shadow",
+        "hp": 887544
+      },
+      {
+        "level": 2,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 69000,
+        "boss_name": "Saldone's Shadow",
+        "hp": 2884040
+      },
+      {
+        "level": 3,
+        "open_date": null,
+        "min_ilvl": 0,
+        "paradise_power": 140000,
+        "boss_name": "Maneth's Shadow",
+        "hp": 7532000
+      },
+      {
+        "level": 4,
+        "open_date": "2026-12-30",
+        "min_ilvl": 0,
+        "paradise_power": 380000,
+        "boss_name": "Scientist Mari's Shadow",
+        "hp": 18785162
+      },
+      {
+        "level": 5,
+        "open_date": "2027-01-06",
+        "min_ilvl": 0,
+        "paradise_power": 780000,
+        "boss_name": "Archbishop Wilhelm's Shadow",
+        "hp": 39173842
+      },
+      {
+        "level": 6,
+        "open_date": "2027-01-13",
+        "min_ilvl": 0,
+        "paradise_power": 1500000,
+        "boss_name": "Ur'nil's Shadow",
+        "hp": 75847785
+      },
+      {
+        "level": 7,
+        "open_date": "2027-01-20",
+        "min_ilvl": 0,
+        "paradise_power": 2700000,
+        "boss_name": "Chromanium's Shadow",
+        "hp": 143107905
+      },
+      {
+        "level": 8,
+        "open_date": "2027-01-27",
+        "min_ilvl": 0,
+        "paradise_power": 4800000,
+        "boss_name": "Nacrasena's Shadow",
+        "hp": 242594899
+      },
+      {
+        "level": 9,
+        "open_date": "2027-02-03",
+        "min_ilvl": 0,
+        "paradise_power": 7000000,
+        "boss_name": "Calventus's Shadow",
+        "hp": 472982295
+      },
+      {
+        "level": 10,
+        "open_date": "2027-02-10",
+        "min_ilvl": 0,
+        "paradise_power": 9300000,
+        "boss_name": "Chromanium's Powerful Afterimage",
+        "hp": 788303825
+      },
+      {
+        "level": 11,
+        "open_date": "2027-02-17",
+        "min_ilvl": 0,
+        "paradise_power": 11000000,
+        "boss_name": "Nacrasena's Powerful Afterimage",
+        "hp": 1139445675
+      },
+      {
+        "level": 12,
+        "open_date": "2027-02-24",
+        "min_ilvl": 0,
+        "paradise_power": 23000000,
+        "boss_name": "Lumerus Eternal Afterimage",
+        "hp": 3773059140
+      }
+    ]
+  }
+}
