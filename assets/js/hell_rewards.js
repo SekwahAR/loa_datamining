@@ -36,9 +36,9 @@ function unique(attr) {
   )];
 }
 
-function fillSelect(select, values) {
+function fillSelect(select, values, labels = {}) {
   select.innerHTML = values
-    .map(v => `<option value="${v}">${v}</option>`)
+    .map(v => `<option value="${v}">${labels[v] ?? v}</option>`)
     .join('');
 }
 
@@ -62,7 +62,9 @@ function updateILevels() {
 
   const sorted = ilevels.sort((a, b) => Number(a) - Number(b));
 
-  fillSelect(ilevelSelect, sorted);
+  // KR Season 5+: reward combat power grades instead of item levels ("Grade 5 (6,100+)")
+  const labels = Object.fromEntries(tables.map(t => [t.dataset.ilevel, t.dataset.label]));
+  fillSelect(ilevelSelect, sorted, labels);
 
   if (sorted.includes(prev)) {
     ilevelSelect.value = prev;
