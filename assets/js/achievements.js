@@ -135,9 +135,49 @@ function filterTable() {
 
         row.style.display = visible ? "" : "none";
     });
+    updateSelectShown();
 }
 
+// ---------- "All shown" checkbox in the Completed header: acts on the rows the tab / search / filters leave visible ----------
+function shownRows() {
+    return [...document.querySelectorAll(".ach-table:not(.hidden) tbody tr[data-id]")].filter(r => r.style.display !== "none");
+}
+
+function updateSelectShown() {
+    const box = document.querySelector(".ach-table:not(.hidden) .select-shown-box");
+    if (!box) return;
+    const rows = shownRows();
+    const done = rows.filter(r => r.dataset.completed === "yes").length;
+    box.checked = rows.length > 0 && done === rows.length;
+    box.indeterminate = done > 0 && done < rows.length;
+    box.disabled = !rows.length;
+}
+
+function toggleShown() {
+    const rows = shownRows();
+    const open = rows.filter(r => r.dataset.completed !== "yes");
+    const mark = open.length > 0;               // something still open: mark it; all done: unmark
+    const targets = mark ? open : rows;
+    const n = `${targets.length.toLocaleString()} achievement${targets.length === 1 ? "" : "s"}`;
+    if (targets.length && confirm(mark ? `Mark ${n} shown as completed?` : `Remove the completed mark from ${n} shown?`)) {
+        const completed = loadCompleted();
+        targets.forEach(r => { if (mark) completed[r.dataset.id] = true; else delete completed[r.dataset.id]; });
+        saveCompleted(completed);
+        applyCompletedState();
+        renderCategorySummary();
+        filterTable();
+    }
+    updateSelectShown();                        // also puts the box back after Cancel
+}
+
+// The whole Completed cell is clickable, not only the box
+document.addEventListener("click", e => {
+    const cell = e.target.closest("td.col-completed");
+    if (cell && !e.target.closest("input")) cell.querySelector(".completed-checkbox")?.click();
+});
+
 document.addEventListener("change", e => {
+    if (e.target.classList.contains("select-shown-box")) { toggleShown(); return; }
     if (!e.target.classList.contains("completed-checkbox")) return;
 
     const id = e.target.dataset.id;
@@ -146,6 +186,7 @@ document.addEventListener("change", e => {
     saveCompleted(completed);
     applyCompletedState();
     renderCategorySummary();
+    updateSelectShown();
 });
 
 // Init as soon as the HTML is parsed (this script is "defer"), NOT on window "load": that waits for all
