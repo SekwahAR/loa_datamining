@@ -1,0 +1,67 @@
+/* ---------- Crafting ---------- */
+.notes {
+    max-width: 900px;
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    border-left: 3px solid #c9a227;
+    background: #2d2a1e;
+    color: #ddd;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.notes p { margin: 0; }
+.notes ul { margin: 6px 0 0; padding-left: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs .tab-btn { margin: 0; }
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 0.9rem;
+}
+
+.controls select {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 5px 6px;
+    font: inherit;
+}
+
+.caption { margin: 10px 0; color: #bbb; font-size: 0.85rem; }
+
+.controls input {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 5px 6px;
+    font: inherit;
+}
+
+.crafting-wrap { max-width: 1300px; }
+.crafting { table-layout: auto; font-variant-numeric: tabular-nums; }
+.crafting th, .crafting td { vertical-align: middle; overflow-wrap: normal; }
+.crafting thead th { font-size: 0.85rem; }
+.crafting tbody th { height: auto; text-align: left; font-weight: 500; background: none; }
+.crafting .time { white-space: nowrap; }
+.crafting td.mats { text-align: left; }
+.crafting small { display: block; color: #aaa; font-size: 0.75rem; }
+.crafting tbody tr:hover { background: #383838; }
+.crafting tbody tr.alt { background: #2a2a2a; }
+.crafting tbody tr:not(.alt):not(:hover) { background: #262626; }
+.item { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.mats .item { display: flex; font-size: 0.85rem; }
+.mats .item + .item { margin-top: 4px; }
+.item img { width: 36px; height: 36px; flex: none; object-fit: contain; }
+.mats .item img, .num img { width: 24px; height: 24px; object-fit: contain; }
+.num { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.item abbr { color: #c9a227; text-decoration: none; cursor: help; }
+.qty { font-weight: 700; white-space: nowrap; }
+.tag { margin-left: 6px; padding: 1px 6px; border: 1px solid #666; border-radius: 8px; color: #bbb; font-size: 0.7rem; }
+.g1 .name { color: #8fd14f; }
+.g2 .name { color: #4db8ff; }
+.g3 .name { color: #d07bff; }
+.g4 .name { color: #ffab2e; }
