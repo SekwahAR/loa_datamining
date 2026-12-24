@@ -58,6 +58,18 @@
 .item + .item { margin-top: 8px; }
 .item .text { min-width: 0; }
 .item .name { font-weight: 600; line-height: 1.3; }
+.pickitem {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pickitem:hover, .pickitem:focus-visible { text-decoration: underline; }
+
 .item .qty { color: #fff; font-weight: 700; white-space: nowrap; }
 
 .item .sub {
@@ -113,6 +125,8 @@
     white-space: nowrap;
 }
 
+.tag.bound { background: #3a3a3a; color: #aaa; font-weight: 400; }
+.tag.trade { background: #1f4d2c; color: #b9f0c6; font-weight: 400; }
 .tag.un { background: #5a4a12; color: #ffe9a8; }
 
 .pick { margin-bottom: 6px; font-size: 0.8rem; color: #ffd76a; }
@@ -134,3 +148,5 @@
     .item { flex-direction: column; align-items: flex-start; gap: 4px; }
     #search, #target { width: 100%; }
 }
+
+.notes code { padding: 1px 5px; border-radius: 3px; background: #1a1a1a; color: #fff; }
