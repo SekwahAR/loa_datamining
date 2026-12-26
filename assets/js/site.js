@@ -1,9 +1,25 @@
 // Shared site bits for every page: adds "Back to index" and
 // "Support me on Ko-fi" links to the end of the header's .last-updated line.
 // Plain links, no third-party script. Edit KOFI_URL here to change it everywhere.
+// On the live domain it also hides ".html" and "index.html" in the address bar and in links: GitHub Pages serves
+// both forms. Not elsewhere, because a local preview only knows the real file names.
 (function () {
+    var LIVE_HOST = "vairgrys.fyi";
     var KOFI_URL = "https://ko-fi.com/F2F62CQXWW";
     var HOME_URL = "index.html";
+
+    function clean(path) {
+        return path.replace(/(^|\/)index(\.html)?$/, "$1").replace(/\.html$/, "");
+    }
+
+    function cleanUrls() {
+        if (location.hostname !== LIVE_HOST) return;
+        var path = clean(location.pathname);
+        if (path !== location.pathname) history.replaceState(history.state, "", path + location.search + location.hash);
+        document.querySelectorAll("a[href]").forEach(function (a) {
+            if (a.origin === location.origin && clean(a.pathname) !== a.pathname) a.pathname = clean(a.pathname);
+        });
+    }
 
     function add() {
         if (document.querySelector(".kofi-link")) return;   // page already has one
@@ -31,9 +47,14 @@
         host.appendChild(wrap);
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", add);
-    } else {
+    function init() {
         add();
+        cleanUrls();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
     }
 })();

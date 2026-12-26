@@ -112,3 +112,4 @@ td {
 th {
   text-align: center;
 }
+abbr { color: #c9a227; text-decoration: none; cursor: help; }

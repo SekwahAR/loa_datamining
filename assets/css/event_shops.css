@@ -1,0 +1,141 @@
+/* ---------- Event shops ---------- */
+[hidden] { display: none !important; }
+.regions { margin-top: 6px; font-size: 0.9rem; }
+.regions a, .shop a { color: #8ab4f8; }
+
+.notes {
+    max-width: 900px;
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    border-left: 3px solid #c9a227;
+    background: #2d2a1e;
+    color: #ddd;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.notes p { margin: 0; }
+.notes ul { margin: 6px 0 0; padding-left: 18px; }
+
+.nav-row { display: flex; gap: 10px; margin-bottom: 8px; }
+.nav-row > span { flex: 0 0 120px; padding-top: 6px; color: #bbb; font-size: 0.85rem; }
+.nav-row > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-row .tab-btn, .parts .tab-btn { margin: 0; font: inherit; font-size: 0.85rem; }
+.tab-btn.active { background: #c9a227; color: #1b1b1b; font-weight: 600; }
+.tab-btn.active abbr { color: inherit; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; font-size: 0.9rem; }
+.controls select, .controls input { max-width: 260px; background: #333; color: #fff; border: 1px solid #555; padding: 5px 6px; font: inherit; }
+.caption { margin: 10px 0; color: #bbb; font-size: 0.85rem; }
+
+.shop { margin-bottom: 26px; }
+.shop h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.shop h3 { margin: 16px 0 6px; font-size: 1rem; color: #ddd; }
+.period, .total { margin: 0 0 6px; color: #bbb; font-size: 0.88rem; }
+.total b { color: #fff; }
+.status { margin-left: 6px; padding: 1px 8px; border-radius: 8px; font-size: 0.75rem; }
+.status.active { background: #2f5d34; color: #d8f5da; }
+.status.upcoming { background: #2d4b73; color: #d6e6ff; }
+
+.parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+.tab { max-width: 1240px; }
+.tab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 16px 0 8px; }
+.shop .tab-head h3 { margin: 0; }
+.shop .part-name { margin: 16px 0 0; color: #fff; }
+.paid { display: inline-flex; align-items: center; gap: 5px; color: #bbb; font-size: 0.85rem; }
+.paid img { width: 22px; height: 22px; }
+
+/* Grade colours: the ones the game's own tooltips use (GameMsg font colours) */
+.g0 { --g: #e6e6e6; }
+.g1 { --g: #91fe02; }
+.g2 { --g: #00b5ff; }
+.g3 { --g: #ce43fc; }
+.g4 { --g: #fe9600; }
+.g5 { --g: #ff6000; }
+.g6 { --g: #e3c7a1; }
+.g7 { --g: #3cf2e6; }
+.name { color: var(--g, inherit); }
+
+.goods {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.good {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 14px 7px 7px;
+    border: 1px solid #34383a;
+    background: #15191a;
+    font-variant-numeric: tabular-nums;
+}
+
+.good:hover { border-color: #6b6f70; }
+
+.icon {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #3f4344;
+    background: #1d2122;
+    background: linear-gradient(135deg, #14181a 15%, color-mix(in srgb, var(--g) 45%, #14181a));
+}
+
+.icon img { width: 46px; height: 46px; object-fit: contain; }
+.mystery { color: #c9a227; font-size: 1.6rem; font-weight: 700; }
+.what { min-width: 0; line-height: 1.3; }
+.what > .name { font-weight: 500; }
+.qty { font-weight: 700; white-space: nowrap; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 5px; }
+.badge { padding: 1px 7px; border: 1px solid transparent; border-radius: 3px; font-size: 0.74rem; line-height: 1.45; }
+.badge.total { background: #24434a; color: #c5e9f0; }
+.badge.reset { background: #3b3566; color: #dcd6ff; }
+.badge.need { border-color: #8a7432; color: #ecd48a; }
+.badge.bind { padding-inline: 2px; color: #9a9a9a; }
+
+.price { text-align: right; }
+.cost { display: inline-flex; align-items: center; gap: 7px; font-size: 1.1rem; }
+.cost img { width: 30px; height: 30px; object-fit: contain; }
+.price small { display: block; max-width: 150px; margin-left: auto; color: #aaa; font-size: 0.74rem; }
+
+.badge.open { border-color: #6b7f92; background: #26323d; color: #d3e3f2; font-family: inherit; cursor: pointer; }
+.badge.open:hover, .badge.open[aria-expanded="true"] { border-color: #a9c4dd; background: #34475a; }
+
+/* What is inside a chest: hover box, kept open by a click */
+#tip {
+    position: fixed;
+    z-index: 20;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(400px, calc(100vw - 12px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 9px 12px;
+    border: 1px solid #6b6f70;
+    background: #0f1213;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 60%);
+}
+
+#tip ul { margin: 4px 0 0; padding: 0; list-style: none; }
+#tip ul ul { margin-left: 30px; }
+#tip .how { color: #bbb; font-size: 0.8rem; }
+#tip li > .how { margin: 2px 0 0 30px; }
+#tip small { color: #999; }
+.content { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.85rem; }
+.content img { width: 24px; height: 24px; }
+abbr { color: #c9a227; text-decoration: none; cursor: help; }
+
+@media (max-width: 600px) {
+    .nav-row { flex-direction: column; gap: 4px; }
+    .nav-row > span { flex: none; }
+    .good { gap: 9px; padding-right: 9px; }
+    .price small { max-width: 95px; }
+}

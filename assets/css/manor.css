@@ -54,10 +54,10 @@
 .item img { width: 36px; height: 36px; flex: none; object-fit: contain; }
 .item abbr { color: #c9a227; text-decoration: none; cursor: help; }
 .tag { margin-left: 6px; padding: 1px 6px; border: 1px solid #666; border-radius: 8px; color: #bbb; font-size: 0.7rem; }
-.g1 .name { color: #8fd14f; }
-.g2 .name { color: #4db8ff; }
-.g3 .name { color: #d07bff; }
-.g4 .name { color: #ffab2e; }
+.g1 .name { color: #91fe02; }
+.g2 .name { color: #00b5ff; }
+.g3 .name { color: #ce43fc; }
+.g4 .name { color: #fe9600; }
 .manor thead th:first-child { width: 36%; }
 .manor .source { font-size: 0.85rem; color: #ccc; }
 .source abbr { color: #c9a227; text-decoration: none; cursor: help; }

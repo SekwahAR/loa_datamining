@@ -1,6 +1,6 @@
 {
   "title": "KR Paradise Gear Effects",
-  "generated_at": "2026-12-23 18:15",
+  "generated_at": "2026-12-26 16:49",
   "seasons": {
     "Season 1": [
       {
@@ -3317,6 +3317,7 @@
         "S",
         "SS"
       ],
+      "resonance_attempts": null,
       "main_labels": {
         "str": "Strength (Warrior / Martial Artist / Guardianknight)",
         "agi": "Dexterity (Assassin / Gunner)",
@@ -6632,6 +6633,7 @@
         "S",
         "SS"
       ],
+      "resonance_attempts": null,
       "main_labels": {
         "str": "Strength (Warrior / Martial Artist / Guardianknight)",
         "agi": "Dexterity (Assassin / Gunner)",
@@ -10493,6 +10495,172 @@
         "S",
         "SS"
       ],
+      "resonance_attempts": {
+        "material": "Resonance Stone",
+        "icon": "Use_13_62.png",
+        "levels": [
+          {
+            "tier": "Bronze III",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 3
+          },
+          {
+            "tier": "Bronze II",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 3
+          },
+          {
+            "tier": "Bronze I",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 3
+          },
+          {
+            "tier": "Silver III",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 5
+          },
+          {
+            "tier": "Silver II",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 5
+          },
+          {
+            "tier": "Silver I",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 5
+          },
+          {
+            "tier": "Gold III",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 8
+          },
+          {
+            "tier": "Gold II",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 8
+          },
+          {
+            "tier": "Gold I",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 8
+          },
+          {
+            "tier": "Platinum III",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 15
+          },
+          {
+            "tier": "Platinum II",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 15
+          },
+          {
+            "tier": "Platinum I",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 15
+          },
+          {
+            "tier": "Diamond III",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 35
+          },
+          {
+            "tier": "Diamond II",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 35
+          },
+          {
+            "tier": "Diamond I",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 35
+          },
+          {
+            "tier": "Sidereal",
+            "rates": [
+              500,
+              4500,
+              4000,
+              1000
+            ],
+            "cost": 50
+          }
+        ]
+      },
       "main_labels": {
         "str": "Strength (Warrior / Martial Artist / Guardianknight)",
         "agi": "Dexterity (Assassin / Gunner)",

@@ -1,27 +1,40 @@
+/* ---------- Header logo (the favicon, copied to the site root by build_site.py) ---------- */
+.header-grid {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+.site-logo {
+    display: block;
+    width: 60px;
+    height: 60px;
+}
+
 /* ---------- Index page (cards) ---------- */
 .index {
-    max-width: 1100px;
+    max-width: 1550px;
 }
 
 .card-group {
-    margin-top: 22px;
+    margin-top: 14px;
 }
 
 .card-group h2 {
-    margin: 0 0 10px;
-    font-size: 0.8rem;
+    margin: 0 0 8px;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #aaa;
     border-bottom: 1px solid #444;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
 }
 
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+    gap: 8px;
 }
 
 /* The title link stretches over the whole card (::after), so the card is
@@ -29,11 +42,11 @@
 .card {
     position: relative;
     display: flex;
-    gap: 14px;
+    gap: 10px;
     align-items: center;
     background: #2a2a2a;
     border: 1px solid #444;
-    padding: 12px 14px;
+    padding: 8px 10px;
     transition: background 0.12s, border-color 0.12s;
 }
 
@@ -42,12 +55,11 @@
     border-color: #666;
 }
 
-/* Fixed 64px slot; the image keeps its own size (most icons are 64px) and is
-   only scaled DOWN if larger, never stretched up. */
+/* Fixed 48px slot; icons (mostly 64px) are scaled DOWN to it, never stretched up. */
 .card-icon {
     box-sizing: content-box;
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
     flex: none;
     background: #1a1a1a;
     border: 1px solid #555;
@@ -55,14 +67,21 @@
     object-position: center;
 }
 
+/* Title and region buttons share the first line, the description goes below */
 .card-body {
+    flex: 1;
     min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
 }
 
 .card-title {
     color: #fff;
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
+    margin-right: auto;
     text-decoration: none;
 }
 
@@ -82,9 +101,11 @@
 }
 
 .card p {
-    margin: 4px 0 0;
-    font-size: 0.88rem;
-    line-height: 1.4;
+    order: 1;             /* after .card-links */
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
     color: #bbb;
 }
 
@@ -92,15 +113,14 @@
     position: relative;   /* above the stretched title link */
     z-index: 1;
     display: flex;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 4px;
 }
 
 .card-links a {
     background: #444;
     color: #fff;
-    padding: 3px 9px;
-    font-size: 0.8rem;
+    padding: 1px 7px;
+    font-size: 0.75rem;
     text-decoration: none;
 }
 
@@ -110,8 +130,8 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
-    max-width: 1100px;
-    margin-top: 28px;
+    max-width: 1550px;
+    margin-top: 18px;
     padding-top: 10px;
     border-top: 1px solid #444;
     font-size: 0.8rem;

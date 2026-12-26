@@ -281,3 +281,44 @@ td:nth-child(3) {
     font-size: 12px;
     margin-top: 6px;
 }
+
+/* ---------- Resonance attempt strip ---------- */
+.res-attempt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    align-items: center;
+    padding: 7px 10px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.ra-title {
+    color: #84AECB;
+    font-weight: 600;
+}
+
+.ra-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ra-item img {
+    width: 20px;
+    height: 20px;
+}
+
+.ra-change {
+    color: #999;
+}
+
+.ra-item.up b {
+    color: #8DF901;
+}
+
+.ra-item.down b {
+    color: #ff8a7a;
+}

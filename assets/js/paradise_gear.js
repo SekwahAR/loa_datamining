@@ -85,6 +85,24 @@ function pgControls(name, season) {
     </div>`;
 }
 
+// Chances and cost of one resonance attempt at the selected level. Rank changes: user's in-game knowledge, not in the tables or tooltips.
+const PG_OUTCOMES = [['Great success', '+2 ranks', 'up'], ['Success', '+1 rank', 'up'], ['Failure', 'no change', ''], ['Great failure', '−1 rank', 'down']];
+
+function pgAttempt(season) {
+    const a = season.resonance_attempts;
+    if (!a || !a.levels.length) return '';
+    const lv = a.levels[Math.min(pgState.tier, a.levels.length - 1)];
+    const icon = a.icon ? `<img src="assets/icons/item/${a.icon}" alt="">` : '';
+    const outcomes = PG_OUTCOMES.map(([name, change, dir], i) =>
+        `<span class="ra-item ${dir}">${name} <span class="ra-change">(${change})</span> <b>${lv.rates[i] / 100}%</b></span>`).join('');
+    return `
+    <div class="res-attempt">
+        <span class="ra-title">Resonance attempt <span class="gc-sub">${lv.tier}</span></span>
+        ${outcomes}
+        <span class="ra-item">Cost ${icon}<b>${lv.cost}</b> ${a.material}</span>
+    </div>`;
+}
+
 function pgCard(slot, season) {
     const s = pgState;
     const keys = pgVariantKeys(season);
@@ -151,6 +169,7 @@ function pgRender() {
         panel.innerHTML = `
             <h2 class="section-title">Gear</h2>
             ${pgControls(panel.dataset.season, season)}
+            ${pgAttempt(season)}
             <div class="gear-grid">${season.slots.map(sl => pgCard(sl, season)).join('')}</div>
             ${season.current ? '' : '<div class="gear-note">Restoration effects are only in the current client data (latest season).</div>'}`;
     });
