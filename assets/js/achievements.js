@@ -196,14 +196,18 @@ const TRANSFER_URL = "https://sekwahar.github.io/loa_transfer/";
 const TRANSFER_KEY = "loa_old_progress_done";          // localStorage: moved or dismissed, stop asking
 const TRANSFER_ASKED = "loa_old_progress_asked";       // sessionStorage: the user pressed the button in this tab
 
-function transferBanner(text, buttons) {
+function transferBanner(title, text, buttons, done) {
     document.getElementById("transfer-banner")?.remove();
     const bar = document.createElement("div");
     bar.id = "transfer-banner";
-    bar.className = "transfer-banner";
-    const span = document.createElement("span");
+    bar.className = "transfer-banner" + (done ? " done" : "");
+    const body = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = title;
+    const span = document.createElement("div");
     span.textContent = text;
-    bar.append(span);
+    body.append(strong, span);
+    bar.append(body);
     buttons.forEach(([label, action]) => {
         const b = document.createElement("button");
         b.textContent = label;
@@ -223,11 +227,22 @@ function askOldSite() {
     location.href = TRANSFER_URL + (/kr_achievements/.test(location.pathname) ? "?to=kr" : "?to=na");
 }
 
+// Always there next to Export / Import, also after the bar was dismissed
+function addTransferButton() {
+    const b = document.createElement("button");
+    b.textContent = "Import from old site";
+    b.title = "Adds the progress saved in this browser before the site moved to vairgrys.fyi. Nothing you ticked here is removed.";
+    b.onclick = askOldSite;
+    document.querySelector(".progress-buttons .import-btn")?.after(b);
+}
+
 function initTransfer() {
+    addTransferButton();
     const m = location.hash.match(/^#old-progress=([\d.]*)$/);
     if (!m) {
         if (!localStorage.getItem(TRANSFER_KEY)) {
-            transferBanner("Tracked achievements here before the site moved to vairgrys.fyi? Your progress is still saved in this browser and can be brought over.",
+            transferBanner("Used this tracker before? The site moved to vairgrys.fyi",
+                "Your old progress is still saved in this browser. Bring it over in one click; you can also do it later with \"Import from old site\" at the top.",
                 [["Bring over my progress", askOldSite], ["No thanks", closeTransfer]]);
         }
         return;
@@ -238,7 +253,7 @@ function initTransfer() {
 
     const ids = m[1].split(".").filter(Boolean);
     if (!ids.length) {
-        transferBanner("No saved progress from the old site in this browser. If you tracked it in another browser or device, open this page there.",
+        transferBanner("No old progress found in this browser", "If you tracked it in another browser or device, open this page there.",
             [["Try again", askOldSite], ["Close", closeTransfer]]);
         return;
     }
@@ -250,8 +265,8 @@ function initTransfer() {
     saveCompleted(completed);
     localStorage.setItem(TRANSFER_KEY, "1");
     transferBanner(added.length
-        ? `Done: ${added.length.toLocaleString()} completed achievements brought over from the old site.`
-        : "Your progress from the old site is already here.", [["Close", closeTransfer]]);
+        ? `Done: ${added.length.toLocaleString()} completed achievements brought over`
+        : "Your old progress is already here", "Use \"Export progress\" if you want a backup file.", [["Close", closeTransfer]], true);
 }
 
 // Init as soon as the HTML is parsed (this script is "defer"), NOT on window "load": that waits for all

@@ -33,13 +33,40 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    margin-bottom: 12px;
-    padding: 8px 12px;
-    background: #2b2b2b;
-    border: 1px solid #555;
+    gap: 10px 12px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: #3a3017;
+    border: 1px solid #a8832a;
+    border-left: 5px solid #ffc933;
     font-size: 0.9rem;
+    color: #ddd;
 }
+.transfer-banner > div { flex: 1 1 320px; }
+.transfer-banner strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 1.05rem;
+    color: #ffd666;
+}
+.transfer-banner button {
+    padding: 7px 14px;
+    background: #333;
+    color: #ddd;
+    border: 1px solid #666;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.transfer-banner button:hover { background: #444; color: #fff; }
+.transfer-banner:not(.done) button:first-of-type {
+    background: #ffc933;
+    border-color: #ffc933;
+    color: #222;
+    font-weight: 600;
+}
+.transfer-banner:not(.done) button:first-of-type:hover { background: #ffd666; }
+.transfer-banner.done { background: #1f3324; border-color: #3f7a4d; border-left-color: #5fd07a; }
+.transfer-banner.done strong { color: #8be3a0; }
 
 /* ---------- Category summary / counters ---------- */
 /* Grid (not flex-wrap) so a wrapped row lines up with the columns above it */
@@ -88,6 +115,9 @@ h1 {
     flex-wrap: wrap;
 }
 
+/* keep each label next to its select on desktop widths */
+@media (min-width: 1000px) { .filter-row { flex-wrap: nowrap; } }
+
 .filters select {
     background: #333;
     color: #fff;
@@ -105,7 +135,10 @@ h1 {
 .progress-buttons {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    white-space: nowrap;
 }
 
 .export-hint {
