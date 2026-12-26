@@ -189,9 +189,75 @@ document.addEventListener("change", e => {
     updateSelectShown();
 });
 
+// ---------- Progress from the old address (sekwahar.github.io, until 2026-12-26) ----------
+// localStorage is per domain, so a page still on the old one (site-index/progress-transfer) reads it and comes back
+// here with #old-progress=<id>.<id>... It is added to the progress already saved here, never replaces it.
+const TRANSFER_URL = "https://sekwahar.github.io/loa_transfer/";
+const TRANSFER_KEY = "loa_old_progress_done";          // localStorage: moved or dismissed, stop asking
+const TRANSFER_ASKED = "loa_old_progress_asked";       // sessionStorage: the user pressed the button in this tab
+
+function transferBanner(text, buttons) {
+    document.getElementById("transfer-banner")?.remove();
+    const bar = document.createElement("div");
+    bar.id = "transfer-banner";
+    bar.className = "transfer-banner";
+    const span = document.createElement("span");
+    span.textContent = text;
+    bar.append(span);
+    buttons.forEach(([label, action]) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = action;
+        bar.append(b);
+    });
+    document.querySelector(".header-grid").after(bar);
+}
+
+function closeTransfer() {
+    localStorage.setItem(TRANSFER_KEY, "1");
+    document.getElementById("transfer-banner")?.remove();
+}
+
+function askOldSite() {
+    sessionStorage.setItem(TRANSFER_ASKED, "1");
+    location.href = TRANSFER_URL + (/kr_achievements/.test(location.pathname) ? "?to=kr" : "?to=na");
+}
+
+function initTransfer() {
+    const m = location.hash.match(/^#old-progress=([\d.]*)$/);
+    if (!m) {
+        if (!localStorage.getItem(TRANSFER_KEY)) {
+            transferBanner("Tracked achievements here before the site moved to vairgrys.fyi? Your progress is still saved in this browser and can be brought over.",
+                [["Bring over my progress", askOldSite], ["No thanks", closeTransfer]]);
+        }
+        return;
+    }
+    history.replaceState(null, "", location.pathname + location.search);
+    const asked = sessionStorage.getItem(TRANSFER_ASKED);
+    sessionStorage.removeItem(TRANSFER_ASKED);
+
+    const ids = m[1].split(".").filter(Boolean);
+    if (!ids.length) {
+        transferBanner("No saved progress from the old site in this browser. If you tracked it in another browser or device, open this page there.",
+            [["Try again", askOldSite], ["Close", closeTransfer]]);
+        return;
+    }
+    const completed = loadCompleted();
+    const added = ids.filter(id => completed[id] !== true);
+    // Reached through a link instead of the button: ask before changing anything
+    if (added.length && !asked && !confirm(`Add ${added.length.toLocaleString()} completed achievements from the old site to your progress?`)) return;
+    added.forEach(id => { completed[id] = true; });
+    saveCompleted(completed);
+    localStorage.setItem(TRANSFER_KEY, "1");
+    transferBanner(added.length
+        ? `Done: ${added.length.toLocaleString()} completed achievements brought over from the old site.`
+        : "Your progress from the old site is already here.", [["Close", closeTransfer]]);
+}
+
 // Init as soon as the HTML is parsed (this script is "defer"), NOT on window "load": that waits for all
 // ~2,500 icons to download, which took seconds on GitHub Pages.
 function initPage() {
+    initTransfer();
     applyCompletedState();
     renderCategorySummary();
     filterTable();

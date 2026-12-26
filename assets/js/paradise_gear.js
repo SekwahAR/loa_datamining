@@ -93,8 +93,8 @@ function pgCard(slot, season) {
     const [val, dev] = v.main[s.main] || [0, 0];
     const mainValue = Math.round(val - dev * (100 - s.quality) / 100);  // verified in-game: Bell Q99, Liquor Glass Q100
 
-    const icon = v.icon ? `<img class="gc-icon" src="../assets/icons/item/${v.icon}" alt="">` : '';
-    const emo = slot.emo ? `<img class="gc-emo" src="../assets/icons/slot/${slot.emo}" alt="">` : '';
+    const icon = v.icon ? `<img class="gc-icon" src="assets/icons/item/${v.icon}" alt="">` : '';
+    const emo = slot.emo ? `<img class="gc-emo" src="assets/icons/slot/${slot.emo}" alt="">` : '';
 
     const base = [
         `<div class="gc-line">${mainLabel} +${pgNum(mainValue)}</div>`,

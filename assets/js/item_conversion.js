@@ -35,7 +35,7 @@
             img.loading = "lazy"; img.alt = ""; img.width = img.height = 40;
             if (!i.money) img.title = GRADES[l[0]] || "";
             img.onerror = function () { img.replaceWith(noIcon()); };
-            img.src = /^https:/.test(l[1]) ? l[1] : "../assets/icons/item_conversion/" + l[1];
+            img.src = /^https:/.test(l[1]) ? l[1] : "assets/icons/item_conversion/" + l[1];
             icons.append(img);
         });
         if (!i.looks.length) icons.append(noIcon());

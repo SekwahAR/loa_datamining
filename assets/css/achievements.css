@@ -28,6 +28,19 @@ h1 {
     color: #aaa;
 }
 
+/* ---------- "Bring over my progress" bar (move to vairgrys.fyi) ---------- */
+.transfer-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #2b2b2b;
+    border: 1px solid #555;
+    font-size: 0.9rem;
+}
+
 /* ---------- Category summary / counters ---------- */
 /* Grid (not flex-wrap) so a wrapped row lines up with the columns above it */
 .category-summary {

@@ -1,9 +1,9 @@
-// Shared site bits for every page under pages/: adds "Back to index" and
+// Shared site bits for every page: adds "Back to index" and
 // "Support me on Ko-fi" links to the end of the header's .last-updated line.
 // Plain links, no third-party script. Edit KOFI_URL here to change it everywhere.
 (function () {
     var KOFI_URL = "https://ko-fi.com/F2F62CQXWW";
-    var HOME_URL = "../index.html";
+    var HOME_URL = "index.html";
 
     function add() {
         if (document.querySelector(".kofi-link")) return;   // page already has one
