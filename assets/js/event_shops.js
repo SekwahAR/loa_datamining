@@ -21,19 +21,6 @@
     const buttons = [...document.querySelectorAll('#shops button')];
     const partButtons = [...document.querySelectorAll('.parts button')];
     const goods = [...document.querySelectorAll('.good')];
-    const title = (g, box, head) => g.closest(box)?.querySelector(head)?.textContent || '';
-    const inside = {};                                   // search text of each chest, Korean names too
-    document.querySelectorAll('template').forEach(t => {
-        inside[t.id] = [...t.content.querySelectorAll('li')].map(l => `${l.querySelector('.name').textContent} ${l.dataset.kr}`).join(' ');
-    });
-    goods.forEach(g => {                                  // shop and category names count too
-        const chest = g.querySelector('.open');
-        const own = [...g.querySelectorAll('.what > .name, .badge:not(.open), .price')].map(e => e.textContent).join(' ');
-        g.text = [own, chest && inside[chest.dataset.contents], g.dataset.coin, g.dataset.kr, title(g, '.shop', 'h2'),
-            title(g, '.part', '.part-name'), title(g, '.tab', '.tab-head h3')].join(' ').toLowerCase();
-    });
-    [...new Set(goods.map(g => g.dataset.coin).filter(Boolean))].sort((a, b) => a.localeCompare(b))
-        .forEach(c => $('coin').add(new Option(c, c)));
 
     const known = id => sections.some(s => s.dataset.shop === id);
     const fromHash = () => location.hash.slice(2);
@@ -44,34 +31,14 @@
 
     function render() {
         hide();
-        const coin = $('coin').value, words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
-        const all = Boolean(coin || words.length);       // a filter looks through every shop
-        const tabs = new Set(), parts = new Set(), shops = new Set();
-        let shown = 0;
-        for (const g of goods) {
-            const s = g.closest('section'), p = g.closest('.part');
-            const ok = all ? (!coin || g.dataset.coin === coin) && words.every(w => g.text.includes(w))
-                : s.dataset.shop === shop && (!p || p.dataset.part === part);
-            g.hidden = !ok;
-            if (!ok) continue;
-            shown++;
-            tabs.add(g.closest('.tab'));
-            parts.add(p);
-            shops.add(s);
-        }
-        document.querySelectorAll('.tab').forEach(t => { t.hidden = !tabs.has(t); });
-        document.querySelectorAll('.part').forEach(p => { p.hidden = !parts.has(p); });
-        document.querySelectorAll('.parts').forEach(p => { p.hidden = all; });
-        document.querySelectorAll('.part-name').forEach(p => { p.hidden = !all; });
-        sections.forEach(s => { s.hidden = !shops.has(s); });
-        buttons.forEach(b => mark(b, !all && b.dataset.shop === shop));
+        sections.forEach(s => { s.hidden = s.dataset.shop !== shop; });
+        document.querySelectorAll('.part').forEach(p => { p.hidden = p.dataset.part !== part; });
+        buttons.forEach(b => mark(b, b.dataset.shop === shop));
         partButtons.forEach(b => mark(b, b.dataset.part === part));
-        $('caption').textContent = `${shown} item${shown === 1 ? '' : 's'}${all ? ` in ${shops.size} shop${shops.size === 1 ? '' : 's'}` : ''}`;
     }
 
     function open(id) {
         shop = id;
-        $('coin').value = $('search').value = '';
         render();
     }
 
@@ -80,7 +47,6 @@
     });
     partButtons.forEach(b => { b.onclick = () => { part = b.dataset.part; render(); }; });
     window.onhashchange = () => { if (known(fromHash())) open(fromHash()); };
-    $('coin').onchange = $('search').oninput = render;
 
     // chest contents: hover a card with a mouse, or click / tap / Enter on its button to keep the box open
     const tip = $('tip');

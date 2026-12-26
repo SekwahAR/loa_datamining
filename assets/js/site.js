@@ -1,5 +1,6 @@
 // Shared site bits for every page: adds "Back to index" and
-// "Support me on Ko-fi" links to the end of the header's .last-updated line.
+// "Support me on Ko-fi" links to the end of the header's .last-updated line,
+// and an NA/EU | KR switch next to the title when build_site.py found the page for both regions.
 // Plain links, no third-party script. Edit KOFI_URL here to change it everywhere.
 // On the live domain it also hides ".html" and "index.html" in the address bar and in links: GitHub Pages serves
 // both forms. Not elsewhere, because a local preview only knows the real file names.
@@ -47,8 +48,30 @@
         host.appendChild(wrap);
     }
 
+    function addRegions() {
+        var other = document.querySelector('meta[name="other-region"]');
+        var title = document.querySelector(".header-grid h1");
+        if (!other || !title) return;
+        var toKr = /^kr_/.test(other.content);
+
+        var here = document.createElement("span");
+        here.setAttribute("aria-current", "page");
+        var link = document.createElement("a");
+        link.href = other.content;
+        here.textContent = toKr ? "NA/EU" : "KR";
+        link.textContent = toKr ? "KR" : "NA/EU";
+
+        var nav = document.createElement("nav");
+        nav.className = "region-switch";
+        nav.setAttribute("aria-label", "Region");
+        nav.append(toKr ? here : link, toKr ? link : here);
+        title.classList.add("has-regions");
+        title.after(nav);
+    }
+
     function init() {
         add();
+        addRegions();
         cleanUrls();
     }
 

@@ -48,3 +48,37 @@
 .kofi-link:hover::before {
     background: #f57373;
 }
+
+/* ---------- NA/EU | KR switch next to the title ---------- */
+h1.has-regions {
+    display: inline-block;
+    margin-right: 14px;
+}
+
+.region-switch {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    vertical-align: 5px;
+}
+
+.region-switch > * {
+    padding: 1px 10px;
+    background: #2a2a2a;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.region-switch > a:hover {
+    background: #444;
+    color: #fff;
+}
+
+.region-switch > [aria-current] {
+    background: #c9a227;
+    color: #1b1b1b;
+    font-weight: 600;
+}
