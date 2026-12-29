@@ -1,11 +1,3 @@
-function showSeason(seasonId) {
-    document.querySelectorAll('.season-table').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => {
-        el.classList.toggle('active', el.dataset.tab === seasonId);
-    });
-    document.getElementById(seasonId).classList.add('active');
-}
-
 function toggleRow(el) {
     const td = el.closest("td");
     if (!td) return;
@@ -33,9 +25,18 @@ function pgLoadState() {
 }
 
 let pgState = pgLoadState();
+// the address keeps the choices (?variant=6-2&rank=3), so a link shows the same cards
+for (const [k, v] of Object.entries(PG_DEFAULTS)) {
+    if (k === 'restoOpen' || !UI.query.has(k)) continue;
+    const value = typeof v === 'number' ? Number(UI.query.get(k)) : UI.query.get(k);
+    if (typeof v !== 'number' || Number.isInteger(value) && value >= 0) pgState[k] = value;
+}
+const pgAddress = () => UI.setQuery(Object.fromEntries(Object.keys(PG_DEFAULTS).filter(k => k !== 'restoOpen')
+    .map(k => [k, pgState[k] === PG_DEFAULTS[k] ? '' : pgState[k]])));
 
 function pgSave() {
     localStorage.setItem(PG_STATE_KEY, JSON.stringify(pgState));
+    pgAddress();
 }
 
 const pgNum = n => Number(n).toLocaleString('en-US');
@@ -68,10 +69,10 @@ function pgControls(name, season) {
     const tierOpts = tiers.map((t, i) =>
         `<option value="${i}" ${i === Math.min(s.tier, tiers.length - 1) ? 'selected' : ''}>${t.tier}</option>`).join('');
     const rankBtns = season.rank_labels.map((r, i) =>
-        `<button type="button" class="seg-btn ${i === s.rank ? 'active' : ''}" data-rank="${i}">${r}</button>`).join('');
+        `<button type="button" aria-pressed="${i === s.rank}" data-rank="${i}">${r}</button>`).join('');
 
     return `
-    <div class="gear-controls">
+    <div class="controls">
         <label>Grade <select data-opt="variant">${variantOpts}</select></label>
         <label>Main stat <select data-opt="main">${mainOpts}</select></label>
         <label title="Main stat = Value − Deviation × (100 − Quality) / 100">Quality
@@ -81,7 +82,7 @@ function pgControls(name, season) {
             <input type="range" min="0" max="18" value="${s.resto}" data-opt="resto">
             <span class="opt-val">Lv. ${s.resto}</span></label>` : ''}
         ${hasRes ? `<label>Resonance <select data-opt="tier">${tierOpts}</select></label>
-        <label>Rank <span class="seg">${rankBtns}</span></label>` : ''}
+        <span class="rank">Rank <span class="seg" role="group" aria-label="Rank">${rankBtns}</span></span>` : ''}
     </div>`;
 }
 
@@ -167,7 +168,7 @@ function pgRender() {
         const season = (window.PG_GEAR || {})[panel.dataset.season];
         if (!season) return;
         panel.innerHTML = `
-            <h2 class="section-title">Gear</h2>
+            <h2>Gear</h2>
             ${pgControls(panel.dataset.season, season)}
             ${pgAttempt(season)}
             <div class="gear-grid">${season.slots.map(sl => pgCard(sl, season)).join('')}</div>
@@ -177,6 +178,7 @@ function pgRender() {
 
 document.addEventListener('DOMContentLoaded', () => {
     pgRender();
+    pgAddress();
 
     document.addEventListener('input', e => {
         const opt = e.target.dataset && e.target.dataset.opt;
@@ -199,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', e => {
-        const btn = e.target.closest('.gear-panel .seg-btn');
+        const btn = e.target.closest('.gear-panel .seg button');
         if (!btn) return;
         pgState.rank = Number(btn.dataset.rank);
         pgSave();

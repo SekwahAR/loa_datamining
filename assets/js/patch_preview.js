@@ -6,7 +6,6 @@
     var nav = document.getElementById("nav");
     var content = document.getElementById("content");
     var search = document.getElementById("search");
-    var status = document.getElementById("status");
     var ALL = "all";
 
     function slug(c) { return (c.en || c.name).replace(/[^\w\uac00-\ud7a3()]+/g, "_"); }
@@ -100,7 +99,12 @@
     function renderClass(m, words) {
         var hits = 0, wrap = document.createElement("section");
         wrap.className = "cls"; wrap.id = m.id;
-        m.head.forEach(function (l) { if (l.runs.length) wrap.appendChild(lineEl(l)); });
+        var total;
+        m.head.forEach(function (l) {
+            if (!l.runs.length) return;
+            var el = wrap.appendChild(lineEl(l));
+            if (/^\d+ changes?$/.test(el.textContent.trim())) total = el;
+        });
         m.sections.forEach(function (s) {
             var shown = s.blocks.filter(function (b) { return !words.length || matches(b, words); });
             if (!shown.length) return;
@@ -117,6 +121,7 @@
                 box.appendChild(bd);
             });
         });
+        if (total) total.textContent = hits + (hits === 1 ? " change" : " changes");       // same number as in the class list
         return { el: wrap, hits: hits };
     }
 
@@ -124,42 +129,26 @@
         return search.value.toLowerCase().split(/\s+/).filter(Boolean);
     }
 
-    function selected() {
-        var h = decodeURIComponent(location.hash.slice(1));
-        return models.some(function (m) { return m.id === h; }) ? h : ALL;
-    }
-
     function render() {
-        var sel = selected(), ws = words(), total = 0, counts = {};
+        var sel = tabs.current, ws = words(), counts = {}, all = { hits: 0, total: 0 }, here = { hits: 0, total: 0 };
         content.innerHTML = "";
         models.forEach(function (m) {
-            var r = renderClass(m, ws);
+            var r = renderClass(m, ws), entries = m.sections.reduce(function (n, s) { return n + s.blocks.length; }, 0);
             counts[m.id] = r.hits;
-            if (ws.length ? r.hits : (sel === ALL || sel === m.id)) {  // a search always covers every class
-                content.appendChild(r.el); total += r.hits;
-            }
+            [all].concat(sel === ALL || sel === m.id ? here : []).forEach(function (x) { x.hits += r.hits; x.total += entries; });
+            if ((sel === ALL || sel === m.id) && (!ws.length || r.hits)) content.appendChild(r.el);
         });
-        if (!content.children.length) {
-            content.appendChild(lineEl({ tag: "dim", indent: 0, runs: [["Nothing matches the search.", ""]] }));
-        }
-        status.textContent = ws.length ? total + " matching entries" : "";
-        nav.querySelectorAll(".tab-btn").forEach(function (b) {
-            var id = b.dataset.id;
-            b.classList.toggle("active", id === sel);
-            if (id !== ALL) {
-                b.classList.toggle("empty", ws.length > 0 && !counts[id]);
-                b.querySelector(".count").textContent = ws.length ? counts[id] : b.dataset.changes;
-            }
-        });
+        counts[ALL] = ws.length ? all.hits : null;
+        tabs.counts(counts);
+        nav.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("none", ws.length > 0 && !counts[b.dataset.tab]); });
+        UI.results(here.hits, here.total, tabs);
+        UI.save();
     }
 
     // ---- class list ----
-    function button(id, label, n) {
+    function button(id, label) {
         var b = document.createElement("button");
-        b.className = "tab-btn"; b.dataset.id = id; b.dataset.changes = n == null ? "" : n;
-        var t = document.createElement("span"); t.textContent = label; b.appendChild(t);
-        var c = document.createElement("span"); c.className = "count"; c.textContent = n == null ? "" : n; b.appendChild(c);
-        b.onclick = function () { location.hash = id === ALL ? "" : id; render(); window.scrollTo(0, 0); };
+        b.type = "button"; b.className = "tab-btn"; b.dataset.tab = id; b.textContent = label;
         nav.appendChild(b);
     }
 
@@ -167,22 +156,23 @@
         var h = document.createElement("div"); h.className = "nav-group"; h.textContent = text; nav.appendChild(h);
     }
 
-    button(ALL, "Everything", null);
+    button(ALL, "Everything");
     var groups = doc.groups || {};
     Object.keys(groups).sort(function (a, b) { return a - b; }).forEach(function (g) {
         var ms = models.filter(function (m) { return String(m.cls.group) === g; });
         if (!ms.length) return;
         heading(groups[g].en || groups[g].kr);
-        ms.forEach(function (m) { button(m.id, m.cls.en || m.cls.name, m.cls.changes); });
+        ms.forEach(function (m) { button(m.id, m.cls.en || m.cls.name); });
     });
     var other = models.filter(function (m) { return m.cls.group == null || !groups[String(m.cls.group)]; });
     if (other.length) {
         heading("Other");
-        other.forEach(function (m) { button(m.id, m.cls.en || m.cls.name, m.cls.changes); });
+        other.forEach(function (m) { button(m.id, m.cls.en || m.cls.name); });
     }
 
     var timer = null;
     search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 200); });
-    window.addEventListener("hashchange", render);
-    render();
+    UI.remember({ q: search });
+    // one tab per class; the address keeps it (#Berserker)
+    var opened = false, tabs = UI.tabs(nav, function () { render(); if (opened) window.scrollTo(0, 0); opened = true; });
 })();

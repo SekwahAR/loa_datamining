@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KR Manor Bonuses</title>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/manor.css">
-<script src="assets/js/manor.js" defer></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/manor.css">
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/js/manor.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -20,30 +21,25 @@
 <div class="header-grid">
     <div>
         <h1>KR Manor Bonuses</h1>
-        <div class="last-updated">Last updated: 2026-12-26 15:08</div>
-    </div>
-</div>
-
-<div class="notes">
+        <span class="about"><button type="button" class="info" aria-expanded="false">&#9432; Notes</button><div class="notes" hidden>
     <p>Structures and NPC outfits you can equip in the Stronghold&#39;s Manor Management, and the bonuses they give.</p>
     <ul>
         <li>Structures and outfits have separate slots, up to three each: one from the start, the second one at Stronghold Lv. 15, and one with Crystalline Aura Plus.</li>
         <li>The same structure can&#39;t be equipped twice, and each NPC can only have one outfit equipped.</li>
         <li>Each bonus is capped at 30% when it applies to everything and 10% when it applies to one category.</li>
         <li>&ndash; means the game files don&#39;t say where it comes from.</li>
-        <li>Names and sources marked * are unofficial translations.</li>
-    </ul>
+    </ul></div></span>
+        <div class="last-updated"><span class="about"><button type="button" class="info version" aria-expanded="false">Game version: KR client, 23 Dec 2026 patch</button><div class="notes plain" hidden>Page last updated: 28 Dec 2026</div></span></div>
+    </div>
 </div>
 
-<div class="tabs" id="tabs" role="group" aria-label="Type"><button type="button" class="tab-btn" data-tab="s">Structures</button><button type="button" class="tab-btn" data-tab="o">Outfits</button></div>
-<div class="controls">
+<div class="search-row"><input id="search" class="search" type="search" placeholder="Name, NPC, bonus or source" aria-label="Search" autocomplete="off"><span id="status" class="status" role="status"></span><details class="fold filters " open><summary>Filters <span class="count"></span></summary><div class="controls">
     <label>Bonus <select id="kind"><option value="">All</option><optgroup label="Crafting"><option value="Crafting|Action Energy">Crafting Action Energy</option><option value="Crafting|Cost">Crafting Cost</option><option value="Crafting|Great Success Chance">Crafting Great Success Chance</option><option value="Crafting|Time">Crafting Time</option></optgroup><optgroup label="Dispatch"><option value="Dispatch|Action Energy">Dispatch Action Energy</option><option value="Dispatch|Adaptation">Dispatch Adaptation</option><option value="Dispatch|Cost">Dispatch Cost</option><option value="Dispatch|Time">Dispatch Time</option></optgroup><optgroup label="Chef&#x27;s Kitchen"><option value="Chef&#x27;s Kitchen|Action Energy">Chef&#x27;s Kitchen Action Energy</option><option value="Chef&#x27;s Kitchen|Cost">Chef&#x27;s Kitchen Cost</option></optgroup></select></label>
     <label>Applies to <select id="target"><option value="">Anything</option><optgroup label="Crafting"><option value="Crafting|Battle Items: Bomb">Battle Items: Bomb</option><option value="Crafting|Battle Items: Grenade">Battle Items: Grenade</option><option value="Crafting|Battle Items: Other">Battle Items: Other</option><option value="Crafting|Battle Items: Potion">Battle Items: Potion</option><option value="Crafting|Battle Items: Robe">Battle Items: Robe</option><option value="Crafting|Cooking">Cooking</option><option value="Crafting|Special">Special</option><option value="Crafting|Structure">Structure</option><option value="Crafting|Trade Skill Tool">Trade Skill Tool</option></optgroup><optgroup label="Dispatch"><option value="Dispatch|Cold Snap Seas">Cold Snap Seas</option><option value="Dispatch|Dead Waters">Dead Waters</option><option value="Dispatch|Kelp Beds">Kelp Beds</option><option value="Dispatch|Sandstorm Seas">Sandstorm Seas</option><option value="Dispatch|Siren Seas">Siren Seas</option><option value="Dispatch|Tempest Seas">Tempest Seas</option></optgroup></select></label>
-    <label>Search <input id="search" type="search" placeholder="Name, NPC, bonus or source"></label>
-</div>
-<p id="caption" class="caption" role="status"></p>
+</div></details></div>
+<nav class="tabs" aria-label="Type"><button type="button" class="tab-btn" data-tab="s">Structures</button><button type="button" class="tab-btn" data-tab="o">Outfits</button></nav>
 
-<div class="table-wrap manor-wrap">
+<div class="table-wrap">
 <table class="manor">
     <thead><tr><th scope="col" id="name-head">Structure</th><th scope="col">Bonuses</th><th scope="col">Source</th></tr></thead>
     <tbody id="rows">
@@ -382,5 +378,7 @@
     </tbody>
 </table>
 </div>
+<p id="empty" class="empty" hidden></p>
+
 </body>
 </html>

@@ -1,0 +1,117 @@
+/* ---------- Quests: only what base.css does not have ---------- */
+.search { width: 380px; }
+.chain-info { color: #ffd200; font-size: 0.85rem; }
+.chain-info .btn { margin-left: 6px; padding: 2px 8px; }
+.rw-tier { margin-bottom: 2px; }
+.rw-tier-n { display: inline-block; min-width: 22px; color: #999; font-size: 0.75rem; }
+
+/* Quest cell */
+.q-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+.q-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.q-npcs { font-size: 0.78rem; color: #aaa; }
+.qtype, .chip, .kr { font-size: 0.72rem; padding: 1px 6px; border-radius: 3px; border: 1px solid #555; color: #ddd; background: #303030; }
+.kr { color: #e0a040; border-color: #6a5020; }
+
+/* Description, steps, dialog */
+.goal { color: #bbb; font-size: 0.88rem; margin: 2px 0 4px; }
+.tx-hl { color: #d4ff88; }
+.tx-pc { color: #ffd200; }
+.step-list { margin: 6px 0 6px 18px; padding: 0; }
+.step-list > li { margin-bottom: 6px; }
+.step-head { color: #bbb; font-size: 0.85rem; }
+.objective-list { margin: 2px 0 2px 14px; }
+.objective-list li { margin-bottom: 3px; }
+.obj-type { font-size: 0.68rem; color: #888; border: 1px solid #444; border-radius: 3px; padding: 0 4px; margin-right: 4px; }
+.obj-count { color: #ffd200; }
+.obj-icon { width: 20px; height: 20px; margin: 0 3px 0 0; border-radius: 3px; }
+details.dlg-details { margin-top: 6px; }
+.dlg-block { margin: 6px 0 8px; padding-left: 8px; border-left: 2px solid #444; }
+.dlg-block.k-accept { border-left-color: #4caf50; }
+.dlg-block.k-complete { border-left-color: #ffd200; }
+.dlg-block.k-progress { border-left-color: #00b5ff; }
+.dlg-who { font-size: 0.8rem; color: #aaa; margin-bottom: 2px; }
+.dlg-who b { color: #fff; }
+.dlg-line { margin: 3px 0 6px; }
+.dlg-page { color: #ddd; font-size: 0.9rem; margin: 2px 0; }
+.dlg-page + .dlg-page { border-top: 1px dotted #3a3a3a; padding-top: 2px; }
+
+/* Rewards */
+.rw-exp { color: #9fd3ff; }
+.rw-money { color: #e3e3e3; }
+.rw-rapport { color: #ff9ec7; }
+.rw-special { color: #c9a0ff; }
+.rw-choice { margin: 2px 0 4px; }
+
+/* Region / chain */
+.col-region .zone { color: #aaa; font-size: 0.85rem; }
+.col-chain { font-size: 0.82rem; }
+.ch-label { color: #888; }
+.qlink { color: #9fd3ff; text-decoration: none; }
+.qlink:hover { text-decoration: underline; }
+.chain-btn { margin-top: 4px; background: #333; color: #ddd; border: 1px solid #555; cursor: pointer; font-size: 0.75rem; padding: 2px 6px; }
+.chain-btn:hover { background: #444; color: #fff; }
+.tracker tr.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: #4a4520; } to { } }
+tr.chain-focus { box-shadow: inset 4px 0 0 #ffd200; }
+/* Chat phrases (UseChatting) and emote / gesture / song macros */
+.obj-say { margin: 2px 0 2px 2px; font-size: 0.85rem; color: #aaa; }
+.say-text { color: #ffd200; background: #333; border: 1px solid #555; border-radius: 3px; padding: 0 5px; cursor: copy; font-family: inherit; }
+.say-text.copied { border-color: #4caf50; }
+.tx-emote { color: #8fe0d0; white-space: nowrap; }
+.tx-macro { color: #888; }
+.emo-icon { height: 20px; width: auto; margin: 0 2px 0 0; vertical-align: middle; }
+
+/* Tabs other than the quest tables (2026-12-28) */
+.dlg-search { color: #bbb; font-size: 0.85rem; cursor: pointer; }
+.tab-pane { max-width: 1100px; }
+.nlink, .replink, .other-page, .ach-links a { color: #9fd3ff; text-decoration: none; }
+.nlink:hover, .replink:hover, .ach-links a:hover { text-decoration: underline; }
+.ach-links { margin-top: 4px; }
+
+.chapter, .npc { background: #2a2a2a; border: 1px solid #444; border-radius: 4px; margin-bottom: 6px; padding: 6px 10px; }
+.ch-count { color: #ffd200; font-size: 0.85rem; margin-left: 6px; }
+.ch-done .ch-count { color: #4caf50; }
+.story-list { margin: 6px 0; padding-left: 44px; }
+.story-list li { padding: 3px 4px; border-bottom: 1px solid #333; }
+.story-list li::marker { color: #777; font-size: 0.8rem; }
+.story-list li.completed { opacity: 0.55; }
+.story-list li.st-next { box-shadow: inset 3px 0 0 #ffd200; background: #333122; }
+.st-check { padding: 2px 6px 2px 0; cursor: pointer; }
+.st-zone { color: #999; font-size: 0.82rem; margin-left: 8px; }
+.st-upto { float: right; background: #333; color: #bbb; border: 1px solid #555; cursor: pointer; font-size: 0.72rem; }
+.st-upto:hover { background: #444; color: #fff; }
+
+.rep-card { background: #2a2a2a; border: 1px solid #444; border-radius: 4px; margin-bottom: 10px; padding: 8px 12px; }
+.rep-card.flash { border-color: #ffd200; }
+.rep-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.rep-card h3 small { color: #999; font-weight: 400; margin-left: 6px; }
+.rep-from { color: #aaa; font-size: 0.85rem; margin-bottom: 4px; }
+.rep-table { margin-top: 6px; font-size: 0.85rem; }
+.rep-table th:nth-child(1) { width: 20%; }
+.rep-table th:nth-child(2) { width: 8%; }
+.rep-table th:nth-child(3) { width: 12%; }
+.rep-table th:nth-child(4) { width: 26%; }
+
+.rw-levels > summary { cursor: pointer; }
+.rw-levels > summary small { color: #999; }
+.rw-levels table { font-size: 0.78rem; margin: 4px 0; }
+.rw-levels td, .rw-levels th { padding: 2px 4px; }
+.rw-levels th:first-child { width: 72px; }
+
+.npc ul { margin: 6px 0 2px; padding-left: 20px; }
+.dlg-hit > summary { color: #ffd200; }
+.dlg-line.hit { background: #3a3520; }
+
+
+@media (max-width: 760px) {
+    .search { width: 100%; }
+    .story-list { padding-left: 30px; }
+    .st-upto { float: none; display: block; margin-top: 3px; }
+    .rep-card { overflow-x: auto; }
+    .rep-table { min-width: 640px; }
+}
+
+/* In-game symbol and name color: .qs-NN rules (icon + color) are written into the page head by quests.py */
+.qn::before { content: ""; display: inline-block; width: 1.35em; height: 1.35em; margin-right: 4px; vertical-align: -0.32em;
+    background: center / contain no-repeat; }
+.q-name.qn::before { width: 1.5em; height: 1.5em; }

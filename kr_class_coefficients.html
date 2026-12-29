@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KR Stat Coefficients</title>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/class_coefficients.css">
-<script src="assets/js/class_coefficients.js" defer></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/class_coefficients.css">
+<script src="assets/js/ui.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -19,14 +20,14 @@
 <div class="header-grid">
     <div>
         <h1>KR Stat Coefficients</h1>
-        <div class="last-updated">Last updated: 2026-12-23 18:15</div>
+        <div class="last-updated"><span class="about"><button type="button" class="info version" aria-expanded="false">Game version: KR client, 23 Dec 2026 patch</button><div class="notes plain" hidden>Page last updated: 28 Dec 2026</div></span></div>
     </div>
 </div>
 
-<div class="tabs"><button class="tab-btn active" onclick="showTab('generic')">Generic</button><button class="tab-btn" onclick="showTab('combat')">Combat Stats</button><button class="tab-btn" onclick="showTab('base_101')">Warrior (Male)</button><button class="tab-btn" onclick="showTab('base_111')">Warrior (Female)</button><button class="tab-btn" onclick="showTab('base_201')">Mage</button><button class="tab-btn" onclick="showTab('base_301')">Martial Artist (Female)</button><button class="tab-btn" onclick="showTab('base_311')">Martial Artist (Male)</button><button class="tab-btn" onclick="showTab('base_401')">Assassin</button><button class="tab-btn" onclick="showTab('base_501')">Gunner (Male)</button><button class="tab-btn" onclick="showTab('base_511')">Gunner (Female)</button><button class="tab-btn" onclick="showTab('base_601')">Specialist (Female)</button><button class="tab-btn" onclick="showTab('base_611')">Specialist (Male)</button><button class="tab-btn" onclick="showTab('base_701')">Guardianknight</button></div>
+<nav class="tabs" aria-label="Stats of" data-panels><button type="button" class="tab-btn" data-tab="generic">Generic</button><button type="button" class="tab-btn" data-tab="combat">Combat Stats</button><button type="button" class="tab-btn" data-tab="base_101">Warrior (Male)</button><button type="button" class="tab-btn" data-tab="base_111">Warrior (Female)</button><button type="button" class="tab-btn" data-tab="base_201">Mage</button><button type="button" class="tab-btn" data-tab="base_301">Martial Artist (Female)</button><button type="button" class="tab-btn" data-tab="base_311">Martial Artist (Male)</button><button type="button" class="tab-btn" data-tab="base_401">Assassin</button><button type="button" class="tab-btn" data-tab="base_501">Gunner (Male)</button><button type="button" class="tab-btn" data-tab="base_511">Gunner (Female)</button><button type="button" class="tab-btn" data-tab="base_601">Specialist (Female)</button><button type="button" class="tab-btn" data-tab="base_611">Specialist (Male)</button><button type="button" class="tab-btn" data-tab="base_701">Guardianknight</button></nav>
 
-    <div id="generic" class="table-wrap">
-        <table>
+    <div data-panel="generic" class="table-wrap">
+        <table class="fit">
             <thead>
                 <tr><th>Base Stat</th><th>Stat</th><th>Coefficient</th></tr>
             </thead>
@@ -34,8 +35,8 @@
         </table>
     </div>
     
-    <div id="combat" class="table-wrap hidden">
-        <table>
+    <div data-panel="combat" class="table-wrap full" hidden>
+        <table class="fit">
             <thead>
                 <tr>
                     <th>Level</th>
@@ -469,8 +470,8 @@
         </table>
     </div>
     
-        <div id="base_101" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_101" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -600,8 +601,8 @@
             </table>
         </div>
         
-        <div id="base_111" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_111" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -677,8 +678,8 @@
             </table>
         </div>
         
-        <div id="base_201" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_201" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -796,8 +797,8 @@
             </table>
         </div>
         
-        <div id="base_301" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_301" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -915,8 +916,8 @@
             </table>
         </div>
         
-        <div id="base_311" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_311" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -986,8 +987,8 @@
             </table>
         </div>
         
-        <div id="base_401" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_401" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -1111,8 +1112,8 @@
             </table>
         </div>
         
-        <div id="base_501" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_501" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -1242,8 +1243,8 @@
             </table>
         </div>
         
-        <div id="base_511" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_511" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -1319,8 +1320,8 @@
             </table>
         </div>
         
-        <div id="base_601" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_601" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -1420,8 +1421,8 @@
             </table>
         </div>
         
-        <div id="base_611" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_611" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -1461,8 +1462,8 @@
             </table>
         </div>
         
-        <div id="base_701" class="table-wrap hidden">
-            <table class="class-table">
+        <div data-panel="base_701" class="table-wrap" hidden>
+            <table class="fit class-table">
                 <thead>
                     <tr>
                         <th>Class</th>
@@ -1508,6 +1509,5 @@
             </table>
         </div>
         
-
 </body>
 </html>

@@ -4,9 +4,8 @@
     var rows = JSON.parse(document.getElementById("conversion-data").textContent);
     var $ = function (id) { return document.getElementById(id); };
     var GRADES = ["Normal", "Uncommon", "Rare", "Epic", "Legendary", "Relic", "Ancient", "Esther"];
-    var SECTIONS = [["all", "All"], ["item", "Becomes items"], ["money", "Becomes silver"], ["removed", "Removed"]];
     var BINDS = { r: "Roster bound", c: "Character bound", "": "Tradable" };
-    var section = "all";
+    var tabs = UI.tabs(document.querySelector(".tabs"), apply);
 
     function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -17,6 +16,7 @@
     function label(i) { return i.en || i.kr; }
     function only(i) {   // show this item (exact name + binding), all other filters off
         reset();
+        tabs.show("all");
         if (i.money) $("target").value = targetKey(i);   // currency: an ore is also called Silver
         else $("search").value = '"' + label(i) + '" ' + BINDS[i.b || ""].toLowerCase();
         apply();
@@ -41,17 +41,22 @@
         if (!i.looks.length) icons.append(noIcon());
 
         var grades = i.money ? [] : gradesOf(i);
-        var name = el("div", "name" + (grades.length === 1 ? " g" + grades[0] : "")), link = el("button", "pickitem", label(i));
+        var name = el("div", "name" + (grades.length === 1 && !i.money ? " g" + grades[0] : "")), link = el("button", "pickitem", label(i));
         link.type = "button"; link.title = "Show only this item";
         link.onclick = function () { only(i); };
         name.append(link);
+        if (i.un) {
+            var star = el("abbr", "", "*");
+            star.title = "Unofficial translation";
+            name.append(" ", star);
+        }
         if (i.q && (i.q > 1 || i.money || !row)) name.append(" ", el("span", "qty", "×" + i.q.toLocaleString("en-US")));
         if (!i.money) name.append(" ", el("span", "tag " + (i.b ? "bound" : "trade"), BINDS[i.b || ""]));
         text.append(name);
 
         if (!i.money) {
             var sub = el("div", "sub");
-            if (i.un) sub.append(el("span", "", i.kr), " ", el("span", "tag un", "unofficial"), " ");  // Korean only where the English is ours
+            if (i.un) sub.append(el("span", "", i.kr), " ");  // Korean only where the English is ours
             if (row && row.n) {
                 var b = el("button", "same", row.n + " results for this name");
                 b.type = "button";
@@ -101,26 +106,19 @@
         select.append(new Option(first, ""));
         options.forEach(function (o) { select.append(new Option(o[1], o[0])); });
     }
-    fill($("target"), "Converts into: anything", Object.keys(targets)
+    fill($("target"), "Anything", Object.keys(targets)
         .sort(function (a, b) { return targets[b].n - targets[a].n; })
         .map(function (k) {
             var t = targets[k], both = Object.keys(targets).filter(function (o) { return targets[o].name === t.name; }).length > 1;
             return [k, t.name + (both ? ", " + BINDS[t.b || ""].toLowerCase() : "") + " (" + t.n + ")"];
         }));
-    fill($("grade"), "Any grade", GRADES.map(function (g, n) { return [n, g]; })
+    fill($("grade"), "Any", GRADES.map(function (g, n) { return [n, g]; })
         .filter(function (o) { return rows.some(function (r) { return r.grades.indexOf(o[0]) >= 0; }); }));
 
-    var tabs = SECTIONS.map(function (s) {
-        var b = el("button", "tab-btn");
-        b.type = "button";
-        b.onclick = function () { section = s[0]; apply(); };
-        $("tabs").append(b);
-        return b;
-    });
+    UI.remember({ q: $("search"), into: $("target"), grade: $("grade") });
 
     // ---- filters ----
     function reset() {
-        section = "all";
         ["search", "target", "grade"].forEach(function (id) { $(id).value = ""; });
     }
 
@@ -152,23 +150,19 @@
                     return r.items.some(function (i) { return itemMatches(i, t); });
                 }));
         });
-        SECTIONS.forEach(function (s, n) {   // tab counts follow the filters
-            var c = hits.filter(function (r) { return s[0] === "all" || r.s === s[0]; }).length;
-            tabs[n].textContent = s[1] + " (" + c.toLocaleString("en-US") + ")";
-            tabs[n].classList.toggle("active", s[0] === section);
-            tabs[n].setAttribute("aria-pressed", s[0] === section);
-        });
-        var shown = hits.filter(function (r) { return section === "all" || r.s === section; });
+        var section = tabs.current, counts = { all: hits.length, item: 0, money: 0, removed: 0 };
+        hits.forEach(function (r) { counts[r.s]++; });
+        tabs.counts(counts);
+        var inTab = function (r) { return section === "all" || r.s === section; }, shown = hits.filter(inTab);
         var frag = document.createDocumentFragment();
         shown.forEach(function (r) { frag.append(r.el || (r.el = rowEl(r))); });
         $("rows").replaceChildren(frag);
-        $("empty").classList.toggle("hidden", shown.length > 0);
-        $("status").textContent = shown.length.toLocaleString("en-US") + " of " + rows.length.toLocaleString("en-US");
+        UI.results(shown.length, rows.filter(inTab).length, tabs);
+        UI.save();
     }
 
     var timer;
     $("search").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
     ["target", "grade"].forEach(function (id) { $(id).addEventListener("change", apply); });
     $("reset").onclick = function () { reset(); apply(); };
-    apply();
 })();

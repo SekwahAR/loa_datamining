@@ -1,115 +1,46 @@
-/* ---------- Table Overrides ---------- */
+/* ---------- Hell rewards: only what base.css does not have ---------- */
+.season { margin-left: 6px; color: var(--text-2); font-size: 0.55em; font-weight: 400; white-space: nowrap; }
 
-/* Allow both horizontal + vertical scroll */
-.reward-table {
-  overflow: auto;
+/* header and rows have the same height in every table, so nothing jumps between item levels */
+.rewards { font-size: 0.92rem; }
+.rewards th, .rewards td { padding: 1px 7px; }
+.rewards thead th { height: 72px; padding-block: 4px; font-size: 0.86rem; line-height: 1.2; }
+.rewards thead .box { vertical-align: top; }
+.rewards td { height: 38px; color: #999; }
+.rewards th:first-child { position: sticky; left: 0; z-index: 2; background: var(--head); white-space: nowrap; }
+
+/* column title: icons + name, opens the hover box */
+.rewards .open { display: inline-grid; justify-items: center; gap: 3px; padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: help; }
+.icons { display: flex; gap: 4px; }
+.icons img { width: 30px; height: 30px; margin: 0; }
+
+/* icon + quantity */
+.line { display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.line i { color: var(--text-3); font-size: 0.8rem; font-style: normal; }
+.it { display: inline-flex; align-items: center; gap: 4px; color: #fff; }
+.it img { width: 24px; height: 24px; object-fit: contain; }
+.it b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: left; }
+.lb { color: var(--text-2); font-size: 0.8rem; }
+
+/* Additional Rewards: normal and Wealth amounts lie in the same place */
+.rewards .extra, .rewards td:has(.swap) { background: rgb(201 162 39 / 7%); }
+.rewards thead .extra { background: var(--gold-bg); }
+.extra .open { display: inline; }
+.wealth { margin-left: 8px; padding: 1px 9px; font-size: 0.8rem; }
+.swap { display: inline-grid; }
+.set { grid-area: 1 / 1; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 12px; line-height: 18px; }
+.set img { width: 18px; height: 18px; }
+body:not(.rich) .set.rich, .rich .set.normal { visibility: hidden; }
+
+@media (max-width: 1700px) {                                     /* 1920 wide screens with Windows at 125% */
+    .rewards { font-size: 0.88rem; }
+    .rewards thead th { height: 68px; padding: 4px 3px; font-size: 0.76rem; }
+    .rewards tbody th, .rewards td { height: 34px; padding: 1px 2px; }
+    .line { gap: 4px; }
+    .it { gap: 3px; }
+    .it img { width: 20px; height: 20px; }
+    .lb { font-size: 0.72rem; }
+    .set { column-gap: 6px; }
+    .set .it { gap: 2px; }
+    .set img { width: 17px; height: 17px; }
 }
-
-.table-wrap {
-  overflow: visible;
-}
-
-/* This page needs wider tables than base */
-table {
-  width: max-content;
-  min-width: 100%;
-}
-
-
-/* ---------- Sticky First Column ---------- */
-
-th:first-child,
-td:first-child {
-  position: sticky;
-  left: 0;
-  background: #2a2a2a;
-  z-index: 2;
-}
-
-th:first-child {
-  z-index: 3;
-}
-
-
-/* ---------- Container Blocks ---------- */
-
-.container-block {
-  padding: 2px 0;
-  margin: 0;
-}
-
-.container-header {
-  font-weight: 600;
-}
-
-.container-details {
-  margin-top: 4px;
-  padding: 4px 6px;
-  background: #2a2a2a;
-  border-left: 2px solid #666;
-}
-
-
-/* ---------- Toggle Button ---------- */
-
-.toggle-btn {
-  margin-left: 6px;
-  font-size: 10px;
-  padding: 2px 6px;
-  background: #444;
-  color: #eee;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.toggle-btn:hover {
-  background: #666;
-}
-
-
-/* ---------- Header / Filters ---------- */
-
-.header-bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.filters select {
-  background: #333;
-  color: #fff;
-  border: 1px solid #555;
-  margin-left: 4px;
-}
-
-.filters {
-  align-self: center;
-}
-
-/* ---------- Scroll Hint ---------- */
-
-.scroll-hint {
-  font-size: 16px;
-  color: #aaa;
-  margin: 4px 0 8px 2px;
-  user-select: none;
-}
-
-
-/* ---------- Icons ---------- */
-
-img {
-  vertical-align: middle;
-  margin-right: 2px;
-}
-
-/* ---------- Text Alignment ---------- */
-td {
-  text-align: left;
-}
-
-th {
-  text-align: center;
-}
-abbr { color: #c9a227; text-decoration: none; cursor: help; }

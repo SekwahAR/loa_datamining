@@ -1,50 +1,5 @@
-/* Lucky dropdown */
-.lucky-block summary {
-    cursor:pointer;
-}
-
-.lucky-content {
-    margin-top:4px;
-    padding:4px;
-    background:#2a2a2a;
-    border-left:2px solid #666;
-    text-align:left;
-}
-
-.lucky-row {
-    margin:2px 0;
-}
-
-/* ---------- New UI bits ---------- */
-.meta {
-    color: #aaa;
-    font-style: italic;
-}
-
-.lucky-meta {
-    color: #888;
-    font-size: 0.9em;
-}
-
-/* ---------- Controls Row (tabs + filter) ---------- */
-.controls-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 900px; /* match table width */
-    margin-bottom: 10px;
-}
-
-/* Checkbox label */
-.filter-toggle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
-    color: #ddd;
-    cursor: pointer;
-}
-
-.filter-toggle input {
-    cursor: pointer;
-}
+/* ---------- Hell floors: only what base.css does not have ---------- */
+.lucky-block summary { cursor: pointer; }
+.lucky-content { margin-top: 4px; padding: 4px 8px; border-left: 2px solid #666; background: var(--panel); text-align: left; }
+.meta { color: var(--text-3); font-style: italic; }
+.lucky-meta { color: #999; font-size: 0.9em; }

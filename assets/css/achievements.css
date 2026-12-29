@@ -1,33 +1,4 @@
-/* ---------- Base ---------- */
-body {
-    background: #222;
-    color: #fff;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-    padding: 16px;
-}
-
-.hidden { display: none; }
-
-/* ---------- Header ---------- */
-.header-grid {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: start;
-    gap: 24px;
-    margin-bottom: 12px;
-}
-
-h1 {
-    margin: 0;
-    line-height: 1.2;
-}
-
-.last-updated {
-    margin-top: 4px;
-    font-size: 0.85rem;
-    color: #aaa;
-}
-
+/* ---------- Achievements: only what base.css does not have ---------- */
 /* ---------- "Bring over my progress" bar (move to vairgrys.fyi) ---------- */
 .transfer-banner {
     display: flex;
@@ -49,15 +20,6 @@ h1 {
     font-size: 1.05rem;
     color: #ffd666;
 }
-.transfer-banner button {
-    padding: 7px 14px;
-    background: #333;
-    color: #ddd;
-    border: 1px solid #666;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-.transfer-banner button:hover { background: #444; color: #fff; }
 .transfer-banner:not(.done) button:first-of-type {
     background: #ffc933;
     border-color: #ffc933;
@@ -68,326 +30,35 @@ h1 {
 .transfer-banner.done { background: #1f3324; border-color: #3f7a4d; border-left-color: #5fd07a; }
 .transfer-banner.done strong { color: #8be3a0; }
 
-/* ---------- Category summary / counters ---------- */
-/* Grid (not flex-wrap) so a wrapped row lines up with the columns above it */
-.category-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, max-content));
-    gap: 6px 20px;
-    justify-content: end;
-    align-content: start;
-    font-size: 0.9rem;
-}
-.category-item { white-space: nowrap; }
 
-.category-item {
-    cursor: pointer;
-    color: #ddd;
-}
-
-.category-item:hover {
-    color: #fff;
-}
-
-.category-item strong {
-    font-weight: 600;
-}
-
-.category-item.active {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-
-/* ---------- Filters ---------- */
-.filters {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    justify-self: end;
-}
-
-.filter-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-/* keep each label next to its select on desktop widths */
-@media (min-width: 1000px) { .filter-row { flex-wrap: nowrap; } }
-
-.filters select {
-    background: #333;
-    color: #fff;
-    border: 1px solid #555;
-}
-
-.progress-tools {
-    margin-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: flex-end;
-}
-
-.progress-buttons {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    white-space: nowrap;
-}
-
-.export-hint {
-    font-size: 0.75rem;
-    color: #777;
-    margin-left: 2px;
-}
-
-
-#search-box {
-    margin-bottom: 10px;
-    padding: 6px;
-    font-size: 1rem;
-    width: 300px;
-    background: #333;
-    color: #fff;
-    border: 1px solid #555;
-}
-
-/* ---------- Tabs ---------- */
-.tabs {
-    margin-bottom: 10px;
-}
-
-.tab-btn {
-    background: #444;
-    color: #fff;
-    border: none;
-    padding: 6px 10px;
-    margin-right: 6px;
-    cursor: pointer;
-}
-
-.tab-btn:hover {
-    background: #666;
-}
-
-.tab-btn.active {
-    background: #666;
-    font-weight: 600;
-}
-
-/* ---------- Table ---------- */
-.table-wrap {
-    overflow-x: auto;
-    max-width: 100%;
-}
-
-table {
-    border-collapse: collapse;
-    width: 100%;
-    table-layout: fixed
-}
-
-th,
-td {
-    border: 1px solid #555;
-    padding: 6px 8px;
-    vertical-align: top;
-    word-wrap: break-word;
-    overflow-wrap: anywhere;
-}
-
-th {
-    background: #333;
-    text-align: center;
-    vertical-align: middle;
-    height: 2.8em;
-}
-
-tr:nth-child(even) { background: #2a2a2a; }
-tr:nth-child(odd)  { background: #262626; }
-
-.new-achievement {
-    box-shadow: inset 4px 0 0 #4caf50;
-}
-
-tr.completed {
-    opacity: 0.6;
-}
-
-/* ---------- Achievement row ---------- */
-.ach-row {
-    display: flex;
-    align-items: center;
-}
-
-.ach-icon {
-    width: 64px;
-    height: 64px;
-    image-rendering: pixelated;
-    object-fit: contain;
-    margin-right: 10px;
-    border-radius: 4px;
-    background: #2a2a2a;
-    padding: 2px;
-}
-
-.ach-name-text {
-    font-weight: 700;
-    font-size: 1rem;
-}
-
-/* ---------- Description & objectives ---------- */
-.desc-block {
-    max-width: 60ch;
-}
-
-.desc-text {
-    margin-bottom: 6px;
-    color: #ddd;
-}
-
-details.obj-details {
-    margin-top: 6px;
-}
-
-summary {
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.objective-list {
-    margin: 6px 0 6px 18px;
-    padding: 0;
-}
-
-.objective-list li {
-    margin-bottom: 6px;
-}
-
-.objective-extra {
-    color: #aaa;
-    font-size: 0.9em;
-    margin-left: 1ch;
-}
-
-/* ---------- Misc ---------- */
-.scroll-hint {
-    font-size: 16px;
-    color: #aaa;
-    margin: 4px 0 8px 2px;
-    user-select: none;
-}
-
-img {
-    vertical-align: middle;
-    margin-right: 2px;
-}
-
-.progress-tools button,
-.progress-tools .import-btn {
-    background: #333;
-    color: #ddd;
-    border: 1px solid #555;
-    padding: 4px 8px;
-    cursor: pointer;
-    font-size: 0.85rem;
-}
-
-.progress-tools button:hover,
-.progress-tools .import-btn:hover {
-    background: #444;
-    color: #fff;
-}
-
-.export-hint {
-    font-size: 0.75rem;
-    color: #777;
-    margin-left: 4px;
-}
-/* ---------- Rank panel ---------- */
-.rank-panel {
-    margin-top: 10px;
-    font-size: 0.9rem;
-    min-width: 260px;
-    cursor: help;
-}
-.rank-line { display: flex; gap: 8px; align-items: baseline; }
-.rank-xp { margin-left: auto; color: #ffd200; font-weight: 600; }
-.rank-bar { height: 6px; background: #333; border-radius: 3px; margin: 4px 0; overflow: hidden; }
-.rank-bar > div { height: 100%; background: #ffd200; }
-.rank-sub { font-size: 0.78rem; color: #aaa; }
-.muted { color: #888; }
+.ach-row { display: flex; align-items: center; }
+.ach-icon { flex: none; box-sizing: border-box; width: 64px; height: 64px; margin-right: 10px; padding: 2px; border-radius: 4px; background: var(--panel); object-fit: contain; image-rendering: pixelated; }
+.ach-name-text { font-weight: 700; }
+.objective-list { margin: 6px 0 6px 18px; padding: 0; }
+.objective-list li { margin-bottom: 6px; }
+.rank-panel { cursor: help; }
 .warn { color: #e0a040; }
 
-/* ---------- Rarity ---------- */
-.rarity-common   { color: #ddd; }
 .rarity-uncommon { color: #91fe02; }
-.rarity-rare     { color: #00b5ff; }
-.col-rarity .pts { font-size: 0.75rem; color: #888; margin-top: 2px; }
+.rarity-rare { color: #00b5ff; }
+.col-rarity .pts { margin-top: 2px; color: #999; font-size: 0.75rem; }
 
-/* ---------- Rewards ---------- */
-.col-rewards { font-size: 0.85rem; }
-/* one reward per line */
-.rw { display: flex; align-items: center; gap: 4px; margin: 0 0 4px 0; }
-.rw-xp { color: #ffd200; }
-.rw-title b { color: #fff; }
-.rw-other, .rw-medal, .rw-badge { color: #ccc; }
+.rw { display: flex; margin: 0 0 4px; }                     /* one reward per line */
 .rw-currency { color: #4fc3ff; }
-.rw-none { color: #666; }
-.rw-icon { width: 24px; height: 24px; border-radius: 3px; margin: 0; }
-
-/* Item grades (0 normal .. 7 esther) */
-.rw-item.grade-1 { color: #91fe02; }
-.rw-item.grade-2 { color: #00b5ff; }
-.rw-item.grade-3 { color: #ce43fc; }
-.rw-item.grade-4 { color: #f99200; }
-.rw-item.grade-5 { color: #fa5d00; }
-.rw-item.grade-6 { color: #e3c7a1; }
-.rw-item.grade-7 { color: #3cf2e6; }
-
-.col-completed { text-align: center; }
-/* whole cell is the click target (see achievements.js) */
-td.col-completed { cursor: pointer; vertical-align: middle; user-select: none; }
-td.col-completed:hover { background: rgba(255, 255, 255, 0.07); }
-.completed-checkbox { width: 22px; height: 22px; margin: 0; cursor: pointer; accent-color: #4caf50; }
-.select-shown { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 4px; font-size: 0.75rem; font-weight: normal; white-space: nowrap; cursor: pointer; }
-.select-shown-box { width: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: #4caf50; }
-.rw-emo { height: 20px; width: auto; margin: 0 2px 0 0; vertical-align: middle; }
-.rw-title b .rw-female { font-weight: 600; opacity: 0.85; }
-.rw-ttype { margin-left: 6px; font-size: 0.7rem; color: #888; border: 1px solid #444; border-radius: 3px; padding: 0 4px; }
-.rw-label, .rw-ttype, .rw-emo, .rw-icon { flex-shrink: 0; }
 .rw-title { align-items: flex-start; }
 .rw-title b { min-width: 0; }
+.rw-title b .rw-female { font-weight: 600; opacity: 0.85; }
+.rw-ttype { margin-left: 6px; padding: 0 4px; border: 1px solid #444; border-radius: 3px; color: #999; font-size: 0.7rem; }
+.rw-label, .rw-ttype, .rw-emo, .rw-icon { flex-shrink: 0; }
 
-/* ---------- Narrow columns ---------- */
-col.w-id        { width: 90px; }
-col.w-rarity    { width: 95px; }
-col.w-hidden    { width: 70px; }
-col.w-completed { width: 100px; }
-.col-id { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
-.col-rarity, .col-hidden { overflow-wrap: normal; word-break: normal; }
-th { overflow-wrap: normal; }
+.select-shown { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 4px; font-size: 0.75rem; font-weight: 400; white-space: nowrap; cursor: pointer; }
+.select-shown-box { width: 16px; height: 16px; margin: 0; cursor: pointer; }
 
-/* ---------- Category toggles ---------- */
-.category-summary { user-select: none; }
-.category-item.off { color: #666; text-decoration: line-through; text-decoration-color: #555; }
-.category-item.off:hover { color: #999; }
-.backup-info { color: #888; cursor: help; font-size: 0.95rem; }
-.progress-tools { cursor: default; }
-
-/* ---------- KR variant (kr_achievements.py) ---------- */
-.kr-intro { margin: 0 0 12px 0; padding: 8px 12px; max-width: 1000px; border-left: 3px solid #fe9600; background: #2a2a2a; font-size: 0.85rem; color: #ccc; }
+/* KR page */
 .tags { margin-top: 4px; }
-.tag { display: inline-block; margin-right: 4px; padding: 0 5px; border: 1px solid #555; border-radius: 3px; font-size: 0.7rem; font-weight: normal; color: #aaa; }
-.tag-new { color: #7ddc81; border-color: #4caf50; }
-.tag-kr { color: #7cc4ff; border-color: #3a7fb5; }
-.tag-legacy { color: #d9b38c; border-color: #8a6a48; }
-.was-cat { margin-top: 4px; font-size: 0.75rem; color: #888; }
-.kr-note { margin-top: 4px; font-size: 0.8rem; color: #d9b38c; }
-.category-summary.themes { grid-template-columns: repeat(auto-fill, minmax(230px, max-content)); }
+.tags .tag { margin: 0 4px 0 0; }
+.tag-new { border-color: #4caf50; color: #7ddc81; }
+.tag-kr { border-color: #3a7fb5; color: #7cc4ff; }
+.tag-legacy { border-color: #8a6a48; color: #d9b38c; }
+.was-cat { margin-top: 4px; color: #999; font-size: 0.75rem; }
+.kr-note { margin-top: 4px; color: #d9b38c; font-size: 0.8rem; }

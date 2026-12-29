@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Event Shops</title>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/event_shops.css">
-<script src="assets/js/event_shops.js" defer></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/event_shops.css">
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/js/event_shops.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -20,17 +21,16 @@
 <div class="header-grid">
     <div>
         <h1>Event Shops</h1>
-        <div class="last-updated">Last updated: 2026-12-26 15:44</div>
+        <div class="last-updated"><span class="about"><button type="button" class="info version" aria-expanded="false">Game version: NA/EU client, 16 Dec 2026 patch</button><div class="notes plain" hidden>Page last updated: 28 Dec 2026</div></span></div>
     </div>
 </div>
 
-<nav id="shops" aria-label="Shop">
-<div class="nav-row"><span>Event</span><div><button type="button" class="tab-btn" data-shop="10028">Winter Festival</button><button type="button" class="tab-btn" data-shop="10023">Maharaka Returns</button></div></div>
-<div class="nav-row"><span>Growth</span><div><button type="button" class="tab-btn" data-shop="90000">Growth Boost</button><button type="button" class="tab-btn" data-shop="90001">Gold Shop</button></div></div>
-<div class="nav-row"><span>Content</span><div><button type="button" class="tab-btn" data-shop="4">Paradise Content Shop</button><button type="button" class="tab-btn" data-shop="2">Proving Grounds Shop</button><button type="button" class="tab-btn" data-shop="1">Guild Shop</button></div></div>
-</nav>
+<nav class="tabs" aria-label="Kind of shop"><button type="button" class="tab-btn" data-tab="event">Event</button><button type="button" class="tab-btn" data-tab="growth">Growth</button><button type="button" class="tab-btn" data-tab="content">Content</button></nav>
+<div class="seg shops" data-group="event" role="group" aria-label="Event shops" hidden><button type="button" data-value="10028">Winter Festival</button><button type="button" data-value="10023">Maharaka Returns</button></div>
+<div class="seg shops" data-group="growth" role="group" aria-label="Growth shops" hidden><button type="button" data-value="90000">Growth Boost</button><button type="button" data-value="90001">Gold Shop</button></div>
+<div class="seg shops" data-group="content" role="group" aria-label="Content shops" hidden><button type="button" data-value="4">Paradise Content Shop</button><button type="button" data-value="2">Proving Grounds Shop</button><button type="button" data-value="1">Guild Shop</button></div>
 
-<section class="shop" data-shop="10028"><h2>Winter Festival</h2><p class="period" data-start="2026-12-16" data-end="2027-01-20">Dec 16, 2026 &ndash; Jan 20, 2027 <span class="status"></span></p><p class="total">Buying out every item with a roster limit: <b>425</b> Shining Snowflake Coin</p>
+<section class="shop" data-shop="10028"><h2>Winter Festival</h2><p class="period" data-start="2026-12-16" data-end="2027-01-20">Dec 16, 2026 &ndash; Jan 20, 2027 <span class="when"></span></p><p class="total">Buying out every item with a roster limit: <b>425</b> Shining Snowflake Coin</p>
 <div class="tab"><div class="tab-head"><span class="paid">Paid with <img src="assets/icons/event_shops/tokenitem_124.png" alt="" loading="lazy"> <span class="name g4">Shining Snowflake Coin</span></span></div><ul class="goods">
 <li class="good g5"><span class="icon"><img src="assets/icons/event_shops/all_quest_02_208.png" alt="" loading="lazy"></span><div class="what"><span class="name">Relic Engraving Recipe Selection/Random Pouch</span><div class="badges"><span class="badge total">Roster limit 1</span><span class="badge need">Item level 1,720+</span><span class="badge bind">Roster bound</span><button type="button" class="badge open" data-contents="i61306723" aria-expanded="false">Contents</button></div></div><div class="price"><span class="cost"><img src="assets/icons/event_shops/tokenitem_124.png" alt="Shining Snowflake Coin" title="Shining Snowflake Coin" loading="lazy"><b>60</b></span></div></li>
 <li class="good g3"><span class="icon"><img src="assets/icons/event_shops/shop_icon_9963.png" alt="" loading="lazy"></span><div class="what"><span class="name">Epic Astrogem Selection Chest</span><div class="badges"><span class="badge total">Roster limit 2</span><span class="badge bind">Roster bound</span><button type="button" class="badge open" data-contents="i61105981" aria-expanded="false">Contents</button></div></div><div class="price"><span class="cost"><img src="assets/icons/event_shops/tokenitem_124.png" alt="Shining Snowflake Coin" title="Shining Snowflake Coin" loading="lazy"><b>25</b></span><small>50 for all 2</small></div></li>
@@ -46,7 +46,7 @@
 <li class="good g3"><span class="icon"><img src="assets/icons/event_shops/all_quest_03_20.png" alt="" loading="lazy"></span><div class="what"><span class="name">Ancient Platinum Coin</span> <span class="qty">&times;5</span><div class="badges"><span class="badge bind">Roster bound</span></div></div><div class="price"><span class="cost"><img src="assets/icons/event_shops/tokenitem_124.png" alt="Shining Snowflake Coin" title="Shining Snowflake Coin" loading="lazy"><b>5</b></span></div></li>
 </ul></div>
 </section>
-<section class="shop" data-shop="10023"><h2>Maharaka Returns</h2><p class="period" data-start="2026-09-16" data-end="2027-01-20">Sep 16, 2026 &ndash; Jan 20, 2027 <span class="status"></span></p><p class="total">Buying out every item with a roster limit: <b>24,500</b> Maharaka Postcard + <b>222</b> Limited Maharaka Postcard</p>
+<section class="shop" data-shop="10023"><h2>Maharaka Returns</h2><p class="period" data-start="2026-09-16" data-end="2027-01-20">Sep 16, 2026 &ndash; Jan 20, 2027 <span class="when"></span></p><p class="total">Buying out every item with a roster limit: <b>24,500</b> Maharaka Postcard + <b>222</b> Limited Maharaka Postcard</p>
 <div class="tab"><div class="tab-head"><h3>Maharaka Postcard</h3><span class="paid">Paid with <img src="assets/icons/event_shops/tokenitem_133.png" alt="" loading="lazy"> <span class="name g4">Maharaka Postcard</span></span></div><ul class="goods">
 <li class="good g5"><span class="icon"><img src="assets/icons/event_shops/tokenitem_139.png" alt="" loading="lazy"></span><div class="what"><span class="name">Limited Maharaka Postcard</span><div class="badges"><span class="badge reset">Weekly roster limit 40</span><span class="badge bind">Roster bound</span></div></div><div class="price"><span class="cost"><img src="assets/icons/event_shops/tokenitem_133.png" alt="Maharaka Postcard" title="Maharaka Postcard" loading="lazy"><b>40</b></span></div></li>
 <li class="good g4"><span class="icon"><img src="assets/icons/event_shops/use_13_34.png" alt="" loading="lazy"></span><div class="what"><span class="name">[Event] 10,000 Gold Bars</span><div class="badges"><span class="badge total">Roster limit 10</span><span class="badge bind">Roster bound</span></div></div><div class="price"><span class="cost"><img src="assets/icons/event_shops/tokenitem_133.png" alt="Maharaka Postcard" title="Maharaka Postcard" loading="lazy"><b>100</b></span><small>1,000 for all 10</small></div></li>

@@ -2,14 +2,15 @@
 (() => {
     const $ = id => document.getElementById(id);
     const body = $('rows'), rows = [...body.children];
-    const buttons = [...document.querySelectorAll('#tabs button')];
+    const tabs = UI.tabs(document.querySelector('.tabs'), render);
+    UI.remember({ q: $('search'), bonus: $('kind'), for: $('target') });
     rows.forEach(r => {
         r.text = r.textContent.toLowerCase();
         r.bonuses = [...r.querySelectorAll('.bonuses li')];
     });
-    let tab = 's';
 
     function render() {
+        const tab = tabs.current;
         const [kindArea, what] = $('kind').value.split('|'), [targetArea, target] = $('target').value.split('|');
         const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
         const filtered = Boolean(kindArea || targetArea);
@@ -32,17 +33,11 @@
             if (!r.hidden) r.classList.toggle('alt', shown++ % 2 === 1);
         }
         body.append(...order);
-        for (const b of buttons) {
-            const on = b.dataset.tab === tab;
-            b.textContent = `${b.dataset.tab === 's' ? 'Structures' : 'Outfits'} (${count[b.dataset.tab]})`;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-pressed', on);
-        }
+        tabs.counts(count);
         $('name-head').textContent = tab === 's' ? 'Structure' : 'Outfit';
-        $('caption').textContent = `${shown} ${tab === 's' ? 'structure' : 'outfit'}${shown === 1 ? '' : 's'}${kindArea ? ', highest bonus first' : ''}`;
+        UI.results(shown, rows.filter(r => r.dataset.tab === tab).length, tabs);
+        UI.save();
     }
 
-    buttons.forEach(b => { b.onclick = () => { tab = b.dataset.tab; render(); }; });
     $('kind').onchange = $('target').onchange = $('search').oninput = render;
-    render();
 })();

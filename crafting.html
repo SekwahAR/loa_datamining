@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KR Crafting Recipes</title>
+<title>KR Stronghold Crafting</title>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/crafting.css">
-<script src="assets/js/crafting.js" defer></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/crafting.css">
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/js/crafting.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -18,29 +19,24 @@
 
 <div class="header-grid">
     <div>
-        <h1>KR Crafting Recipes</h1>
-        <div class="last-updated">Last updated: 2026-12-26 15:08</div>
-    </div>
-</div>
-
-<div class="notes">
+        <h1>KR Stronghold Crafting</h1>
+        <span class="about"><button type="button" class="info" aria-expanded="false">&#9432; Notes</button><div class="notes" hidden>
     <p>Stronghold crafting after the Korean Part 2 update.</p>
     <ul>
         <li>Gold, time, energy and Great Success chance are base values, before stronghold bonuses.</li>
-        <li>Names marked * are unofficial translations.</li>
-    </ul>
+    </ul></div></span>
+        <div class="last-updated"><span class="about"><button type="button" class="info version" aria-expanded="false">Game version: KR client, 23 Dec 2026 patch</button><div class="notes plain" hidden>Page last updated: 28 Dec 2026</div></span></div>
+    </div>
 </div>
 
-<div class="tabs" id="tabs" role="group" aria-label="Category"><button type="button" class="tab-btn" data-tab="0">Battle Items</button><button type="button" class="tab-btn" data-tab="1">Fusion &amp; Magick Cores</button><button type="button" class="tab-btn" data-tab="2">Cooking</button><button type="button" class="tab-btn" data-tab="3">Structures</button><button type="button" class="tab-btn" data-tab="4">Ship Parts &amp; Other</button></div>
-<div class="controls">
+<div class="search-row"><input id="search" class="search" type="search" placeholder="Item or material" aria-label="Search" autocomplete="off"><span id="status" class="status" role="status"></span><details class="fold filters " open><summary>Filters <span class="count"></span></summary><div class="controls">
     <label>Life Crystals <select id="kind">
         <option value="">All</option><option value="trade">Tradeable</option><option value="bound">Bound</option>
     </select></label>
-    <label>Search all <input id="search" type="search" placeholder="Item or material"></label>
-</div>
-<p id="caption" class="caption" role="status"></p>
+</div></details></div>
+<nav class="tabs" aria-label="Category"><button type="button" class="tab-btn" data-tab="0">Battle Items</button><button type="button" class="tab-btn" data-tab="1">Fusion &amp; Magick Cores</button><button type="button" class="tab-btn" data-tab="2">Cooking</button><button type="button" class="tab-btn" data-tab="3">Structures</button><button type="button" class="tab-btn" data-tab="4">Ship Parts &amp; Other</button></nav>
 
-<div class="table-wrap crafting-wrap">
+<div class="table-wrap">
 <table class="crafting">
     <thead><tr><th scope="col">Craft</th><th scope="col">Life Crystals</th><th scope="col">Other materials</th><th scope="col">Cost</th>
     <th scope="col">Time</th><th scope="col">Action Energy</th><th scope="col">Great Success</th><th scope="col">Unlock</th></tr></thead>
@@ -276,5 +272,7 @@
     </tbody>
 </table>
 </div>
+<p id="empty" class="empty" hidden></p>
+
 </body>
 </html>

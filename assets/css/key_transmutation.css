@@ -1,18 +1,7 @@
 /* ---------- Transmutation matrix (rows = input grade, columns = result) ---------- */
-.trans-table {
-    width: auto;
-    table-layout: auto;
-}
-
+.trans-table { width: auto; }
 .trans-table th,
-.trans-table td {
-    vertical-align: middle;
-    padding: 6px 12px;
-}
-
-.table-wrap {
-    max-width: none;
-}
+.trans-table td { padding: 6px 12px; }
 
 .trans-table th.fam {
     white-space: nowrap;
@@ -26,7 +15,6 @@
 }
 
 .trans-table th.gh {
-    height: auto;
     white-space: nowrap;
     font-size: 0.85rem;
 }
@@ -48,14 +36,16 @@
 }
 
 /* ---------- Icons / arrows ---------- */
-.key-icon {
+.trans-table .key-icon {
+    display: inline-block;
+    margin: 0;
     width: 20px;
     height: 20px;
     object-fit: contain;
     vertical-align: middle;
 }
 
-.own-icon {
+.trans-table .own-icon {
     width: 30px;
     height: 30px;
 }
@@ -65,5 +55,5 @@
     letter-spacing: -1px;
 }
 
-.arr.up   { color: #8DF901; }
+.arr.up   { color: #91fe02; }
 .arr.down { color: #ff6b6b; }

@@ -1,32 +1,7 @@
-/* ---------- Tabs (minimal override) ---------- */
-.tabs {
-    display: flex;
-}
-
-/* ---------- Table visibility ---------- */
-.season-table {
-    display: none;
-}
-
-.season-table.active {
-    display: block;
-}
-
-/* ---------- Column sizing ---------- */
-th:nth-child(1),
-td:nth-child(1) {
-    width: 120px;
-}
-
-th:nth-child(2),
-td:nth-child(2) {
-    width: 120px;
-}
-
-/* ---------- Fix alignment (IMPORTANT) ---------- */
-td:nth-child(3) {
-    text-align: left;
-}
+/* ---------- Paradise gear: only what base.css does not have ---------- */
+[data-panel] { max-width: 1240px; }
+.effects th:nth-child(-n+2) { width: 120px; }
+.effects td:nth-child(3) { text-align: left; }
 
 /* ---------- Effect content ---------- */
 .orb-name {
@@ -100,76 +75,15 @@ td:nth-child(3) {
     color: #00ccff;
 }
 
-/* ---------- Page width / sections ---------- */
-.page-width {
-    max-width: 1200px;
-}
-
-.section-title {
-    font-size: 18px;
-    margin: 18px 0 8px;
-    color: #ddd;
-}
-
 /* ---------- Gear controls ---------- */
-.gear-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    align-items: center;
-    padding: 8px 10px;
-    background: #2a2a2a;
-    border: 1px solid #444;
-    margin-bottom: 10px;
-    font-size: 13px;
-}
-
-.gear-controls label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #bbb;
-}
-
-.gear-controls select {
-    background: #333;
-    color: #fff;
-    border: 1px solid #555;
-    padding: 2px 4px;
-}
-
-.gear-controls input[type=range] {
-    width: 110px;
-}
-
-.opt-val {
-    min-width: 3.2em;
-    color: #fff;
-}
-
-.seg {
-    display: inline-flex;
-}
-
-.seg-btn {
-    background: #3a3a3a;
-    color: #ccc;
-    border: 1px solid #555;
-    padding: 2px 8px;
-    cursor: pointer;
-    margin-left: -1px;
-}
-
-.seg-btn.active {
-    background: #666;
-    color: #fff;
-    font-weight: 600;
-}
+.controls input[type=range] { width: 110px; }
+.opt-val { min-width: 3.2em; color: #fff; }
+.rank { display: inline-flex; align-items: center; gap: 6px; color: #ddd; }
 
 /* ---------- Gear cards ---------- */
 .gear-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
     gap: 10px;
 }
 
@@ -316,7 +230,7 @@ td:nth-child(3) {
 }
 
 .ra-item.up b {
-    color: #8DF901;
+    color: #91fe02;
 }
 
 .ra-item.down b {

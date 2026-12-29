@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hell Floors</title>
-
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/hell_floors.css">
-<script src="assets/js/hell_floors.js" defer></script>
-
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/hell_floors.css">
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/js/hell_floors.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -20,25 +20,17 @@
 <div class="header-grid">
     <div>
         <h1>Hell Floors</h1>
-        <div class="last-updated">
-            Last updated: 2026-12-20 20:12
-        </div>
+        <div class="last-updated"><span class="about"><button type="button" class="info version" aria-expanded="false">Game version: NA/EU client, 16 Dec 2026 patch</button><div class="notes plain" hidden>Page last updated: 28 Dec 2026</div></span></div>
     </div>
 </div>
 
-<div class="controls-row">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('Hell')">Hell</button><button class="tab-btn " onclick="showTab('Netherworld (Fire)')">Netherworld (Fire)</button><button class="tab-btn " onclick="showTab('Netherworld (Frost)')">Netherworld (Frost)</button>
-    </div>
-
-    <label class="filter-toggle">
-        <input type="checkbox" onchange="toggleSpecial(this.checked)">
-        Show Specials Only
-    </label>
+<nav class="tabs" aria-label="Mode" data-panels><button type="button" class="tab-btn" data-tab="hell">Hell</button><button type="button" class="tab-btn" data-tab="fire">Netherworld (Fire)</button><button type="button" class="tab-btn" data-tab="frost">Netherworld (Frost)</button></nav>
+<div class="controls">
+    <label><input id="special" type="checkbox"> Special floors only</label>
 </div>
 
 
-        <div id="Hell" class="table-wrap ">
+        <div data-panel="hell" class="table-wrap narrow">
             <table>
                 <thead>
                     <tr>
@@ -842,7 +834,7 @@
             </table>
         </div>
         
-        <div id="Netherworld (Fire)" class="table-wrap hidden">
+        <div data-panel="fire" class="table-wrap narrow" hidden>
             <table>
                 <thead>
                     <tr>
@@ -1601,7 +1593,7 @@
             </table>
         </div>
         
-        <div id="Netherworld (Frost)" class="table-wrap hidden">
+        <div data-panel="frost" class="table-wrap narrow" hidden>
             <table>
                 <thead>
                     <tr>
@@ -2369,6 +2361,5 @@
             </table>
         </div>
         
-
 </body>
 </html>

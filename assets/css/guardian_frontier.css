@@ -1,0 +1,24 @@
+/* ---------- Guardian Frontier: only what base.css does not have ---------- */
+table { width: auto; }
+tbody th, tfoot th { white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.split { border-left: 2px solid #999; }
+.second > * { border-top: 2px solid #999; }
+.weekly thead tr + tr th { min-width: 78px; font-weight: 500; }
+
+.chips { text-align: left; }
+.chip { display: inline-flex; align-items: center; gap: 5px; margin: 1px 16px 1px 0; }
+.chip img { width: 26px; height: 26px; object-fit: contain; }
+tfoot .chips { max-width: 520px; font-weight: 400; }
+
+.el { font-weight: 600; }
+.fire { color: #ff7a59; }
+.water { color: #62b8ff; }
+.lightning { color: #c79bff; }
+.earth { color: #d9a65b; }
+
+.task { display: flex; align-items: center; gap: 9px; text-align: left; }
+.task img { width: 34px; height: 34px; object-fit: contain; }
+.season { margin: 0 0 10px; }
+.now { outline: 2px solid #c9a227; outline-offset: -2px; }
+.now th { color: #ecd48a; }

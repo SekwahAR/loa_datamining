@@ -1,100 +1,63 @@
 'use strict';
 (() => {
-    const $ = id => document.getElementById(id);
+    const all = q => [...document.querySelectorAll(q)];
 
     // dated shops, by the visitor's date; events close with the maintenance on their end date
     const now = new Date(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    for (const p of document.querySelectorAll('.period[data-end]')) {
+    for (const p of all('.period[data-end]')) {
         const section = p.closest('section');
         if (today >= p.dataset.end) {
-            document.querySelector(`#shops button[data-shop="${section.dataset.shop}"]`).remove();
+            document.querySelector(`.shops button[data-value="${section.dataset.shop}"]`).remove();
             section.remove();
             continue;
         }
         const state = today < p.dataset.start ? 'Upcoming' : 'Active';
-        p.querySelector('.status').textContent = state;
-        p.querySelector('.status').classList.add(state.toLowerCase());
+        p.querySelector('.when').textContent = state;
+        p.querySelector('.when').classList.add(state.toLowerCase());
     }
-    document.querySelectorAll('.nav-row').forEach(r => { r.hidden = !r.querySelector('button'); });
+    for (const row of all('.shops')) {
+        if (row.querySelector('button')) continue;
+        document.querySelector(`.tabs [data-tab="${row.dataset.group}"]`).remove();
+        row.remove();
+    }
 
-    const sections = [...document.querySelectorAll('section.shop')];
-    const buttons = [...document.querySelectorAll('#shops button')];
-    const partButtons = [...document.querySelectorAll('.parts button')];
-    const goods = [...document.querySelectorAll('.good')];
+    const box = UI.contents('.good');
+    const last = {};                 // group -> shop that was open in it
+    const rowOf = shop => document.querySelector(`.shops button[data-value="${shop}"]`)?.closest('.shops');
+    const segs = new Map(all('.shops').map(row => [row, UI.seg(row, open)]));
+    const tabs = UI.tabs(document.querySelector('.tabs'), group => {
+        const row = all('.shops').find(r => r.dataset.group === group);
+        open(last[group] || row.querySelector('button').dataset.value);
+    }, { hash: false });
 
-    const known = id => sections.some(s => s.dataset.shop === id);
+    /** The address keeps the shop (#s90000); its group is the tab. */
+    function open(shop, keep = true) {
+        const row = rowOf(shop);
+        if (!row) return;
+        box.hide();
+        last[row.dataset.group] = shop;
+        if (tabs.current !== row.dataset.group) return keep ? tabs.show(row.dataset.group) : quiet(row.dataset.group, shop);
+        if (keep) UI.setHash(`#s${shop}`);
+        all('.shops').forEach(r => { r.hidden = r !== row; });
+        segs.get(row).show(shop);
+        all('section.shop').forEach(s => { s.hidden = s.dataset.shop !== shop; });
+    }
+    /** Opened by the address or on load: nothing to write unless the visitor clicks. */
+    function quiet(group, shop) {
+        const hash = location.hash;
+        tabs.show(group);
+        if (location.hash !== hash) UI.setHash(hash);
+    }
+
+    const parts = document.querySelector('.parts');
+    if (parts) {
+        const showPart = id => { box.hide(); all('.part').forEach(p => { p.hidden = p.dataset.part !== id; }); UI.setQuery({ seal: id === first ? '' : id }); };
+        const first = parts.querySelector('button').dataset.value, seg = UI.seg(parts, showPart);
+        const start = parts.querySelector(`[data-value="${CSS.escape(UI.query.get('seal') || '')}"]`) ? UI.query.get('seal') : first;
+        seg.show(start);
+        showPart(start);
+    }
     const fromHash = () => location.hash.slice(2);
-    let shop = known(fromHash()) ? fromHash() : buttons[0].dataset.shop;
-    let part = partButtons.length ? partButtons[0].dataset.part : '';
-
-    const mark = (b, on) => { b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); };
-
-    function render() {
-        hide();
-        sections.forEach(s => { s.hidden = s.dataset.shop !== shop; });
-        document.querySelectorAll('.part').forEach(p => { p.hidden = p.dataset.part !== part; });
-        buttons.forEach(b => mark(b, b.dataset.shop === shop));
-        partButtons.forEach(b => mark(b, b.dataset.part === part));
-    }
-
-    function open(id) {
-        shop = id;
-        render();
-    }
-
-    buttons.forEach(b => {
-        b.onclick = () => { history.replaceState(null, '', `#s${b.dataset.shop}`); open(b.dataset.shop); };
-    });
-    partButtons.forEach(b => { b.onclick = () => { part = b.dataset.part; render(); }; });
-    window.onhashchange = () => { if (known(fromHash())) open(fromHash()); };
-
-    // chest contents: hover a card with a mouse, or click / tap / Enter on its button to keep the box open
-    const tip = $('tip');
-    let shownFor = null, pinned = false, timer = 0;
-    const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
-
-    function hide() {
-        clearTimeout(timer);
-        shownFor?.setAttribute('aria-expanded', 'false');
-        shownFor = null;
-        pinned = false;
-        tip.hidden = true;
-    }
-
-    function show(button) {
-        if (shownFor !== button) {
-            hide();
-            shownFor = button;
-            button.setAttribute('aria-expanded', 'true');
-            tip.replaceChildren($(button.dataset.contents).content.cloneNode(true));
-            button.after(tip);                           // next in reading and tab order
-            tip.hidden = false;
-            tip.scrollTop = 0;
-        }
-        const b = button.getBoundingClientRect(), w = document.documentElement.clientWidth, h = window.innerHeight, gap = 6;
-        const below = h - b.bottom - 2 * gap, above = b.top - 2 * gap;
-        tip.style.maxHeight = '';
-        const up = tip.offsetHeight > below && above > below;
-        tip.style.maxHeight = `${Math.max(120, Math.min(480, up ? above : below))}px`;
-        tip.style.left = `${Math.max(gap, Math.min(b.left, w - tip.offsetWidth - gap))}px`;
-        tip.style.top = `${up ? b.top - gap - tip.offsetHeight : b.bottom + gap}px`;
-    }
-
-    for (const g of goods) {
-        const button = g.querySelector('.open');
-        if (!button) continue;
-        g.onpointerenter = e => { if (e.pointerType === 'mouse' && !pinned) later(() => show(button), shownFor === button ? 0 : 150); };
-        g.onpointerleave = e => { if (e.pointerType === 'mouse' && !pinned) later(hide, 200); };
-        button.onclick = () => {
-            if (shownFor === button && pinned) return hide();
-            clearTimeout(timer);
-            show(button);
-            pinned = true;
-        };
-    }
-    document.addEventListener('click', e => { if (shownFor && !shownFor.closest('.good').contains(e.target)) hide(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-    window.addEventListener('scroll', () => { if (shownFor) hide(); }, { passive: true });
-    window.addEventListener('resize', hide);
-    render();
+    window.addEventListener('hashchange', () => open(fromHash(), false));
+    open(rowOf(fromHash()) ? fromHash() : document.querySelector('.shops button').dataset.value, false);
 })();

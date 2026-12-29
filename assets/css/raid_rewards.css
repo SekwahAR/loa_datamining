@@ -1,0 +1,76 @@
+/* ---------- Raid rewards: only what base.css does not have ---------- */
+:root { --chest: #8fc7ee; --loss: #ff7b72; }
+.raid { margin-bottom: 26px; }
+.raid a { color: var(--link); }
+.none { color: #777; }
+.chance { color: #ecd48a; }
+.loss, .cost.loss { color: var(--loss); }
+.extra { color: var(--chest); }
+
+/* ---------- Difficulty, view, requirements ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; max-width: 1330px; margin-bottom: 10px; }
+.view { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.needs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0 0 10px; color: #ccc; font-size: 0.9rem; }
+.needs > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.needs b { color: #ecd48a; font-weight: 600; }
+.gift { display: inline-flex; align-items: center; gap: 5px; cursor: help; }
+.gift img { width: 26px; height: 26px; object-fit: contain; }
+.key { margin: 8px 0 0; color: #bbb; font-size: 0.82rem; }
+
+/* ---------- Icons ---------- */
+.loot { max-width: 1330px; }
+.loot th, .loot td { padding: 8px 12px; text-align: left; vertical-align: top; }
+.loot thead > tr > * { padding-block: 6px; background: var(--head); }
+.loot tbody th { width: 52px; vertical-align: middle; white-space: nowrap; }
+.loot tbody tr, .loot tbody tr:hover { background: #262626; }
+.loot .chest { width: 47%; background: #232d34; }
+.tiles { display: flex; flex-wrap: wrap; gap: 5px; }
+.tile { position: relative; flex: none; width: 48px; height: 48px; padding: 0; border: 1px solid var(--g, #777); border-radius: 3px; background: #15181a; color: #fff; font: inherit; cursor: help; }
+.tile:hover { background: #30363a; }
+.tile img { display: block; width: 42px; height: 42px; margin: auto; object-fit: contain; }
+.tile b { position: absolute; right: 2px; bottom: 0; font-size: 0.8rem; font-weight: 700; line-height: 1.2; text-align: right; white-space: nowrap; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+.tile.luck { border-style: dashed; }
+.tile.pay { border-color: var(--loss); }
+.tile.pay b { font-size: 0.74rem; }
+
+/* ---------- Tables ---------- */
+.overview { width: auto; }
+.overview th, .overview td { padding: 4px 12px; white-space: nowrap; }
+.overview tbody th { text-align: left; font-weight: 500; }
+.overview .part > * { border-top: 2px solid #999; }
+.overview .left { text-align: left; }
+.cost { font-weight: 600; }
+.cost img { width: 20px; height: 20px; margin-right: 5px; vertical-align: -4px; }
+
+.wide { overflow-x: auto; scrollbar-color: #777 #333; }
+.top { width: auto; border-collapse: separate; border-spacing: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.top th, .top td { padding: 5px; border: 0 solid var(--line); border-width: 0 1px 1px 0; background: #262626; vertical-align: middle; font-size: 0.9rem; white-space: nowrap; }
+.top thead > tr > *, .top tbody th { background: #333; }
+.top thead th { width: 62px; min-width: 62px; max-width: 74px; padding-inline: 3px; vertical-align: top; font-size: 0.72rem; font-weight: 500; line-height: 1.25; white-space: normal; }
+.top [data-item] { cursor: help; }
+.top .more { text-decoration: underline dotted #999; text-underline-offset: 3px; }
+.top .diff { position: sticky; left: 0; z-index: 2; box-sizing: border-box; width: 170px; min-width: 170px; max-width: 170px; padding: 6px 9px; text-align: left; vertical-align: top; white-space: normal; }
+.top .diff strong, .top .diff small { display: block; }
+.top .diff strong { font-size: 0.98rem; }
+.top .diff strong .gift { margin-left: 6px; vertical-align: middle; }
+.top .diff small { margin-top: 2px; font-size: 0.78rem; }
+.top .gate { position: sticky; left: 170px; z-index: 2; padding-inline: 9px; text-align: left; }
+.top .total > td { background: #3a3520; font-weight: 600; }
+.top .begin > * { border-top: 1px solid #aaa; }
+.top thead th.luck { width: auto; max-width: none; padding-inline: 6px; text-align: left; }
+.which { display: inline-flex; align-items: center; gap: 4px; }
+.which img { width: 22px; height: 22px; object-fit: contain; }
+.lucky { display: flex; gap: 6px; }
+.lucky > [data-item] { font-size: 0.78rem; font-weight: 500; text-align: center; }
+.lucky img { display: block; width: 28px; height: 28px; margin: 0 auto 1px; object-fit: contain; }
+
+@media (max-width: 760px) {
+    .overview th, .overview td { padding-inline: 8px; }
+    .loot, .loot tbody, .loot tr, .loot tbody th, .loot td { display: block; box-sizing: border-box; width: auto; }
+    .loot thead { display: none; }
+    .loot tbody th { padding-block: 5px; }
+    .loot td[data-head]::before { content: attr(data-head); display: block; margin-bottom: 5px; color: #bbb; font-size: 0.8rem; }
+    .loot .chest { width: auto; }
+    .top .diff { position: static; width: 130px; min-width: 130px; max-width: 130px; }
+    .top .gate { left: 0; }
+}

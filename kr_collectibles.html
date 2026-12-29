@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KR Collectible Rewards</title>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/collectibles.css">
-<script src="assets/js/collectibles.js" defer></script>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/collectibles.css">
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/js/collectibles.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -20,11 +21,11 @@
 <div class="header-grid">
     <div>
         <h1>KR Collectible Rewards</h1>
-        <div class="last-updated">Last updated: 2026-12-27 10:09</div>
+        <div class="last-updated"><span class="about"><button type="button" class="info version" aria-expanded="false">Game version: KR client, 23 Dec 2026 patch</button><div class="notes plain" hidden>Page last updated: 28 Dec 2026</div></span></div>
     </div>
 </div>
 
-<nav id="sets" aria-label="Collectible"><button type="button" class="tab-btn" data-set="giant_hearts"><img src="assets/icons/collectibles/tokenitem_3.png" alt="">Giants&#x27; Hearts</button><button type="button" class="tab-btn" data-set="island_hearts"><img src="assets/icons/collectibles/tokenitem_9.png" alt="">Island Souls</button><button type="button" class="tab-btn" data-set="mococo"><img src="assets/icons/collectibles/tokenitem_11.png" alt="">Mokoko Seeds</button><button type="button" class="tab-btn" data-set="great_pictures"><img src="assets/icons/collectibles/tokenitem_2.png" alt="">Masterpieces</button><button type="button" class="tab-btn" data-set="voyage_adventure"><img src="assets/icons/collectibles/tokenitem_38.png" alt="">Sea Bounties</button><button type="button" class="tab-btn" data-set="worldtree_leaf"><img src="assets/icons/collectibles/tokenitem_39.png" alt="">World Tree Leaves</button><button type="button" class="tab-btn" data-set="adventure_medal"><img src="assets/icons/collectibles/tokenitem_51.png" alt="">Ignea Tokens</button><button type="button" class="tab-btn" data-set="orpheus_star"><img src="assets/icons/collectibles/tokenitem_32.png" alt="">Omnium Stars</button><button type="button" class="tab-btn" data-set="memory_marble"><img src="assets/icons/collectibles/cumulativepoint_orgel_1.png" alt="">Music Box of Memories</button><button type="button" class="tab-btn" data-set="crimsonnail_chart"><img src="assets/icons/collectibles/use_12_73.png" alt="">Bloodclaw&#x27;s Chart</button><button type="button" class="tab-btn" data-set="nukman_stone"><img src="assets/icons/collectibles/use_13_214.png" alt="">Nukman&#x27;s Illusion Stone</button><button type="button" class="tab-btn" data-set="breath_life"><img src="https://cdn-lostark.game.onstove.com/efui_iconatlas/tokenitem/tokenitem_151.png" alt="">Life&#x27;s Breath <abbr title="Unofficial translation">*</abbr></button></nav>
+<nav class="tabs" aria-label="Collectible"><button type="button" class="tab-btn" data-tab="giant_hearts"><img src="assets/icons/collectibles/tokenitem_3.png" alt="">Giants&#x27; Hearts</button><button type="button" class="tab-btn" data-tab="island_hearts"><img src="assets/icons/collectibles/tokenitem_9.png" alt="">Island Souls</button><button type="button" class="tab-btn" data-tab="mococo"><img src="assets/icons/collectibles/tokenitem_11.png" alt="">Mokoko Seeds</button><button type="button" class="tab-btn" data-tab="great_pictures"><img src="assets/icons/collectibles/tokenitem_2.png" alt="">Masterpieces</button><button type="button" class="tab-btn" data-tab="voyage_adventure"><img src="assets/icons/collectibles/tokenitem_38.png" alt="">Sea Bounties</button><button type="button" class="tab-btn" data-tab="worldtree_leaf"><img src="assets/icons/collectibles/tokenitem_39.png" alt="">World Tree Leaves</button><button type="button" class="tab-btn" data-tab="adventure_medal"><img src="assets/icons/collectibles/tokenitem_51.png" alt="">Ignea Tokens</button><button type="button" class="tab-btn" data-tab="orpheus_star"><img src="assets/icons/collectibles/tokenitem_32.png" alt="">Omnium Stars</button><button type="button" class="tab-btn" data-tab="memory_marble"><img src="assets/icons/collectibles/cumulativepoint_orgel_1.png" alt="">Music Box of Memories</button><button type="button" class="tab-btn" data-tab="crimsonnail_chart"><img src="assets/icons/collectibles/use_12_73.png" alt="">Bloodclaw&#x27;s Chart</button><button type="button" class="tab-btn" data-tab="nukman_stone"><img src="assets/icons/collectibles/use_13_214.png" alt="">Nukman&#x27;s Illusion Stone</button><button type="button" class="tab-btn" data-tab="breath_life"><img src="https://cdn-lostark.game.onstove.com/efui_iconatlas/tokenitem/tokenitem_151.png" alt="">Life&#x27;s Breath <abbr title="Unofficial translation">*</abbr></button></nav>
 
 <section class="set" id="set-giant_hearts" data-set="giant_hearts"><h2>Giants&#x27; Hearts</h2><p class="facts"><span>Rewards at: <b>Wisdom Isle</b></span><span>Last reward at <b>15</b></span><span>Total in the client: <b>15</b></span></p><p class="facts">Permanent stats from all rewards: <b>+5</b> Str / Dex / Int, <b>+15</b> Wisdom, <b>+5</b> Vitality</p>
 <ul class="goods">

@@ -1,50 +1,7 @@
-/* ---------- Tables ---------- */
-td:last-child {
-    text-align: left;
-	white-space: nowrap;
-}
-
-.table-wrap {
-    overflow-x: auto;
-    max-width: 100%;
-    margin-bottom: 16px;
-}
-
-table {
-    border-collapse: collapse;
-    width: max-content;
-    max-width: 100%;
-}
-
-/* ---------- Utility ---------- */
-.stat-tree.inline {
-    display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-
-.stat-entry {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 10px;
-    padding: 2px 0;
-    align-items: baseline;
-	text-align: left;
-}
-
-.stat-entry.empty {
-    color: #777;
-    font-style: italic;
-}
-
-.base-stat {
-    color: #aaa;
-}
-
-.stat-name {
-    color: #fff;
-}
-
-.stat-coef {
-    color: #ccc;
-}
+/* ---------- Stat coefficients: only what base.css does not have ---------- */
+.class-table td:last-child { text-align: left; white-space: nowrap; }
+.stat-tree { display: flex; flex-direction: column; gap: 4px; }
+.stat-entry { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px; padding: 2px 0; }
+.stat-entry.empty { color: #888; font-style: italic; }
+.base-stat { color: var(--text-3); }
+.stat-coef { color: #ccc; }

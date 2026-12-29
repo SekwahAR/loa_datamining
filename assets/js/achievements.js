@@ -5,18 +5,10 @@ const EXPORT_META_KEY = "loa_completed_export_meta";
 // categories {id: name}, themeRewards {id: {xp, title, item}}. Empty = old category format.
 const PAGE = window.ACH_PAGE || {};
 
-// Category toggles: ids of hidden categories, remembered per browser
-const HIDDEN_CATS_KEY = PAGE.hiddenCatsKey || "loa_hidden_categories";
-let hiddenCategories = loadHiddenCategories();
+const HIDDEN_CATS_KEY = PAGE.hiddenCatsKey || "loa_hidden_categories";       // category filter, remembered per browser
+let categories;                  // UI.picker
 
-function loadHiddenCategories() {
-    try { return new Set(JSON.parse(localStorage.getItem(HIDDEN_CATS_KEY) || "[]")); }
-    catch { return new Set(); }
-}
-
-function saveHiddenCategories() {
-    try { localStorage.setItem(HIDDEN_CATS_KEY, JSON.stringify([...hiddenCategories])); } catch {}
-}
+const rowText = new Map();       // row -> lowercased text, read once
 
 function loadCompleted() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -117,34 +109,40 @@ function applyCompletedState() {
     });
 }
 
+// Every tab is filtered, so its name shows how many match; the table shows the open one.
 function filterTable() {
-    const text = document.getElementById("search-box").value.toLowerCase();
+    const text = document.getElementById("search").value.trim().toLowerCase();
     const fHidden = document.getElementById("filter-hidden").value;
     const fCompleted = document.getElementById("filter-completed").value;
+    const counts = {}, totals = {};
 
-    document
-      .querySelectorAll(".ach-table:not(.hidden) tbody tr")
-      .forEach(row => {
-
-        let visible = true;
-
-        if (fHidden !== "any" && row.dataset.hidden !== fHidden) visible = false;
-        if (fCompleted !== "any" && row.dataset.completed !== fCompleted) visible = false;
-        if (!row.textContent.toLowerCase().includes(text)) visible = false;
-        if (hiddenCategories.has(row.dataset.catMain)) visible = false;
-
-        row.style.display = visible ? "" : "none";
+    document.querySelectorAll(".ach-table").forEach(table => {
+        const tab = table.id.replace("ach-table-", "");
+        table.hidden = tab !== tabs.current;
+        counts[tab] = totals[tab] = 0;
+        table.querySelectorAll("tbody tr[data-id]").forEach(row => {
+            if (!rowText.has(row)) rowText.set(row, row.textContent.toLowerCase());
+            const visible = (fHidden === "any" || row.dataset.hidden === fHidden)
+                && (fCompleted === "any" || row.dataset.completed === fCompleted)
+                && !categories.hides(row.dataset.catMain) && rowText.get(row).includes(text);
+            row.style.display = visible ? "" : "none";
+            totals[tab]++;
+            if (visible) counts[tab]++;
+        });
     });
+    tabs.counts(counts);
+    UI.results(counts[tabs.current], totals[tabs.current], tabs);
+    UI.save();
     updateSelectShown();
 }
 
 // ---------- "All shown" checkbox in the Completed header: acts on the rows the tab / search / filters leave visible ----------
 function shownRows() {
-    return [...document.querySelectorAll(".ach-table:not(.hidden) tbody tr[data-id]")].filter(r => r.style.display !== "none");
+    return [...document.querySelectorAll(".ach-table:not([hidden]) tbody tr[data-id]")].filter(r => r.style.display !== "none");
 }
 
 function updateSelectShown() {
-    const box = document.querySelector(".ach-table:not(.hidden) .select-shown-box");
+    const box = document.querySelector(".ach-table:not([hidden]) .select-shown-box");
     if (!box) return;
     const rows = shownRows();
     const done = rows.filter(r => r.dataset.completed === "yes").length;
@@ -210,6 +208,7 @@ function transferBanner(title, text, buttons, done) {
     bar.append(body);
     buttons.forEach(([label, action]) => {
         const b = document.createElement("button");
+        b.className = "btn";
         b.textContent = label;
         b.onclick = action;
         bar.append(b);
@@ -230,6 +229,7 @@ function askOldSite() {
 // Always there next to Export / Import, also after the bar was dismissed
 function addTransferButton() {
     const b = document.createElement("button");
+    b.className = "btn";
     b.textContent = "Import from old site";
     b.title = "Adds the progress saved in this browser before the site moved to vairgrys.fyi. Nothing you ticked here is removed.";
     b.onclick = askOldSite;
@@ -271,27 +271,23 @@ function initTransfer() {
 
 // Init as soon as the HTML is parsed (this script is "defer"), NOT on window "load": that waits for all
 // ~2,500 icons to download, which took seconds on GitHub Pages.
+const tabs = UI.tabs(document.querySelector(".tabs"), filterTable);
 function initPage() {
     initTransfer();
+    UI.remember({ q: document.getElementById("search"), hidden: document.getElementById("filter-hidden"),
+                  completed: document.getElementById("filter-completed") });
+    const link = location.hash.match(/^#a(\d+)$/);      // from the quests page: show that achievement
+    if (link) document.getElementById("search").value = link[1];
     applyCompletedState();
-    renderCategorySummary();
-    filterTable();
+    categories = UI.picker(document.getElementById("filter-category"), Object.keys(computeCategoryStats()).map(id => [id, starred(getCategoryName(id))]),
+                           { key: "cat", store: HIDDEN_CATS_KEY }, filterTable);
+    renderCategorySummary();                            // the table itself: filterTable, called by the tabs
     updateExportHint();
+    let timer;
+    document.getElementById("search").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(filterTable, 120); });
+    document.querySelectorAll(".controls select").forEach(s => s.addEventListener("change", filterTable));
 }
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPage);
-else initPage();
-
-
-function showTab(btn, tab) {
-    document.querySelectorAll(".ach-table").forEach(t => t.classList.toggle("hidden", t.id !== `ach-table-${tab}`));
-
-    document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.remove("active");
-    });
-
-    btn.classList.add("active");
-    filterTable();
-}
+initPage();
 
 function computeCategoryStats() {
     const completed = loadCompleted();
@@ -329,29 +325,6 @@ function computeCategoryStats() {
 
     return stats;
 }
-
-function showAllCategories() {
-    hiddenCategories.clear();
-    saveHiddenCategories();
-    renderCategorySummary();
-    filterTable();
-}
-
-// click = hide/show this category; shift/ctrl/cmd+click = show only this one
-function toggleCategory(catId, only) {
-    if (only) {
-        const all = Object.keys(computeCategoryStats());
-        hiddenCategories = new Set(all.filter(c => c !== catId));
-    } else if (hiddenCategories.has(catId)) {
-        hiddenCategories.delete(catId);
-    } else {
-        hiddenCategories.add(catId);
-    }
-    saveHiddenCategories();
-    renderCategorySummary();
-    filterTable();
-}
-
 
 // ---------- Rank XP / rank ----------
 function computePoints() {
@@ -400,10 +373,10 @@ function renderRankPanel() {
     const pct = next ? Math.min(100, (earned - prevReq) / (next.req_total - prevReq) * 100) : 100;
     const fmt = n => n.toLocaleString();
     const rankName = current
-        ? `<span style="color:${current.color}">${current.name}</span>`
+        ? `<span style="color:${current.color}">${starred(current.name)}</span>`
         : `<span class="muted">No rank yet</span>`;
     const nextTxt = next
-        ? `Next: <span style="color:${next.color}">${next.name}</span> at ${fmt(next.req_total)}` +
+        ? `Next: <span style="color:${next.color}">${starred(next.name)}</span> at ${fmt(next.req_total)}` +
           (next.req_total > max ? ` <span class="warn" title="More than the theoretical max with current data">(unreachable)</span>` : "")
         : "Max rank reached";
 
@@ -418,9 +391,9 @@ function renderRankPanel() {
         <div class="rank-line"><strong>Rank:</strong> ${rankName}
             <span class="rank-xp">${fmt(earned)} XP</span></div>
         <div class="rank-bar"><div style="width:${pct}%"></div></div>
-        <div class="rank-sub">${nextTxt}</div>
+        <div class="rank-subs"><div class="rank-sub">${nextTxt}</div>
         <div class="rank-sub">Theoretical max: ${fmt(max)} XP (${(max ? earned / max * 100 : 0).toFixed(1)}%)</div>
-        ${legacyLine}`;
+        ${legacyLine}</div>`;
     panel.title = ranks.map(r =>
         `${r.name}: ${fmt(r.req_total)} XP` + (r.reward_title ? ` - title "${r.reward_title}"` : "") +
         (r.reward_item ? ` + ${r.reward_item}` : "")).join("\n");
@@ -430,44 +403,26 @@ function renderCategorySummary() {
     renderRankPanel();
     const stats = computeCategoryStats();
     const container = document.getElementById("category-summary");
-    container.innerHTML = "";
-    container.classList.toggle("themes", !!PAGE.categories);     // longer names: wider columns
-
-    container.title = "Click: hide / show a category\nShift+click: show only that category\nAll: show every category";
-
-    // ALL COUNTER (totals of the categories currently shown)
-    let total = 0;
-    let completed = 0;
-    Object.entries(stats).forEach(([catId, cat]) => {
-        if (hiddenCategories.has(catId)) return;
-        total += cat.total;
-        completed += cat.completed;
-    });
-
-    const allDiv = document.createElement("div");
-    allDiv.className = "category-item";
-    allDiv.innerHTML = `<strong>${hiddenCategories.size ? "Shown" : "All"}</strong>: ${completed} / ${total}`;
-    allDiv.onclick = () => showAllCategories();
-    if (!hiddenCategories.size) allDiv.classList.add("active");
-    container.appendChild(allDiv);
-
-    // CATEGORY TOGGLES
-    Object.entries(stats).forEach(([catId, data]) => {
+    const line = (name, done, total, title = "") => {
         const div = document.createElement("div");
-        div.className = "category-item";
-        div.dataset.catMain = catId;
-        div.classList.toggle("off", hiddenCategories.has(catId));
-        div.innerHTML = `<strong>${getCategoryName(catId)}</strong>: ${data.completed} / ${data.total}`;
-        const reward = (PAGE.themeRewards || {})[catId];
-        if (reward) {
-            div.title = "100% reward: " + [reward.xp && `${reward.xp} Rank XP`, reward.title && `title "${reward.title}"`,
-                reward.item && `item "${reward.item}"`].filter(Boolean).join(", ") + "\n\n" + container.title;
-        }
-        div.onclick = e => toggleCategory(catId, e.shiftKey || e.ctrlKey || e.metaKey);
-        container.appendChild(div);
-    });
+        div.className = "category-item" + (done === total ? " done" : "");
+        div.innerHTML = `<b>${name}</b> <span>${done.toLocaleString()} / ${total.toLocaleString()}</span>`;
+        if (title) div.title = title;
+        return div;
+    };
+    const sum = key => Object.values(stats).reduce((n, s) => n + s[key], 0);
+    container.replaceChildren(line("All", sum("completed"), sum("total")), ...Object.entries(stats).map(([id, s]) => {
+        const reward = (PAGE.themeRewards || {})[id];
+        return line(starred(getCategoryName(id)), s.completed, s.total, reward && "100% reward: " + [reward.xp && `${reward.xp} Rank XP`,
+            reward.title && `title "${reward.title}"`, reward.item && `item "${reward.item}"`].filter(Boolean).join(", "));
+    }));
 }
 
+
+// a name that is ours gets the gold *
+function starred(name) {
+    return name + ((PAGE.unofficial || []).includes(name) ? ' <abbr title="Unofficial translation">*</abbr>' : "");
+}
 
 function getCategoryName(catId) {
     if (PAGE.categories) return PAGE.categories[catId] || catId;
