@@ -1,7 +1,7 @@
 {
-  "game_version": "KR client, 23 Dec 2026 patch",
-  "data_built_at": "2026-12-29 01:13",
-  "tables": "kr_dec23rd",
+  "game_version": "4.1.2.1,1631",
+  "data_built_at": "2026-12-29 22:43",
+  "tables": "kr",
   "achievement_count": 2469,
   "ranks": [
     {
@@ -748,7 +748,7 @@
       "enabled": true,
       "hidden": false,
       "rarity": "common",
-      "name": "여긴 어디에요?",
+      "name": "여긴 어디예요?",
       "description": "라사모아의 모든 공간 방문하기",
       "icon_prefix": "achieve_13",
       "icon_index": 38,
@@ -8711,7 +8711,7 @@
       "rarity": "uncommon",
       "name": "딱 대!",
       "description": "혼돈의 균열에서 몬스터 처치하기",
-      "icon_prefix": "achieve_07",
+      "icon_prefix": "achieve_17",
       "icon_index": 153,
       "objectives": [
         {
@@ -48938,7 +48938,13 @@
       "new_in_patch": false,
       "moved_to_legacy": false,
       "our_category": "Character / Item",
-      "kr_changed_texts": []
+      "kr_changed_texts": [
+        "보석 합성으로 10레벨 이상 보석 1회 획득",
+        "보석 합성으로 10레벨 이상 보석 5회 획득",
+        "보석 합성으로 10레벨 이상 보석 10회 획득",
+        "보석 합성으로 10레벨 이상 보석 20회 획득",
+        "보석 합성으로 10레벨 이상 보석 50회 획득"
+      ]
     },
     {
       "id": 3020048,
