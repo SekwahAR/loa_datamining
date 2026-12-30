@@ -1,0 +1,23 @@
+/* ---------- Fate Embers: only what base.css does not have ---------- */
+.left { text-align: left; }
+.stages button small { display: block; color: inherit; font-size: 0.74rem; opacity: 0.8; }
+.pct { color: var(--gold-text); font-weight: 700; white-space: nowrap; }
+.embers th:first-child { width: 250px; }
+.embers td:nth-child(2) { width: 190px; }
+
+/* Rewards: icon buttons, name and contents in the hover box */
+.strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.cell { position: relative; width: 46px; height: 46px; padding: 2px; border: 1px solid color-mix(in srgb, var(--g) 55%, #333); background: linear-gradient(135deg, #14181a 15%, color-mix(in srgb, var(--g) 40%, #14181a)); cursor: pointer; }
+.cell:hover, .cell[aria-expanded="true"] { border-color: #fff; }
+.cell img { width: 100%; height: 100%; }
+.cell b { position: absolute; right: 2px; bottom: 0; color: #fff; font-size: 0.7rem; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+
+@media (max-width: 760px) {
+    /* one block per ember: the three columns do not fit */
+    .embers, .embers tbody, .embers tr, .embers th, .embers td { display: block; }
+    .embers thead { display: none; }
+    .embers tr { margin-bottom: 10px; }
+    .embers tbody th, .embers tbody td { width: auto !important; text-align: left; }
+    .embers tbody th, .embers tbody td:nth-child(2) { border-bottom: 0; }
+    .embers td small { display: inline; margin-left: 6px; }
+}
